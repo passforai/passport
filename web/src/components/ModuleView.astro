@@ -1,0 +1,607 @@
+---
+import PassportLayout from '../layouts/PassportLayout.astro';
+import StampSeal from './StampSeal.astro';
+import {
+  audienceLabel,
+  drillTypeLabel,
+  loadModules,
+  loadUi,
+  localePrefix,
+  type Locale,
+  type ModuleData,
+} from '../lib/content';
+
+interface Props {
+  locale: Locale;
+  mod: ModuleData;
+  moduleIndex: number;
+}
+
+const { locale, mod, moduleIndex } = Astro.props;
+const ui = loadUi(locale);
+const allModules = loadModules(locale);
+const prefix = localePrefix(locale);
+const isZh = locale === 'zh-Hant';
+const nextMod = allModules[moduleIndex] ?? null; // moduleIndex is 1-based
+
+const altPath = isZh
+  ? `/passport/modules/${mod.slug}/`
+  : `/passport/zh/modules/${mod.slug}/`;
+---
+
+<PassportLayout
+  locale={locale}
+  pageTitle={`${String(moduleIndex).padStart(2, '0')} ${mod.title}`}
+  description={mod.subtitle}
+  activeNav="modules"
+  canonicalPath={`${prefix}/modules/${mod.slug}/`}
+  altPath={altPath}
+  accent={mod.stamp.accent_token}
+>
+  <section class="masthead">
+    <div class="shell masthead-grid">
+      <div>
+        <div class="masthead-title-wrap">
+          <span class="section-dot" aria-hidden="true"></span>
+          <h1 id="main-heading" tabindex="-1">{mod.title}</h1>
+        </div>
+        {mod.disclaimer && <p class="disclaimer-banner">{mod.disclaimer}</p>}
+      </div>
+      <div class="masthead-side">
+        <p class="masthead-lead">{mod.subtitle}</p>
+        <div class="action-row">
+          <span class="stamp-pill" id="mod-stamp-pill" data-earned="false">
+            {mod.stamp.code} · {mod.stamp.label}
+          </span>
+          <span style="font-size: 0.88rem; color: var(--ink-2);" id="mod-score-line">
+            0 / {mod.scenarios.length} {isZh ? '題通過' : 'passed'}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="shell">
+      <div class="module-tabs" role="tablist" aria-label={isZh ? '單元分頁' : 'Module sections'}>
+        <button type="button" class="tab-btn" role="tab" id="tab-briefing" aria-controls="panel-briefing" aria-selected="true">
+          {isZh ? '1. 三分鐘導讀' : '1. Briefing'}
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-drills" aria-controls="panel-drills" aria-selected="false">
+          {isZh ? `2. 案例練習（${mod.scenarios.length} 題）` : `2. Case Drills (${mod.scenarios.length})`}
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-checklist" aria-controls="panel-checklist" aria-selected="false">
+          {isZh ? '3. 查核清單' : '3. Checklist'}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel 1: Field Briefing -->
+  <section class="shell" id="panel-briefing" role="tabpanel" aria-labelledby="tab-briefing">
+    <div class="reading-grid">
+      <div>
+        <p class="briefing-lead">{mod.briefing.lead}</p>
+        {mod.briefing.sections.map((sec) => (
+          <div class="briefing-sec">
+            <h2>{sec.heading}</h2>
+            <p style="margin-top: 8px;">{sec.body}</p>
+          </div>
+        ))}
+        <div class="takeaway-box">
+          <strong>{isZh ? '一句重點' : 'Key point'}</strong>
+          <p>{mod.briefing.key_takeaway}</p>
+        </div>
+        <div class="action-row" style="margin-top: 28px;">
+          <button type="button" class="btn-primary" id="btn-start-drills">
+            {isZh ? '開始練習' : 'Start Case Drills'}
+          </button>
+          <button type="button" class="btn-secondary" id="btn-jump-checklist">
+            {isZh ? '查看查核清單' : 'View Checklist'}
+          </button>
+        </div>
+      </div>
+
+      <aside class="sidebar-box" aria-label={isZh ? '模組資訊與印章' : 'Module details'}>
+        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
+          <StampSeal code={mod.stamp.code} label={mod.stamp.label} accent={mod.stamp.accent_token} index={moduleIndex} />
+          <div>
+            <h3>{mod.stamp.label}</h3>
+            <p style="color: var(--ink-2); font-size: 0.85rem;">
+              {isZh
+                ? `答對達 ${mod.stamp.pass_threshold_percent}%，即在本機蓋章`
+                : `Pass ${mod.stamp.pass_threshold_percent}% to earn this local stamp`}
+            </p>
+          </div>
+        </div>
+        <div style="padding-top: 12px; border-top: 1px solid var(--rule);">
+          <p style="font-weight: 600; margin-bottom: 6px;">
+            {isZh ? '對應 UNESCO 素養架構' : 'UNESCO Competency Alignment'}
+          </p>
+          <ul style="margin: 0; padding-inline-start: 18px; color: var(--ink-2);">
+            {mod.unesco_alignment.map((dim) => <li>{dim}</li>)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Panel 2: Interactive Drills -->
+  <section class="shell drill-shell" id="panel-drills" role="tabpanel" aria-labelledby="tab-drills" hidden>
+    <div class="drill-stepper" role="navigation" aria-label={isZh ? '題號切換' : 'Scenario navigation'}>
+      {mod.scenarios.map((s, idx) => (
+        <button
+          type="button"
+          class="step-dot"
+          data-step-btn={idx}
+          data-scenario-id={s.id}
+          aria-current={idx === 0 ? 'step' : undefined}
+        >
+          {String(idx + 1).padStart(2, '0')}
+        </button>
+      ))}
+    </div>
+
+    <div id="drill-mount">
+      {mod.scenarios.map((s, idx) => (
+        <article
+          class="drill-layout"
+          data-drill-index={idx}
+          data-scenario-id={s.id}
+          data-drill-type={s.drill_type}
+          hidden={idx !== 0}
+        >
+          <div>
+            <div class="drill-meta-row">
+              <span>{s.id.toUpperCase()}</span>
+              <span>{drillTypeLabel(s.drill_type, locale)}</span>
+              <span>{audienceLabel(s.audience, locale)}</span>
+            </div>
+
+            <h2 class="drill-title">{s.title}</h2>
+            <p class="drill-context">{s.context}</p>
+            <p class="drill-question">{s.question}</p>
+
+            <!-- Material Box -->
+            <div class="material-box">
+              <div class="material-head">
+                <span>{s.material.header || (isZh ? '檢視素材' : 'Case material')}</span>
+                <span class="material-origin">
+                  {s.material.source_origin === 'observed-model-output'
+                    ? ui.drill.source_observed
+                    : ui.drill.source_illustrated}
+                </span>
+              </div>
+
+              {s.drill_type === 'highlight-flag' && s.material.segments && (
+                <div class="segment-list" role="group" aria-label={s.question}>
+                  {s.material.segments.map((seg) => (
+                    <div>
+                      <button
+                        type="button"
+                        class="segment-btn"
+                        data-mode="flag"
+                        data-seg-id={seg.id}
+                        data-flawed={seg.is_flawed ? 'true' : 'false'}
+                        aria-pressed="false"
+                      >
+                        {seg.text}
+                      </button>
+                      <p class="segment-note" data-seg-note={seg.id} hidden>{seg.note}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {s.drill_type === 'redact-lab' && s.material.blocks && (
+                <div class="segment-list" role="group" aria-label={s.question}>
+                  {s.material.blocks.map((blk) => (
+                    <div>
+                      <button
+                        type="button"
+                        class="segment-btn"
+                        data-mode="redact"
+                        data-blk-id={blk.id}
+                        data-redact={blk.must_redact ? 'true' : 'false'}
+                        aria-pressed="false"
+                      >
+                        {blk.text}
+                      </button>
+                      <p class="segment-note" data-blk-note={blk.id} hidden>{blk.note}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {s.drill_type === 'framing-diff' && s.material.variant_a && s.material.variant_b && (
+                <div class="diff-grid">
+                  <div class="diff-pane">
+                    <div class="diff-label">{s.material.variant_a.label}</div>
+                    <div class="diff-prompt">{s.material.variant_a.user_prompt}</div>
+                    <p class="diff-reply">{s.material.variant_a.ai_reply}</p>
+                  </div>
+                  <div class="diff-pane">
+                    <div class="diff-label">{s.material.variant_b.label}</div>
+                    <div class="diff-prompt">{s.material.variant_b.user_prompt}</div>
+                    <p class="diff-reply">{s.material.variant_b.ai_reply}</p>
+                  </div>
+                </div>
+              )}
+
+              {s.drill_type === 'scenario-triage' && s.material.excerpt && (
+                <div class={`material-excerpt ${s.material.excerpt.includes('pip install') || s.material.excerpt.includes('curl ') ? 'is-code' : ''}`}>
+                  {s.material.excerpt}
+                </div>
+              )}
+            </div>
+
+            {s.options && (
+              <div class="options-group" role="group" aria-label={s.question}>
+                {s.options.map((opt) => (
+                  <button
+                    type="button"
+                    class="option-btn"
+                    data-opt-id={opt.id}
+                    data-correct={opt.is_correct ? 'true' : 'false'}
+                    aria-pressed="false"
+                  >
+                    <span class="opt-key">{opt.id}</span>
+                    <span>{opt.text}</span>
+                    <span class="opt-feedback" data-opt-fb={opt.id} hidden>{opt.feedback}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div class="action-row">
+              <button type="button" class="btn-primary" data-action="submit">{ui.drill.submit}</button>
+              <button type="button" class="btn-secondary" data-action="retry" hidden>{ui.drill.retry}</button>
+              {idx < mod.scenarios.length - 1 ? (
+                <button type="button" class="btn-secondary" data-action="next" data-next-idx={idx + 1} hidden>
+                  {ui.drill.next}
+                </button>
+              ) : (
+                <button type="button" class="btn-secondary" data-action="finish-module" hidden>
+                  {isZh ? '查看查核清單與護照印章' : 'View Checklist & Stamp'}
+                </button>
+              )}
+            </div>
+
+            <div class="feedback-panel" data-feedback-panel hidden>
+              <div class="feedback-verdict" data-verdict></div>
+              <p>{s.explanation}</p>
+
+              {s.drill_type === 'redact-lab' && s.material.safe_rewrite_prompt && (
+                <div class="safe-rewrite-box">
+                  <strong style="display: block; margin-bottom: 4px;">
+                    {isZh ? '移除敏感資訊後的提問範例' : 'Safe rewrite prompt after redaction'}
+                  </strong>
+                  <p>{s.material.safe_rewrite_prompt}</p>
+                </div>
+              )}
+
+              <div>
+                <strong style="display: block; margin-bottom: 6px; font-size: 0.9rem;">
+                  {ui.drill.show_steps}
+                </strong>
+                <ol class="steps-list">
+                  {s.verification_steps.map((step) => <li>{step}</li>)}
+                </ol>
+              </div>
+
+              <div class="anchor-meta">
+                <div>
+                  <strong>{ui.drill.grounded_in_label}:</strong>{' '}
+                  <a href={s.grounded_in.url} target="_blank" rel="noopener noreferrer">
+                    {s.grounded_in.event}
+                  </a>{' '}
+                  <span>({s.grounded_in.verified_at})</span>
+                </div>
+                <div>
+                  <strong>{ui.drill.references_label}:</strong>{' '}
+                  {s.references.map((ref, ri) => (
+                    <>
+                      {ri > 0 && ' / '}
+                      <a href={ref.url} target="_blank" rel="noopener noreferrer">{ref.title}</a>
+                    </>
+                  ))}
+                </div>
+                {s.material.source_note && (
+                  <div style="color: var(--ink-3); font-size: 0.82rem;">
+                    {s.material.source_note}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <aside class="sidebar-box">
+            <h3>{isZh ? '作答說明' : 'How this drill works'}</h3>
+            <p style="color: var(--ink-2);">
+              {s.drill_type === 'highlight-flag'
+                ? (isZh ? '點選所有有錯、捏造來源或前後矛盾的段落（可複選），再按「檢查答案」。' : 'Toggle every segment with an error or contradiction, then select Check answer.')
+                : s.drill_type === 'redact-lab'
+                ? (isZh ? '點選所有不該貼進公開 AI 的敏感資訊（包含間接識別線索），保留安全內容，再按「檢查答案」。' : 'Toggle every sensitive block that must be removed before sharing, leaving safe context untouched.')
+                : s.drill_type === 'framing-diff'
+                ? (isZh ? '比較兩組提問與回覆的差別，選出最準確的判斷或做法。' : 'Compare both prompts and replies, then choose the best explanation or next step.')
+                : (isZh ? '看完情境與摘錄後，選出最穩妥的處理方式。' : 'Read the scenario and excerpt, then pick the most reliable next step.')}
+            </p>
+          </aside>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Panel 3: Checklist -->
+  <section class="shell" id="panel-checklist" role="tabpanel" aria-labelledby="tab-checklist" hidden>
+    <div class="reading-grid">
+      <div>
+        <h2>{mod.checklist.title}</h2>
+        <p style="color: var(--ink-2); margin-top: 8px;">{mod.checklist.intro}</p>
+
+        <ul class="checklist-items" role="list">
+          {mod.checklist.items.map((item) => (
+            <li class="checklist-item">
+              <span class="check-box" aria-hidden="true"></span>
+              <div>
+                <div class="checklist-action">{item.action}</div>
+                <div class="checklist-why">{item.why}</div>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div class="action-row" style="margin-top: 28px;">
+          <button type="button" class="btn-primary" id="btn-copy-checklist">
+            {isZh ? '複製清單（Markdown）' : 'Copy checklist (Markdown)'}
+          </button>
+          <button type="button" class="btn-secondary" id="btn-print-checklist">
+            {isZh ? '列印本頁清單' : 'Print checklist'}
+          </button>
+          {nextMod && (
+            <a class="btn-secondary" href={`${prefix}/modules/${nextMod.slug}/`}>
+              {isZh ? `下一個單元：${nextMod.title}` : `Next module: ${nextMod.title}`}
+            </a>
+          )}
+        </div>
+      </div>
+
+      <aside class="sidebar-box">
+        <h3>{isZh ? '個人護照進度' : 'Your Passport Stamp'}</h3>
+        <p style="color: var(--ink-2); margin-bottom: 14px;">
+          {isZh
+            ? '這個單元答對達 80% 以上，印章會自動存在這台裝置的「我的護照」裡，隨時可以匯出 JSON 或列印。'
+            : 'Pass at least 80% of the drills to earn this module stamp in My Passport. Progress stays local and can be exported anytime.'}
+        </p>
+        <a class="btn-secondary" href={`${prefix}/my-passport/`}>
+          {ui.nav.my_passport}
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <script define:vars={{
+    moduleId: mod.id,
+    scenarioIds: mod.scenarios.map((s) => s.id),
+    threshold: mod.stamp.pass_threshold_percent,
+    checklistMd: `# ${mod.checklist.title}\n\n${mod.checklist.items.map((i) => `- [ ] **${i.action}**${isZh ? '：' : ': '}${i.why}`).join('\n')}`,
+    isZh,
+  }}>
+    window.__PFA_MODULE_CFG__ = { moduleId, scenarioIds, threshold, checklistMd, isZh };
+  </script>
+  <script>
+    import { announcePolite, loadProgress, recordScenarioResult } from '../lib/passport-client';
+
+    interface ModuleCfg {
+      moduleId: string;
+      scenarioIds: string[];
+      threshold: number;
+      checklistMd: string;
+      isZh: boolean;
+    }
+
+    const cfg = (window as unknown as { __PFA_MODULE_CFG__?: ModuleCfg }).__PFA_MODULE_CFG__;
+    if (cfg) {
+      // Tab switching
+      const tabs = ['briefing', 'drills', 'checklist'] as const;
+      const activateTab = (name: (typeof tabs)[number]) => {
+        for (const t of tabs) {
+          const btn = document.getElementById(`tab-${t}`);
+          const panel = document.getElementById(`panel-${t}`);
+          const active = t === name;
+          btn?.setAttribute('aria-selected', active ? 'true' : 'false');
+          if (panel) panel.hidden = !active;
+        }
+      };
+
+      for (const t of tabs) {
+        const btn = document.getElementById(`tab-${t}`);
+        btn?.addEventListener('click', () => activateTab(t));
+        btn?.addEventListener('keydown', (ev) => {
+          const idx = tabs.indexOf(t);
+          let nextIdx = -1;
+          if (ev.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (ev.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (ev.key === 'Home') nextIdx = 0;
+          else if (ev.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== -1) {
+            ev.preventDefault();
+            const nextName = tabs[nextIdx];
+            activateTab(nextName);
+            document.getElementById(`tab-${nextName}`)?.focus();
+          }
+        });
+      }
+      document.getElementById('btn-start-drills')?.addEventListener('click', () => {
+        activateTab('drills');
+        document.getElementById('panel-drills')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      document.getElementById('btn-jump-checklist')?.addEventListener('click', () => activateTab('checklist'));
+
+      // Copy & Print checklist
+      const copyBtn = document.getElementById('btn-copy-checklist');
+      copyBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(cfg.checklistMd);
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = cfg.isZh ? '已複製 Markdown' : 'Copied Markdown';
+          announcePolite(copyBtn.textContent);
+          window.setTimeout(() => { copyBtn.textContent = orig; }, 2000);
+        } catch {
+          // ignore if clipboard unavailable
+        }
+      });
+      document.getElementById('btn-print-checklist')?.addEventListener('click', () => window.print());
+
+      // Sync progress UI
+      const syncStatus = () => {
+        const prog = loadProgress();
+        let passed = 0;
+        for (const id of cfg.scenarioIds) {
+          const att = prog.attempts[id];
+          const dot = document.querySelector<HTMLButtonElement>(`[data-step-btn][data-scenario-id="${id}"]`);
+          if (att) {
+            if (att.passed) passed++;
+            dot?.setAttribute('data-status', att.passed ? 'pass' : 'fail');
+          } else {
+            dot?.removeAttribute('data-status');
+          }
+        }
+        const scoreEl = document.getElementById('mod-score-line');
+        if (scoreEl) {
+          scoreEl.textContent = cfg.isZh
+            ? `${passed} / ${cfg.scenarioIds.length} 題通過`
+            : `${passed} / ${cfg.scenarioIds.length} passed`;
+        }
+        const pill = document.getElementById('mod-stamp-pill');
+        if (pill) pill.setAttribute('data-earned', prog.stamps[cfg.moduleId] ? 'true' : 'false');
+      };
+      syncStatus();
+
+      // Stepper switching
+      const showDrill = (index: number) => {
+        document.querySelectorAll<HTMLElement>('[data-drill-index]').forEach((el) => {
+          el.hidden = Number(el.dataset.drillIndex) !== index;
+        });
+        document.querySelectorAll<HTMLButtonElement>('[data-step-btn]').forEach((btn) => {
+          if (Number(btn.dataset.stepBtn) === index) btn.setAttribute('aria-current', 'step');
+          else btn.removeAttribute('aria-current');
+        });
+      };
+
+      document.querySelectorAll<HTMLButtonElement>('[data-step-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => showDrill(Number(btn.dataset.stepBtn)));
+      });
+
+      // Per-drill interaction handlers
+      document.querySelectorAll<HTMLElement>('[data-drill-index]').forEach((article) => {
+        const drillType = article.dataset.drillType!;
+        const scenarioId = article.dataset.scenarioId!;
+        let submitted = false;
+
+        // Toggle segments / blocks
+        article.querySelectorAll<HTMLButtonElement>('.segment-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (submitted) return;
+            const next = btn.getAttribute('aria-pressed') !== 'true';
+            btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+          });
+        });
+
+        // Single-select options
+        article.querySelectorAll<HTMLButtonElement>('.option-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (submitted) return;
+            article.querySelectorAll<HTMLButtonElement>('.option-btn').forEach((o) => {
+              o.setAttribute('aria-pressed', o === btn ? 'true' : 'false');
+            });
+          });
+        });
+
+        const submitBtn = article.querySelector<HTMLButtonElement>('[data-action="submit"]');
+        const retryBtn = article.querySelector<HTMLButtonElement>('[data-action="retry"]');
+        const nextBtn = article.querySelector<HTMLButtonElement>('[data-action="next"]');
+        const finishBtn = article.querySelector<HTMLButtonElement>('[data-action="finish-module"]');
+        const feedbackPanel = article.querySelector<HTMLElement>('[data-feedback-panel]');
+        const verdictEl = article.querySelector<HTMLElement>('[data-verdict]');
+
+        submitBtn?.addEventListener('click', () => {
+          if (submitted) return;
+          let passed = false;
+
+          if (drillType === 'highlight-flag' || drillType === 'redact-lab') {
+            const attr = drillType === 'highlight-flag' ? 'flawed' : 'redact';
+            const btns = [...article.querySelectorAll<HTMLButtonElement>('.segment-btn')];
+            const selectedAny = btns.some((b) => b.getAttribute('aria-pressed') === 'true');
+            if (!selectedAny) {
+              announcePolite(cfg.isZh ? '請先點選至少一個項目。' : 'Select at least one item first.');
+              return;
+            }
+            let allMatch = true;
+            for (const b of btns) {
+              const chosen = b.getAttribute('aria-pressed') === 'true';
+              const expected = b.dataset[attr] === 'true';
+              if (chosen && expected) b.dataset.result = 'correct';
+              else if (!chosen && expected) { b.dataset.result = 'missed'; allMatch = false; }
+              else if (chosen && !expected) { b.dataset.result = 'wrong'; allMatch = false; }
+            }
+            article.querySelectorAll<HTMLElement>('.segment-note').forEach((n) => { n.hidden = false; });
+            passed = allMatch;
+          } else {
+            const btns = [...article.querySelectorAll<HTMLButtonElement>('.option-btn')];
+            const chosen = btns.find((b) => b.getAttribute('aria-pressed') === 'true');
+            if (!chosen) {
+              announcePolite(cfg.isZh ? '請先選擇一個選項。' : 'Choose an option first.');
+              return;
+            }
+            passed = chosen.dataset.correct === 'true';
+            for (const b of btns) {
+              if (b.dataset.correct === 'true') b.dataset.result = 'correct';
+              else if (b === chosen) b.dataset.result = 'wrong';
+            }
+            article.querySelectorAll<HTMLElement>('.opt-feedback').forEach((f) => { f.hidden = false; });
+          }
+
+          submitted = true;
+          if (verdictEl) {
+            verdictEl.dataset.pass = passed ? 'true' : 'false';
+            verdictEl.textContent = passed
+              ? (cfg.isZh ? '答對了。' : 'Correct.')
+              : (cfg.isZh ? '這題有漏選或誤選，看看原因：' : 'Not quite. Review the notes below:');
+            announcePolite(verdictEl.textContent);
+          }
+          if (feedbackPanel) feedbackPanel.hidden = false;
+          if (submitBtn) submitBtn.hidden = true;
+          if (retryBtn) retryBtn.hidden = false;
+          if (nextBtn) nextBtn.hidden = false;
+          if (finishBtn) finishBtn.hidden = false;
+
+          recordScenarioResult(cfg.moduleId, scenarioId, passed, cfg.scenarioIds, cfg.threshold);
+          syncStatus();
+        });
+
+        retryBtn?.addEventListener('click', () => {
+          submitted = false;
+          article.querySelectorAll<HTMLButtonElement>('.segment-btn, .option-btn').forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            delete b.dataset.result;
+          });
+          article.querySelectorAll<HTMLElement>('.segment-note, .opt-feedback').forEach((n) => { n.hidden = true; });
+          if (feedbackPanel) feedbackPanel.hidden = true;
+          if (submitBtn) submitBtn.hidden = false;
+          if (retryBtn) retryBtn.hidden = true;
+          if (nextBtn) nextBtn.hidden = true;
+          if (finishBtn) finishBtn.hidden = true;
+        });
+
+        nextBtn?.addEventListener('click', () => {
+          showDrill(Number(nextBtn.dataset.nextIdx));
+          document.getElementById('panel-drills')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        finishBtn?.addEventListener('click', () => {
+          activateTab('checklist');
+          document.getElementById('panel-checklist')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+  </script>
+</PassportLayout>

@@ -1,0 +1,27 @@
+{
+  "name": "@passforai/passport",
+  "version": "1.0.0",
+  "description": "PassForAI Passport: Open, bilingual, offline-capable interactive AI literacy and verification handbook by PassForAI Foundation.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/passforai/passport.git"
+  },
+  "homepage": "https://passforai.org/passport/",
+  "scripts": {
+    "validate": "node scripts/validate-content.mjs",
+    "validate:urls": "node scripts/validate-content.mjs --check-urls",
+    "validate:strict": "node scripts/validate-content.mjs --check-urls --strict",
+    "export:datasets": "node scripts/export-datasets.mjs",
+    "build:educator-kit": "python scripts/build-educator-kit.py",
+    "build:offline": "node scripts/build-offline.mjs",
+    "build:web": "npm --prefix web run build",
+    "build:all": "npm run validate && npm run export:datasets && npm run build:educator-kit && npm run build:offline && npm run build:web"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "js-yaml": "^4.1.0"
+  }
+}

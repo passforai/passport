@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use PassForAI Passport modules, checklists, or the bilingual dataset in teaching, workshops, or research, please cite it using this metadata."
+type: dataset
+title: "PassForAI Passport: Open Bilingual AI Literacy & Verification Handbook"
+version: "1.0.0"
+doi: "10.5281/zenodo.25443281"
+date-released: "2026-12-20"
+license: CC-BY-4.0
+url: "https://passforai.org/passport/"
+repository-code: "https://github.com/passforai/passport"
+abstract: "A free, open-source, bilingual (English and Traditional Chinese) public AI literacy program comprising six practice modules, 60 real-world grounded verification drills, printable checklists, a single-file offline interactive edition, an educator workshop kit, and a parallel JSONL/Parquet dataset aligned with the UNESCO 2024 AI Competency Framework and SDG 4."
+keywords:
+  - AI literacy
+  - digital public goods
+  - open educational resources
+  - verification drills
+  - bilingual dataset
+  - UNESCO AI competency
+  - SDG 4
+authors:
+  - family-names: "Chen"
+    given-names: "Bao-Wen"
+    orcid: "https://orcid.org/0009-0005-4326-0069"
+    affiliation: "PassForAI Foundation"
+    email: "bowen@passforai.org"
+  - name: "PassForAI Foundation"
+    website: "https://passforai.org/"
+    email: "hello@passforai.org"

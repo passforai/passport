@@ -1,0 +1,307 @@
+---
+import PassportLayout from '../layouts/PassportLayout.astro';
+import StampSeal from './StampSeal.astro';
+import { loadModules, loadUi, localePrefix, type Locale } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = loadUi(locale);
+const modules = loadModules(locale);
+const prefix = localePrefix(locale);
+const isZh = locale === 'zh-Hant';
+const totalScenarios = modules.reduce((sum, m) => sum + m.scenarios.length, 0);
+---
+
+<PassportLayout
+  locale={locale}
+  pageTitle={ui.passport.title}
+  description={ui.brand.self_assessment_notice}
+  activeNav="my_passport"
+  canonicalPath={`${prefix}/my-passport/`}
+  altPath={isZh ? '/passport/my-passport/' : '/passport/zh/my-passport/'}
+  accent="teal"
+>
+  <section class="masthead">
+    <div class="shell masthead-grid">
+      <div>
+        <div class="masthead-title-wrap">
+          <span class="section-dot" aria-hidden="true"></span>
+          <h1 id="main-heading" tabindex="-1">{ui.passport.title}</h1>
+        </div>
+        <p class="disclaimer-banner" style="margin-top: 18px;">
+          {ui.brand.self_assessment_notice}
+        </p>
+      </div>
+      <div class="masthead-side">
+        <p class="masthead-lead">
+          {isZh
+            ? '每枚印章代表你答對該單元 80% 以上的題目。進度只存在這台瀏覽器，可隨時匯出 JSON 或列印。'
+            : 'Each stamp marks at least 80% completion of a module’s case drills. Progress stays in your browser and can be exported as JSON or printed anytime.'}
+        </p>
+        <div class="action-row no-print">
+          <button type="button" class="btn-primary" id="btn-export-json">
+            {ui.passport.export_json}
+          </button>
+          <button type="button" class="btn-secondary" id="btn-import-trigger">
+            {ui.passport.import_json}
+          </button>
+          <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+          <button type="button" class="btn-secondary" id="btn-print-record">
+            {ui.passport.print_record}
+          </button>
+          <button type="button" class="btn-secondary" id="btn-open-reset">
+            {ui.passport.reset_progress}
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell">
+    <p id="storage-fallback-banner" class="disclaimer-banner" hidden>
+      {ui.passport.offline_storage_fallback}
+    </p>
+
+    <div class="telemetry-strip" aria-label={isZh ? '護照總計' : 'Passport summary'}>
+      <div class="telemetry-item">
+        <strong id="pp-stamps-count">0 / {modules.length}</strong>
+        <span>{isZh ? '枚已取得印章' : 'stamps earned'}</span>
+      </div>
+      <div class="telemetry-item">
+        <strong id="pp-drills-count">0 / {totalScenarios}</strong>
+        <span>{isZh ? '題已通過' : 'drills passed'}</span>
+      </div>
+      <div class="telemetry-item">
+        <strong id="pp-updated-date">—</strong>
+        <span>{isZh ? '最近作答日期' : 'last activity'}</span>
+      </div>
+    </div>
+
+    <div class="stamps-grid" role="list" aria-label={isZh ? '六枚通行護照印章' : 'Six Passport Stamps'}>
+      {modules.map((mod, idx) => (
+        <article
+          class="stamp-card"
+          role="listitem"
+          data-accent={mod.stamp.accent_token}
+          data-stamp-card={mod.id}
+          data-earned="false"
+        >
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <StampSeal
+              code={mod.stamp.code}
+              label={mod.stamp.label}
+              accent={mod.stamp.accent_token}
+              index={idx + 1}
+            />
+            <span class="stamp-pill" data-card-pill={mod.id} data-earned="false">
+              {isZh ? '尚未蓋章' : 'Not yet earned'}
+            </span>
+          </div>
+
+          <h2 style="font-size: 1.15rem;">
+            <a href={`${prefix}/modules/${mod.slug}/`} style="text-decoration: none;">
+              {String(idx + 1).padStart(2, '0')} · {mod.title}
+            </a>
+          </h2>
+
+          <p style="font-size: 0.9rem; color: var(--ink-2);">{mod.stamp.label}</p>
+
+          <div style="margin-top: auto; padding-top: 10px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--ink-3); font-variant-numeric: tabular-nums;">
+            <span data-card-score={mod.id}>
+              0 / {mod.scenarios.length} {isZh ? '題通過' : 'passed'}
+            </span>
+            <span data-card-date={mod.id}>
+              {isZh ? `門檻 ${mod.stamp.pass_threshold_percent}%` : `Pass ${mod.stamp.pass_threshold_percent}%`}
+            </span>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p id="pp-status-msg" style="font-size: 0.9rem; color: var(--ink-2); min-height: 1.4em;" aria-live="polite"></p>
+
+    <section class="print-only" style="margin-top: 20pt; padding-top: 12pt; border-top: 1pt solid #222;">
+      <h2 style="font-size: 13pt; margin-bottom: 10pt;">
+        {isZh ? '六單元查核清單' : 'Quick Reference Checklists'}
+      </h2>
+      {modules.map((mod, idx) => (
+        <div style="margin-bottom: 10pt; break-inside: avoid;">
+          <h3 style="font-size: 10.5pt; margin-bottom: 4pt;">
+            {String(idx + 1).padStart(2, '0')} · {mod.checklist.title}
+          </h3>
+          <ul style="margin: 0; padding-inline-start: 16pt; font-size: 9.5pt;">
+            {mod.checklist.items.map((it) => (
+              <li><strong>{it.action}</strong>{isZh ? '：' : ': '}{it.why}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  </div>
+
+  <!-- Native modal dialog for destructive confirmation -->
+  <dialog id="dialog-reset" class="pfa-dialog" aria-labelledby="dialog-reset-title">
+    <h2 id="dialog-reset-title" style="font-size: 1.2rem; margin-bottom: 10px;">
+      {isZh ? '確定清除這台裝置的護照進度？' : 'Clear local Passport progress?'}
+    </h2>
+    <p style="color: var(--ink-2); font-size: 0.94rem; margin-bottom: 20px;">
+      {isZh
+        ? '這會清除這台裝置上所有的作答紀錄與印章，無法復原。需要留底請先匯出 JSON。'
+        : 'This removes all stored drill attempts and stamps on this device and cannot be undone. Export JSON first if you want a backup.'}
+    </p>
+    <div class="action-row">
+      <button type="button" class="btn-primary" id="btn-confirm-reset">
+        {isZh ? '確認清除' : 'Clear progress'}
+      </button>
+      <button type="button" class="btn-secondary" id="btn-cancel-reset">
+        {isZh ? '取消' : 'Cancel'}
+      </button>
+    </div>
+  </dialog>
+
+  <script define:vars={{
+    moduleIndex: modules.map((m) => ({
+      id: m.id,
+      ids: m.scenarios.map((s) => s.id),
+      threshold: m.stamp.pass_threshold_percent,
+    })),
+    isZh,
+  }}>
+    window.__PFA_PASSPORT_CFG__ = { moduleIndex, isZh };
+  </script>
+  <script>
+    import {
+      announcePolite,
+      clearProgress,
+      exportProgressJson,
+      importProgressJson,
+      isLocalStorageAvailable,
+      loadProgress,
+    } from '../lib/passport-client';
+
+    interface Cfg {
+      moduleIndex: Array<{ id: string; ids: string[]; threshold: number }>;
+      isZh: boolean;
+    }
+
+    const cfg = (window as unknown as { __PFA_PASSPORT_CFG__?: Cfg }).__PFA_PASSPORT_CFG__;
+    if (cfg) {
+      const fallbackBanner = document.getElementById('storage-fallback-banner');
+      if (fallbackBanner && !isLocalStorageAvailable()) {
+        fallbackBanner.hidden = false;
+      }
+
+      const statusEl = document.getElementById('pp-status-msg');
+      const setStatus = (msg: string) => {
+        if (statusEl) statusEl.textContent = msg;
+        announcePolite(msg);
+      };
+
+      const render = () => {
+        const prog = loadProgress();
+        let totalPassed = 0;
+        let totalScenarios = 0;
+        let stampsEarned = 0;
+        let latestDate = '';
+
+        for (const att of Object.values(prog.attempts)) {
+          if (att.updatedAt && att.updatedAt > latestDate) latestDate = att.updatedAt;
+        }
+
+        for (const m of cfg.moduleIndex) {
+          totalScenarios += m.ids.length;
+          const passed = m.ids.filter((id) => prog.attempts[id]?.passed).length;
+          totalPassed += passed;
+          const stamp = prog.stamps[m.id];
+          const earned = Boolean(stamp);
+          if (earned) stampsEarned++;
+
+          const card = document.querySelector(`[data-stamp-card="${m.id}"]`);
+          card?.setAttribute('data-earned', earned ? 'true' : 'false');
+
+          const pill = document.querySelector(`[data-card-pill="${m.id}"]`);
+          if (pill) {
+            pill.setAttribute('data-earned', earned ? 'true' : 'false');
+            pill.textContent = earned
+              ? (cfg.isZh ? '已蓋章' : 'Stamped')
+              : (cfg.isZh ? '尚未蓋章' : 'Not yet earned');
+          }
+
+          const scoreEl = document.querySelector(`[data-card-score="${m.id}"]`);
+          if (scoreEl) {
+            scoreEl.textContent = cfg.isZh
+              ? `${passed} / ${m.ids.length} 題通過`
+              : `${passed} / ${m.ids.length} passed`;
+          }
+
+          const dateEl = document.querySelector(`[data-card-date="${m.id}"]`);
+          if (dateEl) {
+            dateEl.textContent = stamp?.earnedAt
+              ? stamp.earnedAt
+              : (cfg.isZh ? `門檻 ${m.threshold}%` : `Pass ${m.threshold}%`);
+          }
+        }
+
+        const stampsEl = document.getElementById('pp-stamps-count');
+        if (stampsEl) stampsEl.textContent = `${stampsEarned} / ${cfg.moduleIndex.length}`;
+        const drillsEl = document.getElementById('pp-drills-count');
+        if (drillsEl) drillsEl.textContent = `${totalPassed} / ${totalScenarios}`;
+        const updatedEl = document.getElementById('pp-updated-date');
+        if (updatedEl) updatedEl.textContent = latestDate || '—';
+      };
+
+      render();
+
+      document.getElementById('btn-export-json')?.addEventListener('click', () => {
+        const json = exportProgressJson();
+        const blob = new Blob([json], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `passforai-passport-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        setStatus(cfg.isZh ? '已下載進度備份檔。' : 'Progress backup JSON downloaded.');
+      });
+
+      const fileInput = document.getElementById('input-import-json') as HTMLInputElement | null;
+      document.getElementById('btn-import-trigger')?.addEventListener('click', () => {
+        fileInput?.click();
+      });
+      fileInput?.addEventListener('change', async () => {
+        const file = fileInput.files?.[0];
+        if (!file) return;
+        const text = await file.text();
+        const imported = importProgressJson(text);
+        fileInput.value = '';
+        if (!imported) {
+          setStatus(cfg.isZh ? '檔案格式不符，請選擇 PassForAI Passport 匯出的 JSON。' : 'Invalid file format. Choose a PassForAI Passport JSON backup.');
+          return;
+        }
+        render();
+        setStatus(cfg.isZh ? '已還原護照進度。' : 'Passport progress restored.');
+      });
+
+      document.getElementById('btn-print-record')?.addEventListener('click', () => window.print());
+
+      const dialog = document.getElementById('dialog-reset') as HTMLDialogElement | null;
+      document.getElementById('btn-open-reset')?.addEventListener('click', () => {
+        dialog?.showModal();
+      });
+      document.getElementById('btn-cancel-reset')?.addEventListener('click', () => {
+        dialog?.close();
+      });
+      document.getElementById('btn-confirm-reset')?.addEventListener('click', () => {
+        clearProgress();
+        render();
+        dialog?.close();
+        setStatus(cfg.isZh ? '已清除本機所有作答與印章紀錄。' : 'Local progress and stamps cleared.');
+      });
+    }
+  </script>
+</PassportLayout>

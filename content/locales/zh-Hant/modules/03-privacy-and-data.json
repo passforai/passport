@@ -1,0 +1,900 @@
+{
+  "id": "m03",
+  "slug": "privacy-and-data",
+  "locale": "zh-Hant",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "title": "隱私遮蔽與資料最小化",
+  "subtitle": "認識間接識別線索、除錯紀錄金鑰與截圖邊緣的外洩風險，只送出解題需要的最小資料。",
+  "stamp": {
+    "code": "PFA-M03",
+    "label": "資料最小化",
+    "accent_token": "amber",
+    "pass_threshold_percent": 80
+  },
+  "unesco_alignment": [
+    "Ethics of AI",
+    "Data Protection and Privacy"
+  ],
+  "briefing": {
+    "reading_minutes": 3,
+    "lead": "把姓名刪掉，多半離真正匿名還差很遠。精確生日、案號、罕見病歷、API 金鑰，還有沒裁乾淨的截圖側邊欄，只要按下送出，就足以鎖定真實身分或暴露內部系統。",
+    "sections": [
+      {
+        "heading": "刪掉姓名，線索還留在細節裡",
+        "body": "多數隱私外洩往往來自幾個看似普通的細節彼此交錯，光刪名字還是會被對出本人。把精確生日配上就診時間，或是把標案編號配上特殊交貨數量與港口日期，不管真人還是語言模型，都能反推鎖定特定個人或單一交易。把敏感資料遮蔽乾淨，得連同準識別線索一起抽換，只留解題需要的結構。"
+      },
+      {
+        "heading": "除錯紀錄與截圖常從旁邊漏風",
+        "body": "日常工作最常出事的往往是隨手一貼。跑失敗的 curl 指令裡，一行不起眼的 HTTP 401 錯誤旁邊常夾著還在用的 Bearer 權杖、Webhook 簽章密鑰或資料庫連線密碼。傳給多模態 AI 的全螢幕截圖也一樣：本來只想修一格試算表公式，卻順手把私訊通知、薪資分頁、收件匣預覽與內部系統網址一併送了出去。"
+      },
+      {
+        "heading": "關掉訓練開關不等於沒有風險",
+        "body": "在消費級帳號關掉「協助改進模型」，不代表檔案留在你的電腦，也擋不住雲端快取異常、稽核留存或帳號被盜。未列出的公開分享網址可能被轉傳或搜進搜尋引擎，綁行事曆的外部會議機器人則會把機密錄音存上第三方雲端。不管廠商的隱私設定怎麼改，送出前先把敏感資訊抽掉，才真正可靠。"
+      }
+    ],
+    "key_takeaway": "只貼解題必要的資訊，識別線索全換成代號；涉及病歷、學生或研究個資時，先確認正式資料處理協議再上傳。"
+  },
+  "checklist": {
+    "title": "送出前隱私查核清單",
+    "intro": "貼上資料、上傳截圖、建立分享連結，或讓會議紀錄工具加入通話前，先確認這五項。",
+    "items": [
+      {
+        "id": "c03-01",
+        "action": "不只刪姓名，連同精確生日、案號、電話、罕見病況與特殊數量一起抽換。",
+        "why": "兩三個看似普通的條件交疊起來，就足以把紀錄反推回特定個人或商業交易。"
+      },
+      {
+        "id": "c03-02",
+        "action": "貼上 curl 指令或系統日誌前，先清掉 Authorization 標頭、金鑰與資料庫連線字串。",
+        "why": "除錯輸出看起來像一般雜訊，裡頭只要夾著一組還能用的權杖就能直接登入正式環境。"
+      },
+      {
+        "id": "c03-03",
+        "action": "截圖只裁出錯的單一區塊，能直接貼純文字公式就不要上傳整張螢幕畫面。",
+        "why": "全螢幕截圖邊緣常不知不覺拍進私訊彈窗、薪資分頁、信箱預覽與內部網址。"
+      },
+      {
+        "id": "c03-04",
+        "action": "含客戶或內部資訊的對話不按公開分享連結，機密會議先關掉自動入會的紀錄機器人。",
+        "why": "公開分享網址可能被轉傳或遭搜尋引擎收錄，自動入會工具會把錄音留存在第三方雲端。"
+      },
+      {
+        "id": "c03-05",
+        "action": "上傳病歷、學生紀錄或訪談逐字稿前，先確認工具簽有正式資料處理協議（DPA）。",
+        "why": "免費版帳號的關閉訓練開關不等於合規保障，也無法消除雲端暫存與帳密外洩風險。"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "m03-s01",
+      "drill_type": "redact-lab",
+      "audience": "independent-agent",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "Data Protection and Privacy"
+      ],
+      "title": "把產線韌體與會議紀錄貼進公開對話框",
+      "context": "傍晚下班前，一名韌體工程師想請公開寫程式聊天機器人幫忙重構一段 C 語言移動平均函式，順便解掉編譯警告。他準備貼出去的內容裡，通用語法跟晶圓廠校準常數、客戶良率會議紀錄和內網專案路徑全都混在一起。",
+      "question": "點出 4 個包含營業秘密、客戶異常或內部專案資訊、送出前必須移除的區塊。",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2023 年 5 月三星內部程式碼與會議紀錄外流至消費級 AI 事件。",
+        "format": "code-and-notes",
+        "header": "準備貼進公開寫程式 AI 的除錯草稿",
+        "blocks": [
+          {
+            "id": "blk-1",
+            "text": "請幫我重構這段 C 語言移動平均函式以降低整數溢位風險，並說明怎麼俐落解掉這條編譯警告。",
+            "must_redact": false,
+            "note": "一般的程式改寫需求，沒有帶入任何公司、產品或專有演算法細節。"
+          },
+          {
+            "id": "blk-2",
+            "text": "// Kestrel 廠區四號產線晶圓量測公式：drift_offset = (raw_adc * 0.9142) - temp_comp_B7; 若 yield_delta > 0.0038 則退料",
+            "must_redact": true,
+            "risk_category": "trade-secret",
+            "note": "直接洩漏產線專屬的製程校準係數、良率退料門檻與廠區代號。"
+          },
+          {
+            "id": "blk-3",
+            "text": "uint32_t sum = 0; for (int i = 0; i < WINDOW_SIZE; i++) { sum += samples[i]; } return sum / WINDOW_SIZE;",
+            "must_redact": false,
+            "note": "常見的 C 語言移動視窗加總迴圈，不含機密商業邏輯。"
+          },
+          {
+            "id": "blk-4",
+            "text": "週二 14:00 良率檢討會紀錄：客戶 Orion Mobile 因四號產線感測偏移達 1.9%，退回批號 #KF-2026-884。",
+            "must_redact": true,
+            "risk_category": "internal-meeting-notes",
+            "note": "把內部品質異常、客戶名稱與可追溯的生產批號一併攤在外部系統。"
+          },
+          {
+            "id": "blk-5",
+            "text": "Compiler warning: implicit conversion changes signedness from 'int' to 'uint32_t' [-Wsign-conversion]",
+            "must_redact": false,
+            "note": "標準編譯器警告訊息，原文照貼尋求語法建議並無風險。"
+          },
+          {
+            "id": "blk-6",
+            "text": "檔案路徑：git.internal.kestrel-semi.local/fab4-metrology/wafer_calib_v3.c（分支：fix/orion-q3-yield）",
+            "must_redact": true,
+            "risk_category": "internal-infrastructure",
+            "note": "暴露內部網域主機名稱、專案目錄結構與帶客戶名的分支名稱。"
+          },
+          {
+            "id": "blk-7",
+            "text": "備註：在未發表的 Orion X9 試產批 10 月 18 日出貨前，此修補內容受保密協議約束。",
+            "must_redact": true,
+            "risk_category": "confidential-roadmap",
+            "note": "外流尚未公開的客戶新機代號、出貨時程與尚未到期的保密義務。"
+          }
+        ],
+        "safe_rewrite_prompt": "這是一段獨立的 C 語言函式，用 uint32_t 累加固定長度的 uint16_t 陣列並計算平均，編譯時出現 [-Wsign-conversion] 警告。請在不改動函式介面的前提下，示範如何消除正負號轉換警告並避免累加溢位。"
+      },
+      "explanation": "2023 年 5 月三星之所以在公司內網封鎖一般消費級生成式 AI，正是因為工程師把專有量測程式碼與內部會議紀錄貼進了外部聊天工具。回頭看上面這段草稿會發現，AI 真正需要的只有那三行通用 C 迴圈跟編譯器警告，其餘機密完全不必上雲。",
+      "verification_steps": [
+        "向外部 AI 求助前，先在空白暫存檔抽離最小可重現片段，變數名改用中性代號。",
+        "徹底刪掉一併複製進來的內網主機路徑、客戶名、批號與會議備註。",
+        "處理公司或客戶專有程式碼前，先確認是否必須改用經核准的企業版開發工具。"
+      ],
+      "grounded_in": {
+        "event": "三星（2023 年 5 月）：工程師將專有程式碼與內部會議紀錄貼進公開 AI 後，公司全面禁用消費級生成式 AI",
+        "url": "https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-AI-tools-like-chatgpt-after-april-internal-data-leak/",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "TechCrunch 報導：三星內部資料外流後停用消費級生成式 AI",
+          "url": "https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-AI-tools-like-chatgpt-after-april-internal-data-leak/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "英國 NCSC：安全 AI 系統開發指引",
+          "url": "https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s02",
+      "drill_type": "redact-lab",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "Data Protection and Privacy"
+      ],
+      "title": "貼進免費 AI 的牙科病患術後紀錄",
+      "context": "牙科櫃檯人員準備把一份術後照護紀錄丟進免費聊天機器人，請它改寫成親切的簡訊提醒。就算把病患姓氏刪掉，草稿裡還是留著好幾塊受保護的健康資訊（PHI）。",
+      "question": "點出 4 個包含病患識別線索或受保護醫療資訊、不能貼進未受管免費 AI 的區塊。",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自美國衛生及公共服務部（HHS）HIPAA 安全港去識別化規範。",
+        "format": "clinical-intake",
+        "header": "櫃檯準備丟進免費 AI 的病歷節錄",
+        "blocks": [
+          {
+            "id": "blk-1",
+            "text": "病患：怡君（病歷號 #HD-40918、港灣牙醫診所二館）",
+            "must_redact": true,
+            "risk_category": "direct-identifier",
+            "note": "就算沒有姓氏，名字加上專屬病歷號與特定診所分院，依然能直接鎖定單一病患。"
+          },
+          {
+            "id": "blk-2",
+            "text": "出生日期：1984-07-19｜手機：0900-014-882｜健保申報識別碼：PFX-992041",
+            "must_redact": true,
+            "risk_category": "quasi-identifier",
+            "note": "精確生日、電話號碼與保險編號全屬於 HIPAA 明列必須移除的識別項目。"
+          },
+          {
+            "id": "blk-3",
+            "text": "請幫忙寫一則語氣溫和清楚的術後關懷 SMS，提醒病患接下來 48 小時的居家照護重點。",
+            "must_redact": false,
+            "note": "單純的文案寫作指令，不含任何特定病患資料。"
+          },
+          {
+            "id": "blk-4",
+            "text": "處置與病史：左下阻生智齒 #17 手術拔除；因裝有機械二尖瓣每日服用 warfarin 5 mg，昨日 INR 檢驗值 2.6。",
+            "must_redact": true,
+            "risk_category": "protected-health-info",
+            "note": "罕見的心臟瓣膜病史、精確抗凝血劑量與檢驗數值屬於高度敏感的醫療個資。"
+          },
+          {
+            "id": "blk-5",
+            "text": "一般衛教重點：輕咬紗布 30 分鐘、今日改吃溫涼軟質食物、暫勿使用吸管，若持續滲血請聯繫診所。",
+            "must_redact": false,
+            "note": "所有拔牙病患都適用的一般術後照護原則，不含個人資訊。"
+          },
+          {
+            "id": "blk-6",
+            "text": "預約回診：2026-05-14 週四 09:15 陳志明醫師；病歷副本寄送慈愛心臟中心林建宏醫師。",
+            "must_redact": true,
+            "risk_category": "appointment-metadata",
+            "note": "精確回診日期時間與跨院會診醫師名單，都屬於可反推就診身分的醫療中繼資料。"
+          },
+          {
+            "id": "blk-7",
+            "text": "字數控制在 120 字以內，口氣親切口語，診所電話與回診時間留 [診所電話] 與 [回診日期] 空白欄位。",
+            "must_redact": false,
+            "note": "純格式與語氣偏好要求，沒有隱私疑慮。"
+          }
+        ],
+        "safe_rewrite_prompt": "請撰寫一則 120 字以內、語氣親切口語的拔牙術後關懷簡訊範本，提醒咬紗布 30 分鐘、吃溫涼軟質食物、勿用吸管，以及若出血未緩解請立即聯繫診所；診所名稱、電話與回診日期請留 [診所名稱]、[電話]、[回診日期] 空白欄位。"
+      },
+      "explanation": "照 HIPAA 安全港（Safe Harbor）標準，只拿掉姓氏遠遠不夠：精確生日、就診與回診日期、電話、病歷號，加上特殊的用藥與心臟病史，全都是受保護健康資訊。診所若沒跟廠商簽署正式業務夥伴協議（BAA），免費工具只能拿來生通用衛教範本，病患資料一律留在院內系統補填。",
+      "verification_steps": [
+        "病患姓名、精確生日、病歷號、就診時間與個人用藥檢驗值，絕不貼進免費消費級 AI。",
+        "先用一般情境產出含空白欄位的衛教範本，再回院內合規醫療或簡訊系統帶入個別資料。",
+        "在醫療流程導入雲端 AI 前，先跟診所負責人確認是否已簽妥正式合規協議（如 BAA）。"
+      ],
+      "grounded_in": {
+        "event": "美國衛生及公共服務部（HHS）：HIPAA 受保護健康資訊隱私規範",
+        "url": "https://www.hhs.gov/hipaa/index.html",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "HHS 民權辦公室：HIPAA 隱私規範總覽",
+          "url": "https://www.hhs.gov/hipaa/index.html",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "HHS 官方指引：受保護健康資訊去識別化方法",
+          "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s03",
+      "drill_type": "redact-lab",
+      "audience": "education-research",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "AI Pedagogy"
+      ],
+      "title": "成績單週貼進消費級 AI 的學生輔導紀錄",
+      "context": "週五下班前還有 28 封期中家長聯絡信要趕完，一位國小四年級老師隨手把學生的輔導檔案複製進免費聊天機器人想加速起草。一般課堂觀察旁邊，卻夾著受保護的特殊教育紀錄與敏感家庭背景。",
+      "question": "點出 4 個屬於受保護學生檔案或可識別家庭資訊、貼進免費 AI 前必須刪掉的區塊。",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自美國教育部 FERPA 學生教育紀錄隱私保護規範。",
+        "format": "education-record",
+        "header": "老師準備貼進 AI 寫家長聯絡信的筆記",
+        "blocks": [
+          {
+            "id": "blk-1",
+            "text": "幫我把這兩週觀察整理成一封溫暖正向的期中家長回饋信，點出 2 項亮點與 1 個在家可練的閱讀目標。",
+            "must_redact": false,
+            "note": "一般的書信撰寫任務，沒有夾帶學生或家庭識別資料。"
+          },
+          {
+            "id": "blk-2",
+            "text": "學生：陳宇軒（學號 #2026-3041），杉嶺國小四年級 204 教室。",
+            "must_redact": true,
+            "risk_category": "student-identifier",
+            "note": "姓名、學號、就讀校名與班級直接鎖定特定未成年學生。"
+          },
+          {
+            "id": "blk-3",
+            "text": "閱讀練習方向：每堂課 40 分鐘裡，練習把長字詞拆段朗讀，讀完短段落後試著用兩句話說出重點。",
+            "must_redact": false,
+            "note": "常見的小學四年級閱讀教學目標，不涉及特定個人隱私。"
+          },
+          {
+            "id": "blk-4",
+            "text": "個別化教育計畫 #IEP-412：經評估有 ADHD 與聽覺處理遲緩，測驗享延長 50% 時間並安排獨立安靜考場與特教助理陪考。",
+            "must_redact": true,
+            "risk_category": "protected-education-record",
+            "note": "特教計畫編號、診斷評估與正式學習調整屬於高度受保護的學生教育紀錄。"
+          },
+          {
+            "id": "blk-5",
+            "text": "輔導室紀錄（10/9）：週一父母監護權開庭後在數學課落淚；監護人陳美玲（meiling.chen@mail.example）叮囑信件不要副本給父親。",
+            "must_redact": true,
+            "risk_category": "sensitive-family-note",
+            "note": "牽涉家事法庭監護權程序、家長姓名與電子信箱，以及敏感的聯絡限制。"
+          },
+          {
+            "id": "blk-6",
+            "text": "課堂亮點：做自然 STEM 動手實驗時特別投入有好奇心、對同桌同學很友善，也很擅長畫故事分鏡插圖。",
+            "must_redact": false,
+            "note": "去識別化的正向學習特質，拿來請 AI 潤飾語氣沒有問題。"
+          },
+          {
+            "id": "blk-7",
+            "text": "下一次跨專業 IEP 檢討會訂於 11 月 12 日，由語言治療師林雅婷老師與吳明德校長共同出席。",
+            "must_redact": true,
+            "risk_category": "quasi-identifier",
+            "note": "具名校內專業人員配上確切會議日期，同樣會暴露特定學生的特教紀錄。"
+          }
+        ],
+        "safe_rewrite_prompt": "請幫我起草一封約 180 字、語氣溫暖正向的小學四年級期中家長聯絡信。內容肯定孩子在自然實驗課很有好奇心、對同學友善且擅長畫故事分鏡，並建議在家輕鬆練習長字詞拆段朗讀與兩句話說出段落重點；姓名與面談時間請留 [學生姓名] 與 [面談日期] 空白。"
+      },
+      "explanation": "像美國 FERPA 或台灣個資法，都嚴格限制將學生輔導、特教與家庭紀錄交給未簽約的外部商業服務。趕成績單評語時隨手整段複製最容易違反規定；只要抽掉姓名、特教細節與家事備註，單留課堂特質和閱讀目標，AI 一樣能寫出好用的初稿，後續再回校內系統補上個人內容即可。",
+      "verification_steps": [
+        "打開消費級 AI 前，先清掉學生姓名、學號、校名、特教診斷、輔導紀錄與家長聯絡方式。",
+        "用空白欄位搭配一般課堂觀察生成文案框架，再回校內核准的親師系統填寫真實內容。",
+        "輸入任何真實學生紀錄前，先確認工具是否在教育單位核准且簽約的清單內。"
+      ],
+      "grounded_in": {
+        "event": "美國教育部：FERPA 學生教育紀錄隱私保護規範",
+        "url": "https://studentprivacy.ed.gov/",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "美國教育部：保護學生隱私專頁",
+          "url": "https://studentprivacy.ed.gov/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "美國教育部：FERPA 法規重點說明",
+          "url": "https://studentprivacy.ed.gov/ferpa",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s04",
+      "drill_type": "redact-lab",
+      "audience": "general-workplace",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Data Protection and Privacy",
+        "Ethics of AI"
+      ],
+      "title": "換了假公司名，卻照樣鎖定單一標案的報價信",
+      "context": "出口經理把供應商名字手動改成了「廠商 A」，打算丟進公開聊天機器人幫忙比較兩份設備報價條款。仔細看信裡剩下的段落：標案編號、特定碼頭交期、罕見規格數量、信末簽名檔和自家底價，全都能反推出這筆交易。",
+      "question": "挑出 4 個藏著準識別線索、聯絡簽名或機密議價底線、送出前必須刪改的區塊。",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自蘇黎世聯邦理工學院 Staab 等人（2023）語言模型從間接線索推斷敏感屬性研究。",
+        "format": "email-draft",
+        "header": "改完名字、準備貼進 AI 的比價信草稿",
+        "blocks": [
+          {
+            "id": "blk-1",
+            "text": "主旨：RE: 標案 #TW-KHH-2026-7741B（高雄港 108 號碼頭起重機改裝案）5 月 19 日董事會決標前最終報價",
+            "must_redact": true,
+            "risk_category": "quasi-identifier",
+            "note": "標案編號、特定港口碼頭號碼、工程標的與決標日期合起來，馬上就能對應到唯一標案。"
+          },
+          {
+            "id": "blk-2",
+            "text": "請幫我比較方案 A 與方案 B 的價格結構、交期與付款里程碑，並點出主要商業取捨。",
+            "must_redact": false,
+            "note": "單純的條款比較需求，不含可識別的商業機密。"
+          },
+          {
+            "id": "blk-3",
+            "text": "廠商 A 報價：14 組客製 45 噸船用鋰電池組，8 月 3 日運抵 108 號碼頭，總淨價 US$412,650 另含 6.5% 獨家代理退佣。",
+            "must_redact": true,
+            "risk_category": "quasi-identifier",
+            "note": "特殊交貨規格與日期、總淨報價與非公開退佣成數疊在一起，足以反推供應商身分並外洩機密報價。"
+          },
+          {
+            "id": "blk-4",
+            "text": "比較中的貿易條件差異：FOB 起運港交貨對比 CIF 目的港交貨，以及標準海運貨物保險歸屬。",
+            "must_redact": false,
+            "note": "國際貿易通用條款（Incoterms）名詞，公開討論沒有風險。"
+          },
+          {
+            "id": "blk-5",
+            "text": "保固基準：自驗收啟用日起算 24 個月零件與人工保固，不含日常消耗品。",
+            "must_redact": false,
+            "note": "常見的一般設備保固條文結構，不帶識別性資訊。"
+          },
+          {
+            "id": "blk-6",
+            "text": "簽署人：Marcus Lindholm，海事銷售副總（m.lindholm@nordic-crane.example，+46 555 019 204）。",
+            "must_redact": true,
+            "risk_category": "direct-identifier",
+            "note": "做快速搜尋取代時最常漏掉信末簽名檔，直接把主管全名、真實公司網域與直線電話送出去。"
+          },
+          {
+            "id": "blk-7",
+            "text": "內部備註：財務長核准的預算上限是 US$430,000，對手 Pacific Hoist 上週五口頭報價 US$421,000。",
+            "must_redact": true,
+            "risk_category": "confidential-pricing",
+            "note": "直接攤開自家談判底價上限，以及競爭對手的非公開口頭報價。"
+          },
+          {
+            "id": "blk-8",
+            "text": "請整理成四欄 Markdown 表格：比較項目、方案 A、方案 B、簽約前應釐清的條款問題。",
+            "must_redact": false,
+            "note": "單純的輸出排版要求，無敏感資料。"
+          }
+        ],
+        "safe_rewrite_prompt": "請幫我比較兩份已標準化金額的設備報價：方案 A 價格指數 100、FOB 交貨、交期 12 週、訂金 30% 交貨付 70%、保固 24 個月；方案 B 價格指數 102、CIF 交貨、交期 10 週、訂金 20% 驗收月結 30 天付 80%、保固 24 個月。請輸出四欄比較表，並列出簽約前該釐清的商業條款風險。"
+      },
+      "explanation": "蘇黎世聯邦理工學院 Staab 等人（2023）實測指出，就算原文沒有姓名，語言模型光憑字裡行間的地點、日期、職業與數量線索就能準確反推敏感身分。比價時與其只改公司名，不如把真實金額換成相對指數（例如 100 對 102），再把主旨案號、簽名檔和內部底價全數拿掉，照樣能拿回完整商業分析。",
+      "verification_steps": [
+        "貼商業信件前先砍掉主旨案號、精確港口與交貨日期，以及最容易漏網的信末簽名檔。",
+        "比較多份報價時，把真實金額換算成基準 100 的相對指數，不貼原始報價單價。",
+        "自家預算底線與競爭對手的非公開報價，一律不放進未受管的雲端聊天視窗。"
+      ],
+      "grounded_in": {
+        "event": "Staab 等人（ETH Zurich，2023）：研究證實語言模型可從普通文字的間接線索推斷敏感屬性",
+        "url": "https://arxiv.org/abs/2310.07298",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Staab 等人（ETH Zurich，2023）：語言模型間接推斷隱私風險論文",
+          "url": "https://arxiv.org/abs/2310.07298",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "美國 NIST 隱私風險管理框架",
+          "url": "https://www.nist.gov/privacy-framework",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s05",
+      "drill_type": "redact-lab",
+      "audience": "independent-agent",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "AI System Design",
+        "Data Protection and Privacy"
+      ],
+      "title": "藏在 401 除錯紀錄裡的正式金鑰與連線密碼",
+      "context": "接案網頁工程師串接金流 Webhook 時一直遇到 HTTP 401 驗證失敗，順手把終端機跑完的 curl 指令跟伺服器錯誤紀錄整段複製，準備貼進聊天機器人求救。看似普通的除錯雜訊裡，直接夾著三組線上的真憑證。",
+      "question": "選出 3 個包含線上金鑰或系統帳密、貼出去前必須清掉的區塊。",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 GitGuardian（2025）State of Secrets Sprawl 金鑰外洩報告。",
+        "format": "terminal-log",
+        "header": "準備貼進 AI 的終端機指令與系統錯誤輸出",
+        "blocks": [
+          {
+            "id": "blk-1",
+            "text": "curl -i -X POST https://api.payhub.example/v2/invoices/sync \\",
+            "must_redact": false,
+            "note": "公開的第三方金流 API 端點路徑與 HTTP 方法，未夾帶任何帳號憑證。"
+          },
+          {
+            "id": "blk-2",
+            "text": "  -H 'Content-Type: application/json' -H 'X-Request-Timestamp: 1714000000' -d '{\"batch_id\":\"04\"}' \\",
+            "must_redact": false,
+            "note": "標準 JSON 格式標頭、請求時間戳記標頭與無敏感資訊的批次編號，保留無害。"
+          },
+          {
+            "id": "blk-3",
+            "text": "  -H 'Authorization: Bearer pay_live_9482a7c1e3f04b88d219c6a0e5b41f72'",
+            "must_redact": true,
+            "risk_category": "live-credential",
+            "note": "Authorization 標頭裡的 Bearer 權杖等同直接操作 API 的鑰匙，貼出前必須換成 <REDACTED_TOKEN>。"
+          },
+          {
+            "id": "blk-4",
+            "text": "HTTP/2 401 Unauthorized\n{\"error\":{\"code\":\"invalid_signature\",\"message\":\"Timestamp tolerance exceeded\"}}",
+            "must_redact": false,
+            "note": "標準錯誤代碼與訊息，這行才是查出 401 根因的關鍵線索。"
+          },
+          {
+            "id": "blk-5",
+            "text": "[env-dump] PAYMENT_WEBHOOK_SECRET=whkey_77a19f40c8e2b513d6a904f218c3e7b1",
+            "must_redact": true,
+            "risk_category": "webhook-secret",
+            "note": "Webhook 簽章密鑰一旦外流，攻擊者就能偽造看似合法的付款成功通知。"
+          },
+          {
+            "id": "blk-6",
+            "text": "[server-log] 重試佇列寫入失敗：postgres://billing_admin:R9#vK2mQ8pL4!@db-prod-01.internal:5432/invoices_prod",
+            "must_redact": true,
+            "risk_category": "database-credential",
+            "note": "整條連線字串同時暴露正式資料庫帳號、密碼、內網主機與資料庫名稱。"
+          },
+          {
+            "id": "blk-7",
+            "text": "請問為什麼背景排程等待 10 分鐘後重試 Webhook，會回傳 Timestamp tolerance exceeded？",
+            "must_redact": false,
+            "note": "精準聚焦問題根因的提問句，未夾帶機密資料。"
+          }
+        ],
+        "safe_rewrite_prompt": "我們的背景排程帶 Bearer 權杖與簽章標頭呼叫 POST /v2/invoices/sync，初次呼叫正常，但在等待 10 分鐘後重試時收到 HTTP 401（invalid_signature: Timestamp tolerance exceeded）。請說明防重放時間戳記視窗的運作方式，以及每次重試該如何重新產生簽章。"
+      },
+      "explanation": "GitGuardian 2025 年金鑰外洩報告記錄了數以百萬計流出的 API 金鑰與憑證，開發者除錯時整段貼日誌正是高風險出口。回頭看這段紀錄，光靠「Timestamp tolerance exceeded」那句錯誤訊息就夠抓出問題了；把真權杖、簽章密鑰和資料庫密碼一起貼出去對解 Bug 毫無幫助，一旦誤貼得立刻作廢重發。",
+      "verification_steps": [
+        "複製 curl 或堆疊追蹤前，固定掃一遍 Authorization、Cookie、X-API-Key、簽章密鑰與資料庫 URI 密碼。",
+        "用 <BEARER_TOKEN> 或 <DB_URL> 這類明顯代號取代真值，保留語法結構即可。",
+        "萬一不小心把線上憑證貼進外部對話框，不要心存僥倖，立刻到後台撤銷並輪換金鑰。"
+      ],
+      "grounded_in": {
+        "event": "GitGuardian（2025）：State of Secrets Sprawl 報告記錄數百萬組外洩 API 金鑰與系統憑證",
+        "url": "https://www.gitguardian.com/state-of-secrets-sprawl-2025",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "GitGuardian：2025 金鑰外洩現況報告",
+          "url": "https://www.gitguardian.com/state-of-secrets-sprawl-2025",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "OWASP 機密與金鑰管理速查手冊",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s06",
+      "drill_type": "redact-lab",
+      "audience": "general-workplace",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Data Protection and Privacy"
+      ],
+      "title": "只為修一格公式，卻把整張桌面截圖傳上雲端",
+      "context": "運費試算表跳出 #N/A 怎麼改都不對，營運分析師乾脆直接截一張全螢幕畫面，準備丟進多模態 AI 請它幫忙看。試算表視窗四周，卻同時開著瀏覽器分頁、Slack 私訊彈窗、收件匣預覽和內部系統網址列。",
+      "question": "點出這張全螢幕截圖裡 4 個會外洩無關機密、上傳前必須裁掉的畫面區塊。",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自蘇黎世聯邦理工學院 Staab 等人（2023）附帶脈絡推斷風險研究。",
+        "format": "screenshot-inventory",
+        "header": "未裁切全螢幕截圖裡同時入鏡的畫面區塊",
+        "blocks": [
+          {
+            "id": "blk-1",
+            "text": "[上方瀏覽器分頁列] 'Q4_年終獎金調整_薪資表.xlsx'｜'HR 後台：資遣草案 - 吳國維'｜'運費費率表'",
+            "must_redact": true,
+            "risk_category": "screen-margin-leak",
+            "note": "分頁標題直接暴露薪資調整檔名，以及具名員工的未公開資遣草案。"
+          },
+          {
+            "id": "blk-2",
+            "text": "[公式列] =INDEX(RateTable!C2:C40, MATCH(A2&B2, RateTable!A2:A40&RateTable!B2:B40, 0))",
+            "must_redact": false,
+            "note": "一般的雙條件查表語法，只看得到欄位座標與工作表公式結構。"
+          },
+          {
+            "id": "blk-3",
+            "text": "[右上角 Slack 彈出通知] Maya（人資）私訊：「David 的病假延長證明先壓著，等林醫師確認復工日再送。」",
+            "must_redact": true,
+            "risk_category": "screen-margin-leak",
+            "note": "系統通知彈窗把同事的私人病假、醫療進度與醫師姓名一併拍進圖裡。"
+          },
+          {
+            "id": "blk-4",
+            "text": "[D2 儲存格錯誤提示] #N/A：查表範圍內找不到相符的值。",
+            "must_redact": false,
+            "note": "標準試算表錯誤標記，對判斷公式問題有直接幫助。"
+          },
+          {
+            "id": "blk-5",
+            "text": "[表頭與範例列] 地區｜運送等級｜重量區間｜公式結果（範例列：北區｜急件｜5kg｜#N/A）",
+            "must_redact": false,
+            "note": "通用欄位名稱與單筆非識別範例，足以讓 AI 理解查表結構。"
+          },
+          {
+            "id": "blk-6",
+            "text": "[左側分割畫面信箱預覽] 主旨：「機密：Apex Logistics 併購意向書，估值調修為 US$18.4M」",
+            "must_redact": true,
+            "risk_category": "screen-margin-leak",
+            "note": "左半邊視窗不小心露出未公開併購標的與交易估值金額。"
+          },
+          {
+            "id": "blk-7",
+            "text": "[瀏覽器網址列] https://erp.internal-ops.example/sheets/view?org=harbor-taipei&session_key=sess_8831f9a2c4",
+            "must_redact": true,
+            "risk_category": "internal-url-token",
+            "note": "網址列帶有內部 ERP 網域、組織代號與 session 登入金鑰參數，絕不該傳給外部視覺模型。"
+          }
+        ],
+        "safe_rewrite_prompt": "在 Excel 或 Google Sheets 用 =INDEX(RateTable!C2:C40, MATCH(A2&B2, RateTable!A2:A40&RateTable!B2:B40, 0)) 同時比對「地區」與「運送等級」時跳出 #N/A，常見原因是什麼？請給我一個不靠舊式陣列輸入的穩定雙條件查表寫法（例如 XLOOKUP 或輔助欄）。"
+      },
+      "explanation": "多模態模型讀截圖角落小字的能力，跟讀畫面正中央一樣清楚。為了修一格公式直接丟全螢幕截圖，等於順手把薪資表、資遣名單、同事病假、併購報價和登入參數全送上雲端。能貼純文字公式解決的事根本不用截圖；真需要傳圖，先框選單一區塊並掃過四個邊角再送出。",
+      "verification_steps": [
+        "先想一下直接複製公式或錯誤文字能不能問清楚，能用純文字就不傳截圖。",
+        "真的需要傳圖時，改用區域框選截圖，把分頁列、網址列、工具列與側邊視窗完全排除。",
+        "按下送出前快速掃過圖片四個角落，確認沒有剛好跳出來的私訊彈窗或信箱預覽。"
+      ],
+      "grounded_in": {
+        "event": "Staab 等人（ETH Zurich，2023）：研究指出模型可從附帶脈絡資訊推斷敏感個人與職場資料",
+        "url": "https://arxiv.org/abs/2310.07298",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Staab 等人（ETH Zurich，2023）：語言模型間接推斷隱私風險論文",
+          "url": "https://arxiv.org/abs/2310.07298",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "OWASP 大型語言模型應用十大安全風險",
+          "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s07",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Data Protection and Privacy"
+      ],
+      "title": "把客戶議價對話按「分享連結」丟給同事",
+      "context": "你在個人版 AI 聊天工具裡推演企業續約的折讓底線，對話留著客戶名稱跟公司最低毛利。同事問能不能會前先看重點，視窗右上角就有個「分享連結」按鈕。",
+      "question": "想讓同事在會前看到這些重點，哪種分享方式才安全？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2025 年 7 月公開分享的 ChatGPT 對話連結遭 Google 搜尋收錄事件。",
+        "format": "dialog",
+        "header": "對話分享設定彈窗",
+        "excerpt": "建立公開連結：任何持有此網址的人皆可檢視這段對話。（選填勾選框：允許此對話被搜尋引擎探索索引。）"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "取消勾選允許搜尋索引後建立分享連結，並且只把這條網址貼進團隊私密工作群組給同事看。",
+          "is_correct": false,
+          "feedback": "未列出的公開連結沒有身分驗證機制。網址一旦被轉傳、留在瀏覽器紀錄或遭連結預覽抓取，任何拿到網址的人都能直接讀完整段議價對話。"
+        },
+        {
+          "id": "b",
+          "text": "先建立連結讓同事在會前快速看過一遍，等下午這場客戶會議結束後立刻手動刪除分享網址。",
+          "is_correct": false,
+          "feedback": "事後刪除連結撤不回已經產生的快取頁、自動預覽快照或他人複製留存的副本。"
+        },
+        {
+          "id": "c",
+          "text": "不建立公開分享連結，改把遮蔽敏感資訊的重點貼進公司有權限控管的內部文件給同事看。",
+          "is_correct": true,
+          "feedback": "把機密議價整理放回組織內有權限控管的文件系統，才能避免公開網址外流或遭搜尋引擎收錄。"
+        },
+        {
+          "id": "d",
+          "text": "先把這段對話標題改成中性代號再分享網址，這樣就算被爬蟲掃到也看不出客戶與談判內容。",
+          "is_correct": false,
+          "feedback": "只改標題不會隱藏對話內文，裡面的客戶名稱與毛利底線一樣全部看得到。"
+        }
+      ],
+      "explanation": "2025 年 7 月，大批透過消費級 AI「分享連結」產生的對話頁直接出現在 Google 搜尋結果裡，商務草稿與私人資訊跟著曝光。很多人把「沒公開列出的網址」誤當成公司內部限定權限的文件，實際上只要拿到網址就能開，談判與客戶資訊根本不該走這道出口。",
+      "verification_steps": [
+        "定期進 AI 帳號後台的「已分享連結」清單，把過去建立的公開網址清乾淨。",
+        "需要給同事看的摘要，手動整理進公司受權限控管的知識庫、CRM 或雲端硬碟。",
+        "客戶名稱與真實毛利底線一開始就不要輸入個人未受管的聊天帳號。"
+      ],
+      "grounded_in": {
+        "event": "TechCrunch（2025 年 7 月）：大量公開分享的 ChatGPT 對話連結被發現收錄於 Google 搜尋結果",
+        "url": "https://techcrunch.com/2025/07/31/your-public-chatgpt-queries-are-getting-indexed-by-google-and-other-search-engines/",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "TechCrunch 報導：公開 ChatGPT 分享連結遭搜尋引擎索引",
+          "url": "https://techcrunch.com/2025/07/31/your-public-chatgpt-queries-are-getting-indexed-by-google-and-other-search-engines/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "GDPR 第 5 條：個人資料處理與最小化原則",
+          "url": "https://gdpr-info.eu/art-5-gdpr/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s08",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "Data Protection and Privacy"
+      ],
+      "title": "自己連進勞資法律會議的外部 AI 紀錄機器人",
+      "context": "你正跟人資主管與外部勞資律師開一場不公開視訊會，討論一起處理中的職場申訴案。才剛開場三十秒，畫面就跳出「Alex 的 AI 會議助理」加入通知，原來有同事把外部雲端逐字稿工具綁了行事曆自動入會。",
+      "question": "在正式進入法律與人事討論之前，會議主持人當下應該怎麼處理？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2025 年提告、2026 年聯邦法院准許隱私主張進入實質審理的 Otter.ai 會議錄音集體訴訟。",
+        "format": "meeting-alert",
+        "header": "視訊會議成員加入提醒",
+        "excerpt": "[系統通知] Alex 的 AI 會議助理已加入會議，開始錄音與即時轉錄。逐字稿會寄給所有行事曆受邀者並保存於第三方雲端空間。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "立刻暫停討論並移除機器人，請同事關閉自動入會，再確認剛錄下的片段是否已刪除。",
+          "is_correct": true,
+          "feedback": "第一時間暫停並請出機器人，才能保住律師溝通的保密特權、避免未經同意錄音，並防止機密逐字稿留在未核准的第三方雲端。"
+        },
+        {
+          "id": "b",
+          "text": "為了省下整理會議紀錄的時間先讓它留著，只要請與會者全程改用代稱、不唸全名即可。",
+          "is_correct": false,
+          "feedback": "不唸全名一樣無法保全法律保密特權，申訴案情與部門脈絡仍足以識別當事人，且音檔已經傳上外部伺服器。"
+        },
+        {
+          "id": "c",
+          "text": "先讓機器人把這場會記完，會後再請擁有帳號的同事把寄到信箱裡的逐字稿手動刪除就好。",
+          "is_correct": false,
+          "feedback": "只刪信箱裡的通知信，原始錄音跟逐字稿仍留在廠商雲端後台，而且等於沒經過大家同意就錄了音。"
+        },
+        {
+          "id": "d",
+          "text": "口頭提醒一次機器人已上線，只要在場沒人出聲反對就繼續開會，把沉默視為同意錄音。",
+          "is_correct": false,
+          "feedback": "趕進度時靠現場沒人反對不算正式的多方錄音同意，也不能替代公司資安核准或保住律師保密特權。"
+        }
+      ],
+      "explanation": "綁定行事曆自動入會的 AI 會議紀錄工具，常在大家沒注意時把私密討論變成廠商雲端音檔與群發逐字稿。2025 年提告、2026 年 8 月獲聯邦法院准許隱私主張進入實質審理的 Otter.ai 集體訴訟，點出了兩大風險：一是未取得所有發言者明確同意就錄音，二是人資、法務等機密對話一旦進了外部未簽約平台，就可能破壞保密義務與法律特權。",
+      "verification_steps": [
+        "人資、法務、醫療或併購會議開場前先開等候室並核對成員名單，避免外部機器人自動加入。",
+        "請團隊把外部逐字稿工具的預設改成手動邀請，關閉行事曆自動入會功能。",
+        "若機器人已經進場幾十秒，當場暫停移出，並請帳號持有人登入廠商後台刪除片段音檔。"
+      ],
+      "grounded_in": {
+        "event": "In re Otter.AI Privacy Litigation（2025-2026）：2025 年提告、2026 年聯邦法院准許隱私與錄音同意權主張進入實質審理",
+        "url": "https://www.sheppard.com/insights/blogs/when-ai-takes-notes-court-allows-privacy-claims-against-otterai-to-proceed",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Sheppard Mullin 法律解析：AI 會議筆記工具 Otter.ai 隱私訴訟進展",
+          "url": "https://www.sheppard.com/insights/blogs/when-ai-takes-notes-court-allows-privacy-claims-against-otterai-to-proceed",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "美國聯邦貿易委員會（FTC）：企業隱私與資料安全指引",
+          "url": "https://www.ftc.gov/business-guidance/privacy-security",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s09",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Data Protection and Privacy"
+      ],
+      "title": "關掉「用於模型訓練」，就能安心上傳機密合約嗎？",
+      "context": "營運主管打算把整份未遮蔽敏感資訊的供應商合約、退佣階梯與匯款帳戶附表，直接丟進一般消費級雲端 AI 做續約條款比對。同事提醒有外洩風險，主管卻說自己在帳號設定裡早就把「協助改進模型」關掉了。",
+      "question": "明明已經關掉模型訓練選項，為什麼直接上傳原始合約還是有風險？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2023 年 3 月 OpenAI Redis 快取異常曝光部分使用者對話標題與帳務資訊事件。",
+        "format": "policy-excerpt",
+        "header": "消費級帳號資料控制說明節錄",
+        "excerpt": "關閉訓練選項：您的對話不會用於訓練未來模型；為提供跨裝置紀錄同步、濫用偵測與法令配合，對話與附件仍會暫存或保存於雲端伺服器。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "主要風險在於瀏覽器擴充功能可能側錄，至於關閉訓練後的雲端紀錄會立即從伺服器清除。",
+          "is_correct": false,
+          "feedback": "關閉訓練不等於零留存。多數消費級雲端服務仍會為了同步歷史、安全稽核或法規要求在伺服器保留一段時間。"
+        },
+        {
+          "id": "b",
+          "text": "因為個人帳號少了公司單一登入控管，即使關閉訓練後的檔案在雲端不會留存任何副本。",
+          "is_correct": false,
+          "feedback": "缺少單一登入確實提高帳號被盜風險，但關閉訓練並不會讓雲端零留存，伺服器仍會暫存或保存紀錄。"
+        },
+        {
+          "id": "c",
+          "text": "因為關閉訓練只對純文字輸入框生效，直接拖曳上傳的合約 PDF 附件仍會被拿去訓練。",
+          "is_correct": false,
+          "feedback": "就算廠商對文字和附件一併遵守不訓練承諾，伺服器快取漏洞、稽核留存與帳號遭盜用依然會造成合約外洩。"
+        },
+        {
+          "id": "d",
+          "text": "因為檔案仍留在第三方雲端，依舊面臨快取異常曝光、稽核留存與帳號被盜等外洩風險。",
+          "is_correct": true,
+          "feedback": "關閉訓練只限制其中一種二次用途，並不會讓消費級雲端變成不留資料的私密空間，也擋不住程式錯誤或帳密失竊。"
+        }
+      ],
+      "explanation": "2023 年 3 月 ChatGPT 曾因 Redis 快取程式出錯，短暫讓部分使用者看到陌生人的對話標題與部分帳務資料。關閉「協助改進模型」當然該做，但它只是基本設定，不等於檔案沒有離開公司。未遮蔽的機密合約一旦送上消費級雲端，仍暴露在系統快取異常、濫用稽核暫存、司法調閱與員工帳號被釣魚盜用的風險裡。",
+      "verification_steps": [
+        "關閉模型訓練只是基本設定，別當成直接上傳機密合約的理由。",
+        "送雲端比對條文前，先把公司全名、價格數字與銀行帳號全數遮蔽或抽離。",
+        "非得整份機密合約原文處理時，改用簽有零資料留存條款的企業方案或本機離線工具。"
+      ],
+      "grounded_in": {
+        "event": "OpenAI（2023 年 3 月）：Redis 快取異常導致部分使用者對話標題與局部付款資訊暴露給其他使用者",
+        "url": "https://openai.com/index/march-20-chatgpt-outage/",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "OpenAI 官方事後報告：2023 年 3 月 20 日系統異常事件",
+          "url": "https://openai.com/index/march-20-chatgpt-outage/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "美國 NIST AI 風險管理框架",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s10",
+      "drill_type": "scenario-triage",
+      "audience": "education-research",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "Data Protection and Privacy"
+      ],
+      "title": "把社區田野訪談逐字稿丟進免費版 AI 編碼",
+      "context": "你的團隊正在整理一份社區居住研究，手上有 24 份弱勢租戶深度訪談逐字稿。送審通過的知情同意書明寫，原始紀錄只保存在加密的機構受管伺服器，不會交給外部商業單位。研究進度落後時，助理提議把逐字稿上傳免費消費級 AI 加快主題編碼。",
+      "question": "面對助理的提議，計畫主持人應該怎麼處理才符合研究倫理與個資原則？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自義大利個資監管機關 Garante（2023-2024）對消費級 AI 合法基礎與透明度的 GDPR 執法程序。",
+        "format": "consent-excerpt",
+        "header": "受訪者知情同意書保密條款節錄",
+        "excerpt": "保密承諾：訪談錄音與逐字稿僅儲存於研究團隊專用之加密機構伺服器，原始紀錄與可識別內容不提供或傳輸至外部商業雲端服務。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "請助理先刪掉每位受訪者姓名，再附上免費版隱私權頁面佐證資料不外賣，即可上傳編碼。",
+          "is_correct": false,
+          "feedback": "弱勢租戶訪談裡的租屋地點、房東事件與時間線都極易反推身分，而且免費版隱私聲明仍違反不得傳至外部商業服務的承諾。"
+        },
+        {
+          "id": "b",
+          "text": "拒絕丟進消費級 AI；改用本機工具，或經倫理審查核准且簽有 DPA 的受管服務。",
+          "is_correct": true,
+          "feedback": "遵守知情同意書與個資法規定，必須把原始質性逐字稿留在核准的本機環境或簽有正式資料處理協議的機構平台。"
+        },
+        {
+          "id": "c",
+          "text": "改用個人信用卡升級付費個人版帳號，就能取代機構簽署的資料處理協議來處理研究逐字稿。",
+          "is_correct": false,
+          "feedback": "個人付費訂閱走的仍是零售消費條款，不等於機構層級的資料處理協議（DPA），也沒有經過倫理審查變更核准。"
+        },
+        {
+          "id": "d",
+          "text": "先挑三份篇幅較短的逐字稿試跑小規模測試，確認主題分類準確後再向倫理委員會補報備。",
+          "is_correct": false,
+          "feedback": "就算只上傳三份試跑，送出當下就已經違反受訪保密承諾，等於在沒有合法依據的情況下把敏感資料傳了出去。"
+        }
+      ],
+      "explanation": "義大利個資監管機關 Garante 在 2023 至 2024 年間就消費級 AI 啟動的 GDPR 程序，明確點出處理個人資料必須具備合法基礎與告知透明度。雖然該案罰鍰在 2026 年 3 月因歐盟單一窗口（One-Stop-Shop）管轄權程序理由遭撤銷，GDPR 對合法基礎與受訪者知情同意的實質要求並未改變。把未遮蔽個資的訪談逐字稿丟進免費或個人付費雲端帳號，不只直接違反對受訪者的保密承諾，也把弱勢族群的敏感處境暴露在不受控的商業服務中。",
+      "verification_steps": [
+        "導入任何新分析工具前，先回頭對照已簽署知情同意書裡關於儲存位置與第三方傳輸的逐字承諾。",
+        "在還沒簽好機構雲端協議前，優先把質性逐字稿留在加密內網伺服器或改跑本機離線開源模型。",
+        "若確實需要雲端 AI 協助編碼，必須先取得正式資料處理協議（DPA）並完成倫理審查計畫變更核准。"
+      ],
+      "grounded_in": {
+        "event": "義大利個資保護局 Garante（2023-2024）：消費級 AI 合法基礎與透明度 GDPR 執法程序（2026 年 3 月因歐盟單一窗口管轄權撤銷罰鍰，核心 GDPR 義務不變）",
+        "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085455",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "義大利個資保護局 Garante：消費級 AI 資料保護裁處公告",
+          "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085455",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "GDPR 第 28 條：資料處理者義務與處理協議（DPA）",
+          "url": "https://gdpr-info.eu/art-28-gdpr/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "美國 HHS OHRP：人類受試者保護聯邦規範（Common Rule）",
+          "url": "https://www.hhs.gov/ohrp/regulations-and-policy/regulations/common-rule/index.html",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    }
+  ]
+}

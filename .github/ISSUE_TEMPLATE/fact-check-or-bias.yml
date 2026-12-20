@@ -1,0 +1,36 @@
+name: Report Factual Error, Dead Link, or Bias
+description: Flag an inaccurate claim, broken reference link, unclear question, or unintended bias in a module.
+title: "[Fact Check] <scenario-id>: "
+labels: ["fact-check", "triage"]
+body:
+  - type: input
+    id: scenario_id
+    attributes:
+      label: Scenario or Module ID
+      placeholder: "e.g., m01-s03 or m01-briefing"
+    validations:
+      required: true
+  - type: dropdown
+    id: locale
+    attributes:
+      label: Language edition
+      options:
+        - English (en)
+        - Traditional Chinese (zh-Hant)
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: issue_detail
+    attributes:
+      label: What is wrong or misleading?
+      placeholder: Describe the factual error, broken URL, ambiguity, or bias clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: primary_source
+    attributes:
+      label: Primary source or verification link
+      placeholder: Paste an official record, peer-reviewed DOI, or authoritative reference.
+    validations:
+      required: false

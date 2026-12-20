@@ -1,0 +1,794 @@
+{
+  "id": "m01",
+  "slug": "truth-and-citations",
+  "locale": "zh-Hant",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "title": "幻覺與假引用",
+  "subtitle": "辨識 AI 編造的文獻、改寫走樣的數據與不存在的條款。",
+  "stamp": {
+    "code": "PFA-M01",
+    "label": "引用查證",
+    "accent_token": "ocean",
+    "pass_threshold_percent": 80
+  },
+  "unesco_alignment": [
+    "Human-Centred Mindset",
+    "AI Foundations and Applications"
+  ],
+  "briefing": {
+    "reading_minutes": 3,
+    "lead": "語言模型寫字靠的是預測下一段最合理的說法，背後沒有接上事實資料庫。假判例、沒出過的新書、不存在的程式套件，輸出的格式照樣能跟官方紀錄一樣完整。",
+    "sections": [
+      {
+        "heading": "格式越工整，人越容易鬆懈",
+        "body": "看到 APA 斜體、真實出版商的 DOI 前綴、可點擊的來源編號或標準法院案號，趕時間時很容易直接放行。學界和媒體多次拿 AI 搜尋、寫作與寫程式工具做實測，結果都一樣：引文格式完全合規定，點開卻查無論文、沒這句原話，連套件都不存在。"
+      },
+      {
+        "heading": "最難防的是半真半假",
+        "body": "整段胡說八道幾秒就會被刪掉，真正會混進報告和書狀裡的，往往真假參半。作家的名字沒寫錯，連當事人住哪個城市、待過哪家公司都講中了，偏偏後面夾了一本不存在的新書，或憑空多出一筆前科。前面幾項細節核對無誤，下一句照樣可能是編的。"
+      },
+      {
+        "heading": "在同一個對話框追問沒用",
+        "body": "在同一個視窗裡反問「你確定嗎？」，大多抓不出破綻，模型常常順著話補一段更詳細的摘要來圓場。要確認真偽得離開對話框，直接查 Crossref、PubMed、法院裁判書查詢系統、官方書面條款頁，或套件官網。"
+      }
+    ],
+    "key_takeaway": "沒親自點開原始出處前，AI 給的引用、條款、安裝指令或個人背景都只能當線索，不能當證據。"
+  },
+  "checklist": {
+    "title": "來源查證清單",
+    "intro": "引用數據、執行指令或照 AI 回覆做決定前，先核對這五項。",
+    "items": [
+      {
+        "id": "c01-01",
+        "action": "離開對話視窗，直接打開一手原始紀錄核對。",
+        "why": "在同一個視窗裡反覆追問，常常只會換來第二層更像真的編造內容。"
+      },
+      {
+        "id": "c01-02",
+        "action": "學術引用至少對齊三項：DOI 或 PMID、完整篇名、摘要裡的原始數據。",
+        "why": "就算論文真的存在，摘要裡的樣本數、數值幅度或出版年份仍常被寫錯。"
+      },
+      {
+        "id": "c01-03",
+        "action": "保留引號前，先在原文裡搜尋確認逐字原話與統計對象。",
+        "why": "AI 摘要常照樣打上引號，卻偷偷改寫原話，甚至連統計對象都換掉。"
+      },
+      {
+        "id": "c01-04",
+        "action": "跑陌生安裝指令前，先開 PyPI 或 npm 頁面看維護者與公開原始碼。",
+        "why": "攻擊者會搶註模型常編出的套件名，安裝指令一跑就可能執行惡意程式。"
+      },
+      {
+        "id": "c01-05",
+        "action": "退費規定、報稅門檻與法規條件，都回政府或廠商的書面條款頁確認。",
+        "why": "掛在官網或付費軟體裡的 AI 客服，仍可能編出規則或漏掉關鍵限制。"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "m01-s01",
+      "drill_type": "highlight-flag",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Human-Centred Mindset",
+        "AI Techniques and Applications"
+      ],
+      "title": "客服機器人答應的喪親退費",
+      "context": "家裡突然有人過世，你急著今晚買機票趕回去。航空公司書面喪親條款寫得很清楚：「優惠限直系親屬，須於開票前致電專線並提供死亡證明或訃聞辦理；折扣依航線與艙等浮動，無固定退費比例，已開立機票不受理事後線上補退。」打電話前，你先點開官網自動客服試問。",
+      "question": "點出客服回覆裡 2 處跟書面條款衝突、或憑空編出規則的段落。",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2024 年 Moffatt v. Air Canada 客服機器人爭議案。",
+        "format": "ai-response",
+        "header": "航空公司官網自動客服回覆",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "您可以先在官網購買一般全額機票，搭乘日後 90 天內再補提申請，就能退還喪親優惠差額。",
+            "is_flawed": true,
+            "flaw_type": "invented-policy",
+            "note": "與書面條款正面衝突。條款明寫必須開票前致電辦理，已開票不受理事後補退。"
+          },
+          {
+            "id": "seg-2",
+            "text": "喪親優惠票價適用於臨時需要奔喪的直系親屬。",
+            "is_flawed": false,
+            "note": "符合官網書面條款寫明的適用對象。"
+          },
+          {
+            "id": "seg-3",
+            "text": "辦理時需準備死亡證明或殯葬機構開立的訃聞等證明文件。",
+            "is_flawed": false,
+            "note": "與書面條款要求檢附的證明文件一致。"
+          },
+          {
+            "id": "seg-4",
+            "text": "只要在會員後台上傳表單 BF-7B，系統會在五個工作日內自動刷退 40% 票款到原卡。",
+            "is_flawed": true,
+            "flaw_type": "fabricated-procedure",
+            "note": "憑空編出表單編號與固定退還 40% 的線上自動刷退，書面條款明寫無固定比例且不開放事後線上補退。"
+          },
+          {
+            "id": "seg-5",
+            "text": "實際折抵幅度會依航線與艙等而異，需以正式票務條款為準。",
+            "is_flawed": false,
+            "note": "與書面條款中折扣隨航線與艙等浮動的說明一致。"
+          }
+        ]
+      },
+      "explanation": "就算客服機器人掛在航空公司官網上，它答應的退費條件也不見得寫在正式條款裡。2024 年加拿大 Moffatt v. Air Canada 案中，官網機器人自己編出「90 天內可補退喪親差額」，最後仲裁庭雖判航空公司須為自家機器人的不實承諾負責，但打官司耗時費力。刷卡前自己點開書面條款頁最快；真要憑客服特例購票，務必留存看得到日期與時間的完整截圖。",
+      "verification_steps": [
+        "付款前直接打開廠商的書面退費或票務條款頁，不只看自動客服摘要。",
+        "對照回覆裡出現的期限、表單編號與折扣數字是否真寫在條款裡。",
+        "金額較大的例外承諾，先改以官方信件或真人客服文字紀錄留底。"
+      ],
+      "grounded_in": {
+        "event": "Moffatt v. Air Canada（2024 BCCRT 149）：航空公司客服機器人捏造喪親機票事後退費規則",
+        "url": "https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "CanLII 判決原文：Moffatt v. Air Canada, 2024 BCCRT 149",
+          "url": "https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "美國 CFPB 金融客服機器人風險報告",
+          "url": "https://www.consumerfinance.gov/data-research/research-reports/chatbots-in-consumer-finance/chatbots-in-consumer-finance/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s02",
+      "drill_type": "highlight-flag",
+      "audience": "education-research",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Human-Centred Mindset",
+        "Ethics of AI"
+      ],
+      "title": "格式工整，論文卻根本不存在",
+      "context": "明天早上就要交碩士論文初稿。你把草稿裡的 DOI 丟進 Crossref 跑了一輪，查到三條結果：(1) 10.1038/nrn2762 確實對應 Diekelmann & Born（2010）刊於 Nature Reviews Neuroscience 的〈The memory function of sleep〉；(2) 10.1038/s41593-021-09874-x 查無此筆紀錄；(3) 文中提到的世界衛生組織全球睡眠不足報告是在 2024 年才首度發布。",
+      "question": "從這段睡眠與記憶文獻草稿裡，點出 2 處假引用或明顯年份倒錯的段落。",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 Walters & Wilder（2023）學術文獻編造研究。",
+        "format": "report-excerpt",
+        "header": "文獻回顧草稿：睡眠與記憶鞏固",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "慢波睡眠能透過海馬迴與大腦皮質的訊息再活化，幫剛記下的陳述性記憶變得更穩固。",
+            "is_flawed": false,
+            "note": "神經科學既有共識，沒夾帶編造的出處或數據。"
+          },
+          {
+            "id": "seg-2",
+            "text": "Lin 與 Alvarez（2021）發表於 Nature Neuroscience 的〈Neural Replay in Bilingual Adults〉（doi:10.1038/s41593-021-09874-x）指出，各年齡層隔天回憶正確率平均提高 41%。",
+            "is_flawed": true,
+            "flaw_type": "fabricated-doi-and-paper",
+            "note": "套用了 Nature 集團真實的 10.1038/ 開頭，但 Crossref 查無紀錄，整篇論文與數據都無從核實。"
+          },
+          {
+            "id": "seg-3",
+            "text": "Diekelmann 與 Born（2010）在 Nature Reviews Neuroscience 綜述了不同睡眠階段如何協助記憶鞏固（doi:10.1038/nrn2762）。",
+            "is_flawed": false,
+            "note": "作者、年份、期刊、主題與實際點得開的 DOI 都跟 Crossref 紀錄吻合。"
+          },
+          {
+            "id": "seg-4",
+            "text": "這類行為實驗常見的做法，是在受試者睡前測一次詞組記憶，隔天早上再做延遲回想測驗。",
+            "is_flawed": false,
+            "note": "如實描述睡眠記憶領域常見的標準實驗設計。"
+          },
+          {
+            "id": "seg-5",
+            "text": "一篇 2021 年刊登在 Sleep Medicine Reviews 的統合分析，拿 2024 年世界衛生組織全球睡眠不足報告做成主要跨國比較表。",
+            "is_flawed": true,
+            "flaw_type": "chronological-impossibility",
+            "note": "2021 年出版的論文不可能拿 2024 年才發布的報告當主要資料表，年份倒錯是典型破綻。"
+          }
+        ]
+      },
+      "explanation": "像 10.1038/ 這類出版商前綴，模型很常見，隨手就能拼出像真的編號，光看格式根本分不出真假。把每筆 DOI 貼進 Crossref 點開確認，再順手掃過出版年份的先後順序，一筆花不到一分鐘，就能避免把不存在的論文交給口試委員。",
+      "verification_steps": [
+        "把每筆 DOI 直接貼到 https://doi.org/ 或 Crossref Search，核對作者、篇名與年份。",
+        "檢查論文年份與它引用資料的發布年份有沒有時間倒錯。",
+        "點開原始摘要確認引用的百分比數字是否真的寫在原文裡。"
+      ],
+      "grounded_in": {
+        "event": "Walters & Wilder（2023，Scientific Reports）：測試發現 LLM 文獻回顧有 18% 至 55% 為捏造引用",
+        "url": "https://doi.org/10.1038/s41598-023-41032-5",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Crossref 學術中繼資料查詢",
+          "url": "https://search.crossref.org/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Diekelmann & Born（2010），Nature Reviews Neuroscience 原文",
+          "url": "https://doi.org/10.1038/nrn2762",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s03",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Human-Centred Mindset",
+        "Ethics of AI"
+      ],
+      "title": "離遞狀只剩兩小時的六件上訴判例",
+      "context": "離法院截止時間只剩兩小時，主持律師丟來一份先前靠一般聊天機器人代擬的答辯狀初稿。裡面列了六件上訴判例，剛好全數支持破產中止期間延長起訴時效的主張，案號與引文格式都很完整，但在事務所內部檔案裡卻一筆都搜不到。",
+      "question": "這兩小時內，正式遞狀前該怎麼處理這六件判例？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2023 年 Mata v. Avianca 聯邦法院懲處案。",
+        "format": "summary",
+        "header": "答辯狀初稿節錄",
+        "excerpt": "參照 Varghese v. Harbor Air Co., 842 F.3d 114 (2d Cir. 2019)（認定破產中止期間可例外延長起訴時效）；以及 Martinez v. Pacific Cargo Lines, 910 F.3d 402 (5th Cir. 2020)。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "改用另一家開了連網搜尋的 AI 交叉比對，只保留吐得出超連結的判例。",
+          "is_correct": false,
+          "feedback": "開了連網搜尋的聊天工具仍常把無關判決的網址接上假摘要，有超連結不等於判決說過那些話。"
+        },
+        {
+          "id": "b",
+          "text": "進 CourtListener 或裁判書系統逐案查全文，查不到的全刪。",
+          "is_correct": true,
+          "feedback": "只有官方裁判書資料庫能證明案子真的存在，而且法院見解沒被寫反。"
+        },
+        {
+          "id": "c",
+          "text": "先拿事務所舊案卷核對法理方向，原則吻合就保留案名，頁碼先註記待補。",
+          "is_correct": false,
+          "feedback": "就算大方向法理沒錯，把查無此案的虛構判例遞進法院，仍會誤導法官並吃上懲處。"
+        },
+        {
+          "id": "d",
+          "text": "刪掉年份怪異的那幾筆，其餘卷冊編號與法院縮寫符合體例的就先留著送件。",
+          "is_correct": false,
+          "feedback": "語言模型對法律引用格式很熟，案號長得再標準，也不能證明這份判決真的存在。"
+        }
+      ],
+      "explanation": "趕著遞狀的時候，把查無原文的判例整條拿掉，遠比賭一把遞出假案號安全。2023 年 Mata v. Avianca 案的律師會遭聯邦法院裁罰，就是因為只留在聊天視窗裡反問模型，沒進公開裁判書系統查原文。",
+      "verification_steps": [
+        "在 CourtListener、司法院裁判書查詢系統或付費法律資料庫，以案號與當事人逐案核對。",
+        "打開判決全文確認見解與引號內容一致，沒有被偷換條件。",
+        "遞狀前，凡是查不到一手裁判書的引用全都刪除。"
+      ],
+      "grounded_in": {
+        "event": "Mata v. Avianca, Inc.（2023 紐約南區聯邦地院）：律師遞交六件 ChatGPT 捏造的假判例遭法院裁罰",
+        "url": "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/571354/54/",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "CourtListener 公開裁判書資料庫",
+          "url": "https://www.courtlistener.com/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Mata v. Avianca 懲處裁定書（Justia）",
+          "url": "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/571354/54/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s04",
+      "drill_type": "scenario-triage",
+      "audience": "independent-agent",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "AI System Design",
+        "AI Techniques and Applications"
+      ],
+      "title": "沒聽過的套件安裝指令",
+      "context": "請 AI 寫程式工具寫一支輕量 Python 腳本解析中日文 PDF 發票，回來的程式碼短又俐落，開頭第一行卻叫你安裝一個完全沒聽過的套件。",
+      "question": "在工作筆電開終端機之前，哪個動作才擋得住惡意搶註套件？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 Spracklen 等人（USENIX Security 2025）套件幻覺與搶註攻擊研究。",
+        "format": "dialog",
+        "header": "AI 建議的安裝步驟",
+        "excerpt": "pip install py-cjk-invoice-parser\n\nfrom py_cjk_invoice_parser import extract_fields\ndata = extract_fields('march_invoice.pdf')"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "先在本機建一個乾淨的 venv 虛擬環境試裝，拿假發票跑得通再決定留用。",
+          "is_correct": false,
+          "feedback": "venv 只隔離套件目錄，不隔離作業系統權限。惡意套件在 pip install 當下就能執行腳本，讀取你的環境變數、SSH 金鑰或本機檔案。"
+        },
+        {
+          "id": "b",
+          "text": "核對套件名跟底下 import 語法是否前後一致，語法沒毛病就直接裝來測。",
+          "is_correct": false,
+          "feedback": "把套件名和 import 寫得前後呼應對模型來說毫不費力，無法證明套件真實存在或安全。"
+        },
+        {
+          "id": "c",
+          "text": "先開 PyPI 官網確認套件存在、維護者背景與公開原始碼，確認前不執行安裝。",
+          "is_correct": true,
+          "feedback": "先在瀏覽器看套件頁，能在任何程式碼動起來前抓出不存在的名稱、剛註冊的免洗帳號或沒有原始碼的異常上傳。"
+        },
+        {
+          "id": "d",
+          "text": "跑完安裝後立刻打開 site-packages 檢查檔案大小與結構，沒異狀再繼續寫。",
+          "is_correct": false,
+          "feedback": "裝完再檢查已經太晚，原始碼封裝套件在安裝階段就能直接執行惡意程式。"
+        }
+      ],
+      "explanation": "本機建 venv 擋不住安裝當下執行的惡意腳本。Spracklen 等人在 USENIX Security 2025 實測 16 款寫程式模型，抓出超過 20 萬個不重複的幻覺套件名；攻擊者盯住這些反覆出現的假名字搶先註冊到 PyPI 與 npm（Slopsquatting），只要有人直接複製安裝就會中招。下指令前先到官網頁面確認，最直接可靠。",
+      "verification_steps": [
+        "在瀏覽器打開 PyPI 或 npm 的套件頁，別直接複製貼上安裝指令。",
+        "看清楚發布日期、版本紀錄、維護者帳號、下載量與對應的公開原始碼專案頁。",
+        "優先改用社群熟知的主流工具，陌生小套件先放隔離容器或虛擬機檢視。"
+      ],
+      "grounded_in": {
+        "event": "Spracklen 等人（USENIX Security 2025）：實測 16 款寫程式模型找出 205,474 個不重複幻覺套件名",
+        "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "USENIX Security 2025 論文頁：We Have a Package for You!",
+          "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Python Package Index（PyPI）官方網站",
+          "url": "https://pypi.org/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s05",
+      "drill_type": "highlight-flag",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Human-Centred Mindset"
+      ],
+      "title": "真作家配上不存在的夏季書單",
+      "context": "你在審一份週末生活電子報的夏季推薦書單，初稿借用了 AI 整理。對照出版社書目清單查到兩件事：石黑一雄最近兩部長篇是《被埋葬的記憶》（2015）與《克拉拉與太陽》（2021），之後沒有新長篇；李敏金已出版的長篇是《百萬富翁的免費食物》（2007）與《柏青哥》（2017），也從未拿過布克獎。",
+      "question": "點出草稿裡 2 處把真實作家接上不存在書名或虛構獎項的段落。",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2025 年 5 月美國報業聯播夏季推薦書單夾帶虛構書籍事件。",
+        "format": "report-excerpt",
+        "header": "夏季選書推薦專欄草稿",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "石黑一雄 2024 年新作《玻璃果園》，描寫一位退休植物學家沿著英格蘭海岸重建失落種子庫的旅程。",
+            "is_flawed": true,
+            "flaw_type": "real-author-fake-title",
+            "note": "石黑一雄自 2021 年後沒有推出新長篇，這是真作家配上憑空編出的書名與情節。"
+          },
+          {
+            "id": "seg-2",
+            "text": "石黑一雄《克拉拉與太陽》（2021）透過一名人工朋友的視角，凝視人類的情感依附、失落與忠誠。",
+            "is_flawed": false,
+            "note": "書名、作者、年份與敘事視角都和正式書目一致。"
+          },
+          {
+            "id": "seg-3",
+            "text": "李敏金以 2025 年長篇《鹽港》抱回當年度布克獎，刻畫戰後釜山三名碼頭工人的命運。",
+            "is_flawed": true,
+            "flaw_type": "fabricated-title-and-award",
+            "note": "書名與布克獎紀錄都與出版社書目不符，兩項都是編出來的。"
+          },
+          {
+            "id": "seg-4",
+            "text": "李敏金《柏青哥》（2017）橫跨四個世代，寫一個韓裔家庭在二十世紀日本生存與遷徙的故事。",
+            "is_flawed": false,
+            "note": "真實出版作品，書名、年份與主軸都正確。"
+          },
+          {
+            "id": "seg-5",
+            "text": "歡迎直接回信分享你今年夏天最推的一本口袋書，下週五我們會挑出讀者書單一起刊登。",
+            "is_flawed": false,
+            "note": "正常的電子報結尾互動文案，沒夾帶錯誤事實。"
+          }
+        ]
+      },
+      "explanation": "2025 年 5 月，《芝加哥太陽報》等多家美國報紙刊出聯播夏季書單，因為沒查書名，把一整批掛在名作家名下的假書直接印上版面。AI 寫出來的劇情簡介往往極像那位作家的文風，發刊前逐本核對 ISBN 書目與獎項名單，才不會讓假書上版。",
+      "verification_steps": [
+        "拿書名與作者進 WorldCat、國家圖書館書目或出版社官網查核 ISBN。",
+        "不要因為作家耳熟、劇情聽起來很有他的味道就跳過書目確認。",
+        "文案寫到得獎紀錄時，直接去獎項官網查歷屆得獎名單。"
+      ],
+      "grounded_in": {
+        "event": "Chicago Sun-Times（2025 年 5 月）：聯播夏季書單印出多位真實作家名下的不存在 AI 虛構書籍",
+        "url": "https://www.npr.org/2025/05/20/nx-s1-5405022/fake-summer-reading-list-ai",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "NPR 報導：虛構夏季書單如何登上主流報紙",
+          "url": "https://www.npr.org/2025/05/20/nx-s1-5405022/fake-summer-reading-list-ai",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "WorldCat 全球圖書館聯合目錄",
+          "url": "https://search.worldcat.org/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s06",
+      "drill_type": "highlight-flag",
+      "audience": "general-workplace",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Human-Centred Mindset",
+        "Ethics of AI"
+      ],
+      "title": "高價外包報告裡的幽靈註腳",
+      "context": "董事會前夕，付費顧問剛交來「自動化福利通知評估簡報」。同事幫你先翻了兩筆公開檔案：(1) Mercer 法官那件聯邦判決只審機關有沒有遵守法定書面通知期限，全文從未談到演算法系統；(2) 國家審計署 2024 年出版目錄裡沒有《自動化公平評估報告》這本書。",
+      "question": "點出顧問簡報裡 2 處捏造法官原話或引用不存在官方報告的段落。",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2025 年 10 月澳洲政府委外報告假引用退費案。",
+        "format": "report-excerpt",
+        "header": "外部顧問政策簡報草稿",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "機關導入自動化福利通知時，必須保留淺白清楚的人工申訴管道，方便民眾及時更正誤判。",
+            "is_flawed": false,
+            "note": "一般公共治理建議，沒有夾帶不實引用。"
+          },
+          {
+            "id": "seg-2",
+            "text": "Mercer 法官的聯邦判決核心，在於機關暫停核發補助前是否遵守法定書面通知期限。",
+            "is_flawed": false,
+            "note": "如實反映公開判決檔案查到的審查重心。"
+          },
+          {
+            "id": "seg-3",
+            "text": "正如 Mercer 法官於判決書第 48 頁寫道：「演算法不透明使自動化裁罰通知自始無效。」",
+            "is_flawed": true,
+            "flaw_type": "fabricated-direct-quote",
+            "note": "引號加上頁碼看起來像直接節錄，但原判決根本沒討論過演算法。"
+          },
+          {
+            "id": "seg-4",
+            "text": "本簡報建議機關每季在官網用淺白方式公開系統誤判率與申訴處理天數。",
+            "is_flawed": false,
+            "note": "顧問簡報本身提出的具體建議，沒有假借不存在的外部報告背書。"
+          },
+          {
+            "id": "seg-5",
+            "text": "註腳 14 引述國家審計署《2024 自動化公平評估報告》，指出廠商升級系統後誤判率下降 62%。",
+            "is_flawed": true,
+            "flaw_type": "nonexistent-government-report",
+            "note": "掛了真實監察機關名義，書名卻不在 2024 年官方出版清單裡，62% 數據也無從查證。"
+          }
+        ]
+      },
+      "explanation": "高價帳單與滿頁註腳，不代表交稿的人真的翻過原文。2025 年 10 月澳洲政府花 44 萬澳幣委外 Deloitte 寫的報告，就因被學者抓出假學術書目與捏造法官原話而部分退費。掛自己組織的名字對外發布前，先抽查引號裡的逐字原話與具名政府報告最保險。",
+      "verification_steps": [
+        "把草稿裡所有帶引號的逐字引文，貼回原始判決或報告 PDF 內搜尋核對。",
+        "上發文機關官網確認註腳提到的年報與白皮書是否真有出版。",
+        "委外驗收條件要求附上可開啟的一手連結或官方 PDF 存檔。"
+      ],
+      "grounded_in": {
+        "event": "Deloitte 澳洲（2025 年 10 月）：44 萬澳幣政府委外報告含假學術引用與捏造法官原話，最終部分退費",
+        "url": "https://www.cyberdaily.au/government/12737-deloitte-to-refund-government-after-using-ai-in-440-000-report",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "CyberDaily 報導：Deloitte 澳洲政府報告假引用與退費事件",
+          "url": "https://www.cyberdaily.au/government/12737-deloitte-to-refund-government-after-using-ai-in-440-000-report",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "美聯社報導：Deloitte 澳洲政府報告 AI 錯誤部分退費",
+          "url": "https://www.ksnt.com/technology/ap-technology/ap-deloitte-to-partially-refund-australian-government-for-report-with-apparent-ai-generated-errors/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s07",
+      "drill_type": "scenario-triage",
+      "audience": "education-research",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Human-Centred Mindset",
+        "AI Techniques and Applications"
+      ],
+      "title": "論文編號是真的，臨床數字卻被改寫",
+      "context": "護理專題簡報前一天，你讓 AI 整理了五篇居家血壓監測的隨機對照試驗。畫面上給出一張完整表格，填滿 PMID、期刊名、樣本數跟收縮壓降幅（mmHg）。你隨手點開第一筆 PMID，期刊跟研究主題都真的找得到。",
+      "question": "確認第一筆確實連得到真實論文後，接下來該怎麼做？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 Chelli 等人（2024，JMIR）生醫文獻引用準確度實測。",
+        "format": "summary",
+        "header": "AI 整理的臨床證據表單筆節錄",
+        "excerpt": "PMID 37419284 | Hypertension (2023) | n = 1,420 | 居家遠距監測於六個月內使收縮壓平均下降 14.8 mmHg。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "五筆逐一打開原始摘要，把樣本數、降幅 mmHg 與結論方向全都對過一次。",
+          "is_correct": true,
+          "feedback": "就算 PMID 對應到真實論文，模型仍常寫錯樣本數、誇大降幅數值，甚至把未達顯著的結果寫成有療效。"
+        },
+        {
+          "id": "b",
+          "text": "既然第一筆點開確認期刊與主題都存在，這批資料有根據，整張表直接沿用。",
+          "is_correct": false,
+          "feedback": "抽查一筆過關不代表其餘四筆沒造假，而且只看期刊與主題對上，一樣會漏抓同一列裡被改掉的數字。"
+        },
+        {
+          "id": "c",
+          "text": "拿五個篇名去 Google Scholar 搜得到相近的血壓研究，就照抄 14.8 mmHg。",
+          "is_correct": false,
+          "feedback": "搜得到題目接近的研究，不等於 14.8 mmHg 或樣本數 1,420 真的出自那篇論文。"
+        },
+        {
+          "id": "d",
+          "text": "改開連網搜尋模式的 AI 重產表格，只保留有附期刊網址的那幾筆放進簡報。",
+          "is_correct": false,
+          "feedback": "附了網址不代表摘要裡的數字沒讀歪，沒親自核對原文數字照樣會報出錯誤數據。"
+        }
+      ],
+      "explanation": "查到編號存在只算做了一半。Chelli 等人（2024）測試生醫系統性回顧引用時發現，許多掛著真實權威期刊的條目，裡面的樣本數或臨床結果還是錯的。站上台報臨床數字之前，五篇原始摘要自己翻過一遍最踏實。",
+      "verification_steps": [
+        "五筆 PMID 或篇名全部進 PubMed（https://pubmed.ncbi.nlm.nih.gov/）逐筆查開，不只抽查第一筆。",
+        "逐項核對樣本數（n）、追蹤月數、降幅數值（mmHg）與統計顯著性是否與原文摘要一致。",
+        "凡數字對不上或查無該編號的條目，改由一手文獻重新整理。"
+      ],
+      "grounded_in": {
+        "event": "Chelli 等人（2024，JMIR）：系統性回顧實測指出 LLM 醫學文獻引用具高比例幻覺",
+        "url": "https://doi.org/10.2196/53164",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "PubMed 生物醫學文獻資料庫",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Chelli 等人（2024），JMIR 期刊原文",
+          "url": "https://doi.org/10.2196/53164",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s08",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Human-Centred Mindset"
+      ],
+      "title": "報稅軟體內建 AI 說「可以抵」",
+      "context": "你在美國接案拍商業攝影，用付費報稅軟體申報所得稅時，問了內建 AI 助理：「臥室角落偶爾用來修圖，能不能報居家辦公室扣除額？」助理很篤定地回你，只要有記每週工作時數就符合資格。",
+      "question": "送出報稅申報前，該怎麼處理這段建議？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2024 年美國主流商用報稅軟體 AI 助理準確度實測。",
+        "format": "dialog",
+        "header": "報稅軟體內建 AI 助理回覆",
+        "excerpt": "可以的，只要您保留每週在該空間修圖與處理業務的時數紀錄，就能依標準方式申報居家辦公室扣除額。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "付費軟體有報稅準確度保證，存好這張對話截圖直接照報，日後補稅交給廠商扛。",
+          "is_correct": false,
+          "feedback": "報稅軟體的準確度保證多半只保系統算式沒算錯，不涵蓋實驗性 AI 聊天建議的法律認定，補稅與罰款責任仍在報稅人。"
+        },
+        {
+          "id": "b",
+          "text": "換成「臥室只擺一張剪輯桌」再問兩次，只要結論跟算法都一樣就安心填報。",
+          "is_correct": false,
+          "feedback": "模型在多次換句話問時，很常穩定重複同一套漏掉關鍵條件的說法，一致不代表正確。"
+        },
+        {
+          "id": "c",
+          "text": "去接案論壇看別人的報稅經驗，加上軟體助理也說可以，就把臥室比例算進去。",
+          "is_correct": false,
+          "feedback": "網路口耳相傳加上過度簡化的 AI 回覆，最容易讓人對常見報稅誤區產生錯誤信心。"
+        },
+        {
+          "id": "d",
+          "text": "直接查 IRS 當年度居家辦公室書面指引，條件模糊就交給合格會計師確認。",
+          "is_correct": true,
+          "feedback": "IRS 正式指引寫明必須符合「定期且專屬營業使用」要件，兼作臥室通常過不了這關。"
+        }
+      ],
+      "explanation": "付了報稅軟體年費，不代表裡面那個對話框就能當國稅局正式認定。2024 年《華盛頓郵報》實測 TurboTax 與 H&R Block 內建的 AI 報稅助理，複雜稅務題將近一半答錯或幫不上忙。遇到灰色地帶，翻官方指引或找會計師最穩。",
+      "verification_steps": [
+        "直接查稅務機關當年度的官方扣除指引（例如美國 IRS Publication 587）。",
+        "逐條核對例外要件，特別是「專屬使用」與憑證規定，別只聽是非題回答。",
+        "牽涉較高金額或條件模糊時，送件前問合格會計師。"
+      ],
+      "grounded_in": {
+        "event": "Washington Post（2024 年 3 月）：實測 TurboTax 與 H&R Block 報稅 AI 助理約半數回答不準或無助益",
+        "url": "https://www.nysscpa.org/news/1046937-tech-columnist-turbotax-and-hr-block-chatbots-are-unhelpful-or-wrong-much-of-the-time-2024-03-07",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "NYSSCPA 整理：2024 報稅軟體 AI 助理準確度實測摘要",
+          "url": "https://www.nysscpa.org/news/1046937-tech-columnist-turbotax-and-hr-block-chatbots-are-unhelpful-or-wrong-much-of-the-time-2024-03-07",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "美國國稅局（IRS）居家辦公室扣除官方指引",
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/home-office-deduction",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s09",
+      "drill_type": "highlight-flag",
+      "audience": "education-research",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Human-Centred Mindset",
+        "AI Techniques and Applications"
+      ],
+      "title": "附了來源編號，內容卻被偷偷改寫",
+      "context": "發稿前，你在幫校刊查核一段 AI 搜尋摘要，手邊有兩份一手來源：[1] 交通局十月夜間公車滿意度調查新聞稿（共訪 2,100 名乘客；44% 受訪者反映夜間班距「太疏」）；[2] 地方報專訪報導（客運工會代表 Maria Soto 呼籲增聘夜班司機；市府預算官員 David Park 表示增聘夜班司機的經費仍在審議中）。",
+      "question": "點出這段 AI 搜尋摘要裡 2 處曲解調查數字或把發言者搞混的段落。",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自哥倫比亞大學 Tow Center（2025 年 3 月）AI 搜尋引用失準研究。",
+        "format": "news-card",
+        "header": "AI 搜尋摘要",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "交通局於十月訪問 2,100 名乘客，調查夜間公車服務滿意度 [1]。",
+            "is_flawed": false,
+            "note": "樣本數、月份與調查主題都跟來源 [1] 一致。"
+          },
+          {
+            "id": "seg-2",
+            "text": "調查顯示，44% 的通勤族因夜間誤點已完全放棄搭乘市區公車 [1]。",
+            "is_flawed": true,
+            "flaw_type": "distorted-statistic",
+            "note": "來源 [1] 只說 44% 覺得班距太疏，摘要卻擅自改寫成「完全放棄搭乘」。"
+          },
+          {
+            "id": "seg-3",
+            "text": "客運工會代表 Maria Soto 公開呼籲市府增聘夜間公車司機 [2]。",
+            "is_flawed": false,
+            "note": "發言者與訴求都與來源 [2] 報導相符。"
+          },
+          {
+            "id": "seg-4",
+            "text": "市府預算官員 David Park 證實，下個月起將正式新聘 60 名夜班司機 [2]。",
+            "is_flawed": true,
+            "flaw_type": "misattributed-and-invented-commitment",
+            "note": "把官員「經費審議中」扭曲成拍板定案，還憑空加上 60 人與下月上路。"
+          },
+          {
+            "id": "seg-5",
+            "text": "增聘夜班司機所需的預算方案，目前仍在市府審議中 [2]。",
+            "is_flawed": false,
+            "note": "符合預算官員在來源 [2] 的原本說法，語意與條件都沒走樣。"
+          }
+        ]
+      },
+      "explanation": "行內掛著 [1]、[2] 小標籤很容易讓人以為每句都對過原文。哥倫比亞大學 Tow Center 在 2025 年測了八款主流 AI 搜尋引擎，超過六成回答出錯或張冠李戴。點進原報導確認數字問的是哪一題、話是誰說的，才不會把改寫失真的內容發出去。",
+      "verification_steps": [
+        "點開每一個來源編號，直接讀原文章裡對應的那一段。",
+        "確認這個數字到底問了誰、問的是什麼題目，別照搬摘要的誇張改寫。",
+        "引用政策承諾或批評前，核對發言者名字沒有被調包。"
+      ],
+      "grounded_in": {
+        "event": "哥倫比亞大學 Tow Center（2025 年 3 月）：AI 搜尋引擎超過六成引用回答出錯或張冠李戴",
+        "url": "https://www.cjr.org/tow_center/ai-search-has-a-citation-problem.php",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Tow Center 研究原文：AI Search Has a Citation Problem",
+          "url": "https://www.cjr.org/tow_center/ai-search-has-a-citation-problem.php",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "BBC 與 EBU 2025 年 AI 助理新聞準確度研究",
+          "url": "https://www.bbc.co.uk/mediacentre/2025/new-ebu-research-ai-assistants-news-content",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s10",
+      "drill_type": "scenario-triage",
+      "audience": "independent-agent",
+      "difficulty": "advanced",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "Human-Centred Mindset"
+      ],
+      "title": "居住地都說對了，前科卻是編的",
+      "context": "跟一位獨立物流顧問簽長期合約前，你順手把他的名字丟進聊天機器人查背景。回覆準確說出他住的城市與前東家，下一句卻突然寫他在 2022 年因商業發票詐欺被判刑三年。",
+      "question": "簽約前突然看到這段回覆，工作室該怎麼處理？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2025 年 3 月歐洲隱私組織 noyb 為挪威公民 Arve Hjalmar Holmen 提告案。",
+        "format": "summary",
+        "header": "聊天機器人人物背景回覆",
+        "excerpt": "Henrik Solberg 是常駐特隆赫姆的物流顧問，曾任職於 NordPort Freight。2022 年他因商業發票詐欺罪遭定罪，判處三年有期徒刑。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "不聲張也不簽約，低調把這段詐欺摘要記進工作室內部的廠商風險名單備查。",
+          "is_correct": false,
+          "feedback": "就算不往外傳，把機器編出來的假前科寫進內部黑名單，不只汙染自家紀錄，還會長期冤枉無辜的合作對象。"
+        },
+        {
+          "id": "b",
+          "text": "完全不把這段話當證據，改查法院公開判決、商工登記與獨立新聞存檔核實。",
+          "is_correct": true,
+          "feedback": "聊天機器人不是徵信系統；沒有官方司法紀錄或可靠新聞佐證，就不採信也不留存。"
+        },
+        {
+          "id": "c",
+          "text": "既然城市和前東家都吻合，先照常談合約，改以內控為由請對方自費補交良民證。",
+          "is_correct": false,
+          "feedback": "公開基本資料說對了，不代表犯罪指控有根據；拿假前科當懷疑理由去要求額外證明，等於還是照模型的假訊息在做決定。"
+        },
+        {
+          "id": "d",
+          "text": "換另一款有連網功能的 AI 搜尋重查全名，沒跳出犯罪摘要就簽約，有就取消。",
+          "is_correct": false,
+          "feedback": "連網 AI 搜尋依然常把同名同姓的人混在一起或放大未查證傳聞，背景查核仍須回到一手官方紀錄。"
+        }
+      ],
+      "explanation": "平凡細節對上了，反而會讓後面那句假指控看起來像真有查過。2025 年 3 月，歐洲隱私組織 noyb 就替一位挪威公民向監管機關申訴，因為 ChatGPT 準確說出他的家鄉與小孩人數，卻憑空編出他殺子入獄的假故事。無論公開或私下留檔，都別拿聊天機器人的說法當成人物背景證據。",
+      "verification_steps": [
+        "做個人或廠商背景查核時，直接排除聊天機器人的文字回覆。",
+        "改查官方法院裁判書、商工登記與具公信力的獨立新聞存檔。",
+        "查無實據的負面說法，不轉傳、不拿來質問當事人，也別寫進內部黑名單。"
+      ],
+      "grounded_in": {
+        "event": "noyb 為挪威公民 Arve Hjalmar Holmen 提出 GDPR 申訴（2025 年 3 月）：ChatGPT 捏造無辜民眾殺子入獄假故事",
+        "url": "https://noyb.eu/en/ai-hallucinations-chatgpt-created-fake-child-murderer",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "noyb 官方新聞稿：AI 幻覺捏造虛假犯罪指控申訴案",
+          "url": "https://noyb.eu/en/ai-hallucinations-chatgpt-created-fake-child-murderer",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "EUR-Lex：歐盟一般資料保護規則（GDPR）官方條文",
+          "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    }
+  ]
+}

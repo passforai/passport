@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://passforai.org/passport/schema/blueprint.schema.json",
+  "title": "PassForAI Passport Scenario Blueprint",
+  "type": "object",
+  "required": ["version", "updated_at", "license", "target_distribution", "modules", "scenarios"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "updated_at": { "type": "string", "format": "date" },
+    "license": { "type": "string", "const": "CC-BY-4.0" },
+    "target_distribution": {
+      "type": "object",
+      "required": ["general-workplace", "education-research", "independent-agent"],
+      "additionalProperties": false,
+      "properties": {
+        "general-workplace": {
+          "type": "object",
+          "required": ["min", "max"],
+          "properties": { "min": { "type": "integer" }, "max": { "type": "integer" } }
+        },
+        "education-research": {
+          "type": "object",
+          "required": ["min", "max"],
+          "properties": { "min": { "type": "integer" }, "max": { "type": "integer" } }
+        },
+        "independent-agent": {
+          "type": "object",
+          "required": ["min", "max"],
+          "properties": { "min": { "type": "integer" }, "max": { "type": "integer" } }
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "slug", "title_en", "title_zh_hant", "accent_token", "unesco_alignment"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^m0[1-6]$" },
+          "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "title_en": { "type": "string", "minLength": 3 },
+          "title_zh_hant": { "type": "string", "minLength": 2 },
+          "accent_token": { "type": "string", "enum": ["ocean", "teal", "amber", "coral"] },
+          "unesco_alignment": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 60,
+      "maxItems": 60,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "module",
+          "audience",
+          "drill_type",
+          "difficulty",
+          "setting",
+          "failure_mechanism",
+          "friction_point",
+          "grounded_in",
+          "unesco_dimensions"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^m0[1-6]-s(0[1-9]|10)$" },
+          "module": { "type": "string", "pattern": "^m0[1-6]$" },
+          "audience": {
+            "type": "string",
+            "enum": ["general-workplace", "education-research", "independent-agent"]
+          },
+          "drill_type": {
+            "type": "string",
+            "enum": ["highlight-flag", "redact-lab", "framing-diff", "scenario-triage"]
+          },
+          "difficulty": { "type": "string", "enum": ["core", "applied", "advanced"] },
+          "setting": { "type": "string", "minLength": 8 },
+          "failure_mechanism": { "type": "string", "minLength": 8 },
+          "friction_point": { "type": "string", "minLength": 8 },
+          "grounded_in": {
+            "type": "object",
+            "required": ["event", "url", "verified_at"],
+            "additionalProperties": false,
+            "properties": {
+              "event": { "type": "string", "minLength": 8 },
+              "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+              "verified_at": { "type": "string", "format": "date" }
+            }
+          },
+          "unesco_dimensions": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 3 }
+          }
+        }
+      }
+    }
+  }
+}

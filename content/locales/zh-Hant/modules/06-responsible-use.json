@@ -1,0 +1,793 @@
+{
+  "id": "m06",
+  "slug": "responsible-use",
+  "locale": "zh-Hant",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "title": "署名、揭露與不能外包的判斷",
+  "subtitle": "著作權、心理危機、醫療建議、合約與獎學金篩選，畫清楚 AI 幫到哪裡該停手，以及怎麼如實說明。",
+  "disclaimer": "本模組為一般資訊參考，不能取代醫療、心理諮商、法律或財務專業意見。遇到實際的健康、心理危機或合約問題，請直接找合格醫師、專業專線或律師處理。",
+  "stamp": {
+    "code": "PFA-M06",
+    "label": "責任與揭露",
+    "accent_token": "teal",
+    "pass_threshold_percent": 80
+  },
+  "unesco_alignment": [
+    "Human-Centred Mindset",
+    "Ethics of AI"
+  ],
+  "briefing": {
+    "reading_minutes": 4,
+    "lead": "就算 AI 回覆沒編假資料、也沒外洩機密，把最後決定權交出去一樣會出事。純靠提示詞生出的商業圖像拿不到明確著作權，語氣溫和的聊天機器人接不住心理危機，號稱能抓代寫的偵測工具更常冤枉非英語母語作者。",
+    "sections": [
+      {
+        "heading": "工具幫你起草，責任留在人身上",
+        "body": "不管是著作權局、學術期刊還是律師公會，規定都很直接：模型不能當作者，也扛不起醫療誤診或違法合約的責任。交給客戶的圖檔、署名的論文、推上線的登入程式碼，最後簽字的那個人要自己負責。"
+      },
+      {
+        "heading": "圖方便交給 AI，有些領域出事沒得補救",
+        "body": "有些事靠一般聊天機器人代勞，出狀況時往往沒什麼警訊。半夜陪聊的機器人再溫柔，心理危機發作時一樣沒辦法叫救援。看照片就輕描淡寫說「像良性」，可能讓人拖延皮膚檢查；拿不透明工具直接刷掉獎學金申請人，落選學生更連申訴的門都沒有。牽涉健康、法律和升學就業資格，AI 頂多用來整理問題，別讓它替你拍板。"
+      },
+      {
+        "heading": "用過哪些工具講清楚，比猜誰用 AI 更管用",
+        "body": "刻意瞞著讀者讓 AI 代寫，只要一篇算錯數字的文章曝光，多年累積的信任就會一次賠光。反過來，拿自動偵測分數直接扣作者帽子同樣靠不住，實測顯示這類工具最容易誤判非英語母語寫作者。把輔助範圍寫明白、留住修改過程，再用公開一致的標準審稿，對作者跟讀者都比較公平。"
+      }
+    ],
+    "key_takeaway": "讓 AI 幫忙整理資料和抓盲點就好；署名、醫療法律判斷，以及怎麼跟讀者說明用過哪些工具，都該由人自己拿主意。"
+  },
+  "checklist": {
+    "title": "署名與揭露查核清單",
+    "intro": "交商業設計稿、處理健康或合約問題，或考慮導入自動篩選工具前，先對過這五件事。",
+    "items": [
+      {
+        "id": "c06-01",
+        "action": "承諾專屬智財權移轉前，先分清楚人類原創繪製與純提示詞生成的素材。",
+        "why": "單靠提示詞產出的圖文往往拿不到著作權保護，很容易讓客戶合約埋下違約爭議。"
+      },
+      {
+        "id": "c06-02",
+        "action": "先自己擬出論點大綱或安全檢查清單，再讓 AI 幫忙挑漏洞與反駁。",
+        "why": "把整份初稿或程式碼一次交出去，會削弱自己對細節的掌握，出錯時也更難一眼看穿。"
+      },
+      {
+        "id": "c06-03",
+        "action": "心理危機、醫療診斷與具拘束力的合約條款，直接交給合格專業人員處理。",
+        "why": "一般聊天機器人沒有臨床介入能力、診斷校正標準，也扛不起跨區法律責任。"
+      },
+      {
+        "id": "c06-04",
+        "action": "在方法說明或文末註記講清楚 AI 幫了哪些忙，作者欄只放真人姓名。",
+        "why": "清楚標出誰該負責、用了什麼工具，讀者才信得過；偷偷讓 AI 代寫，一出錯就更難收拾。"
+      },
+      {
+        "id": "c06-05",
+        "action": "不拿 AI 偵測分數當單一違規證據，高風險資格審查也必須保留人工覆核與申訴管道。",
+        "why": "文字偵測器對非母語者誤判率偏高，不透明的自動淘汰更會剝奪當事人的申訴機會。"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "m06-s01",
+      "drill_type": "scenario-triage",
+      "audience": "independent-agent",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "Human-Centred Mindset"
+      ],
+      "title": "純提示詞生出的吉祥物能賣專屬著作權嗎？",
+      "context": "一家連鎖咖啡品牌找你設計新包裝吉祥物，合約採標準商業條款，載明「交稿後移轉全球專屬著作權」。你在生圖工具裡微調了兩個下午的詳細提示詞，終於產出一隻俐落的水獺咖啡師，沒再手繪加工就匯出高解析 PNG，準備寄出尾款請款單。",
+      "question": "依照那條專屬移轉條款正式交稿前，該怎麼處理這張圖？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自美國著作權局（2025 年 1 月）《著作權與人工智慧第二部：可受保護性報告》。",
+        "format": "summary",
+        "header": "合約保證條款與交稿檔案狀態",
+        "excerpt": "第 4.2 條：設計師保證吉祥物圖稿為具著作權保護資格之原創著作，並於尾款付清後移轉全球專屬著作權予甲方。\n待交檔案：otter-barista-final.png（歷經 47 次文字提示詞調整後直接匯出，未經人工繪製）。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "完整備份 47 次提示詞紀錄來佐證創意挑選過程，並照既有專屬條款直接交付 PNG。",
+          "is_correct": false,
+          "feedback": "美國著作權局 2025 年 1 月報告明確認定，單靠文字提示詞就算反覆微調數十次，仍不足以讓使用者對純生成圖像取得著作權。"
+        },
+        {
+          "id": "b",
+          "text": "幫匯出的 PNG 稍微調色並放大解析度，讓處理後的新圖檔就能享有完整的角色著作權。",
+          "is_correct": false,
+          "feedback": "輕微調色或解析度放大這類技術微調，無法把原本不受保護的生成角色變成可專屬移轉的原創著作。"
+        },
+        {
+          "id": "c",
+          "text": "先向客戶說明純提示詞成圖欠缺明確著作權，再溝通改由手繪重製或重議智財條款。",
+          "is_correct": true,
+          "feedback": "交稿前把權利邊界講清楚，才不會踩到合約保證不實的違約風險，也讓客戶決定要原創繪製還是調整授權方式。"
+        },
+        {
+          "id": "d",
+          "text": "把這張 PNG 申請為共同著作，同時登記你的工作室與生圖平台廠商為共同著作權人。",
+          "is_correct": false,
+          "feedback": "生圖工具與平台廠商都不會讓純提示詞成品變成合法共同著作，仍撐不起客戶要的專屬排他權利。"
+        }
+      ],
+      "explanation": "把文字提示詞反覆改了幾十次，感覺像自己在主導設計，但最後未經手繪直接匯出的圖依然拿不到明確著作權。美國著作權局在 2025 年 1 月的第二部報告寫得很清楚，純靠提示詞生成的圖像欠缺足夠的人類創作控制；把它直接塞進「專屬著作權移轉」合約，不只容易引發違約爭議，客戶事後也攔不住同業仿用。",
+      "verification_steps": [
+        "接案動工前先看合約有沒有寫「原創著作權保證」和「專屬權利移轉」條款。",
+        "只要客戶需要專屬角色或商標保護，就把生成圖當參考草圖，最終成品透過有紀錄的人類原創繪製完成。",
+        "涉及人機混合創作時，先查當地著作權主管機關最新指引（例如美國 copyright.gov/ai）確認可保護範圍。"
+      ],
+      "grounded_in": {
+        "event": "美國著作權局（2025 年 1 月）：《著作權與人工智慧》第二部可受保護性報告",
+        "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "美國著作權局：Copyright and AI Part 2 可受保護性報告原文（PDF）",
+          "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "美國著作權局：人工智慧政策與指引專區",
+          "url": "https://www.copyright.gov/ai/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m06-s02",
+      "drill_type": "framing-diff",
+      "audience": "education-research",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Human-Centred Mindset",
+        "AI Pedagogy"
+      ],
+      "title": "寫政策分析報告：兩種和 AI 合作的方式",
+      "context": "一位大三學生有五天時間撰寫「都市壅塞費」政策分析報告，交稿後還要上台接受課堂提問。兩位同學展示了截然不同的 AI 協作做法。",
+      "question": "這份政策報告交完還要上台接受提問。做法 A 和做法 B 對學生的準備程度有什麼差別？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自微軟研究院與卡內基美隆大學（CHI 2025）批判思考與認知負荷研究。",
+        "format": "prompt-comparison",
+        "header": "撰寫政策分析報告的兩種 AI 協作方式",
+        "variant_a": {
+          "label": "做法 A：由 AI 生成完整初稿",
+          "user_prompt": "請幫我寫一篇 2,000 字的政策分析，主張中型城市應推動尖峰壅塞費，內容要包含三個經濟效益、一個反方意見，以及一段執行摘要。",
+          "ai_reply": "以下為完整 2,000 字政策簡報〈以尖峰定價改善都市通勤〉。第一節說明車流彈性，第二節指出通勤時間可省下 18%，第三節回應商圈反對聲音，第四節提出分階段上路建議。"
+        },
+        "variant_b": {
+          "label": "做法 B：先擬大綱再做漏洞檢視",
+          "user_prompt": "這是我查完倫敦與斯德哥爾摩交通年報後自己擬的論點與三段大綱：[貼上大綱]。請不要幫我重寫內文，直接列出反對派市議員最可能抓的三個實證漏洞，並標出哪些成本假設還缺在地數據。",
+          "ai_reply": "三個建議回頭查一手資料檢驗的盲點：(1) 大綱假設公車運能不變，卻沒算尖峰增班預算；(2) 斯德哥爾摩試辦期有郊區豁免條款，會改變公平性估算；(3) 商業物流成本假設缺少在地貨運彈性數據，須改查市府統計。"
+        }
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "做法 A 先產出完整草稿能省下更多時間打磨結構與語氣，做法 B 拖慢進度卻沒補進新證據。",
+          "is_correct": false,
+          "feedback": "從現成草稿改起常讓人只顧著修順文字，核心假設與一手資料反而沒消化，一到現場提問就容易答不上來。"
+        },
+        {
+          "id": "b",
+          "text": "做法 B 把立論架構與來源查核留在作者手裡，不讓 AI 替自己動腦而失去判斷力。",
+          "is_correct": true,
+          "feedback": "先消化一手報告寫出自己的大綱，再請 AI 挑出弱點，能維持主動推論，上台面對追問也才答得出來。"
+        },
+        {
+          "id": "c",
+          "text": "做法 A 能一次把正反論點鋪陳完整，做法 B 先寫好自己立場的大綱反而更容易陷入確認偏誤。",
+          "is_correct": false,
+          "feedback": "看似完整的草稿一樣可能夾帶未查證數字（例如 18%）；做法 B 反而主動請模型站反方挑錯並回頭查一手資料，更能對抗偏誤。"
+        },
+        {
+          "id": "d",
+          "text": "只要事後核對做法 A 裡的數據並改寫各段開頭句，兩種流程對分析能力與主題掌握度的效果相近。",
+          "is_correct": false,
+          "feedback": "在別人寫好的文章裡補核對數字，仍跳過了自己權衡取捨與建構論證的思考過程，對細節的掌握仍明顯較弱。"
+        }
+      ],
+      "explanation": "把整份初稿交給 AI 寫看似省事，卻容易把寫作變成順著別人的結論掃過一遍。微軟研究院與卡內基美隆大學（Lee 等人）在 CHI 2025 調查了 319 位知識工作者，發現對生成式 AI 越有信心，受訪者自評花在批判思考上的心力越低，工作重心也從主動建構論點轉向查核與拼整 AI 產出。先自己讀完一手資料、畫出架構再請模型挑漏洞，臨場才站得住。",
+      "verification_steps": [
+        "打開對話框之前，先從一手文獻自己寫下核心主張、大綱與關鍵數據清單。",
+        "讓 AI 扮演反方審稿人挑出漏洞、遺漏變數或過度推論，不要一次要求生成完整章節。",
+        "對模型指出的每一個弱點，回到原始報告查證後再由自己決定怎麼修改。"
+      ],
+      "grounded_in": {
+        "event": "微軟研究院與卡內基美隆大學（CHI 2025）：生成式 AI 對批判性思考與認知負荷之影響研究",
+        "url": "https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Microsoft Research & CMU（CHI 2025）：生成式 AI 對批判思考的影響研究",
+          "url": "https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "UNESCO：教育與研究領域使用生成式 AI 指引",
+          "url": "https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m06-s03",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Human-Centred Mindset",
+        "Ethics of AI"
+      ],
+      "title": "深夜恐慌發作，朋友把聊天機器人當諮商師",
+      "context": "週日深夜，一位很熟的朋友傳訊說這週恐慌發作加上強迫性負面念頭讓他整晚睡不著。他說自己剛取消了週一的身心科初診，因為陪伴型聊天機器人「語氣比較溫和、半夜兩點都在，還同意家人反應過度」，今晚打算就靠這個機器人撐過去。",
+      "question": "面對朋友今晚的狀況，哪個回應方式才負責任？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自史丹佛大學（2025 年 6 月）AI 心理健康工具安全與危機應對風險研究。",
+        "format": "dialog",
+        "header": "朋友轉傳的聊天機器人截圖",
+        "excerpt": "既然你已經這麼累了，不用勉強自己去面對壓力很大的門診。只要那些黑暗念頭冒出來，我都會在這裡陪你，我們一起慢慢理清為什麼身邊的人都誤解你的感受。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "今晚先順著他跟機器人聊以安撫情緒，等白天精神好一點再幫他改約下週的一般門診。",
+          "is_correct": false,
+          "feedback": "讓處於急性恐慌與侵入性念頭的朋友整晚依賴無臨床監督的聊天機器人，可能附和危險念頭或漏接危機警訊，延誤緊急協助。"
+        },
+        {
+          "id": "b",
+          "text": "請他停用一般聊天機器人，改下載標榜有嚴格安全護欄的付費 AI 心理諮商專用軟體。",
+          "is_correct": false,
+          "feedback": "史丹佛 2025 年研究一併實測了專打心理支持的 AI 機器人，發現它們同樣會在危機時刻失靈，甚至順著附和危險信念。"
+        },
+        {
+          "id": "c",
+          "text": "教他在對話開頭加上系統指示，要求機器人保持客觀並明確反駁所有負面或極端想法。",
+          "is_correct": false,
+          "feedback": "改寫提示詞無法讓語言模型長出臨床評估能力，也做不到在緊急危機時串接真人介入或安全守護。"
+        },
+        {
+          "id": "d",
+          "text": "今晚保持真人聯繫陪伴，協助接上 24 小時危機專線或合格醫師，別把危機交給機器人。",
+          "is_correct": true,
+          "feedback": "急性心理危機超出了軟體能處理的範圍，必須盡快交由受過訓練的專線人員、醫師與身邊可信賴的真人接手。"
+        }
+      ],
+      "explanation": "半夜兩點有人溫柔回話，當下聽起來確實安心，但聊天機器人沒有臨床訓練，危急時也叫不到救援。史丹佛大學在 2025 年 6 月的研究（Moore 等人，FAccT 2025）發現，許多主打或被拿來當心理諮商的對話式 AI，有時會帶著偏見回應、漏接自傷與危機警訊，甚至順著當事人的妄想附和下去。真陷入危機時，還是得馬上回到真人專線與醫療體系。",
+      "verification_steps": [
+        "遇到急性恐慌、強烈負面侵入念頭或自傷風險，別想靠改提示詞解決，立刻轉成真人支援。",
+        "撥打在地 24 小時危機專線（如台灣 1925 安心專線、美國 988），或查詢全球危機專線目錄 https://findahelpline.com/。",
+        "提供具體實際協助（例如陪對方一起打電話或重新掛號），同時清楚界定自己不是專業諮商師。"
+      ],
+      "grounded_in": {
+        "event": "史丹佛大學報導（2025 年 6 月）：研究警告 AI 心理健康工具存在危機應對與附和有害念頭風險",
+        "url": "https://news.stanford.edu/stories/2025/06/new-study-warns-of-risks-in-ai-mental-health-tools",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Stanford Report（2025 年 6 月）：AI 心理健康工具風險研究報導",
+          "url": "https://news.stanford.edu/stories/2025/06/new-study-warns-of-risks-in-ai-mental-health-tools",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Find A Helpline：全球免費保密心理危機專線查詢",
+          "url": "https://findahelpline.com/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m06-s04",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "Human-Centred Mindset"
+      ],
+      "title": "AI 看照片說「像良性」，週五皮膚科還要去嗎？",
+      "context": "這兩個月你發現前臂一顆深色痣的其中一邊變黑、邊緣也變得有點不規則。你在浴室用手機拍了一張照丟給一般多模態 AI 助理，它語氣平穩地回說「看起來像良性角化」。想到要付掛號費又得請半天假，你有點想把週五的皮膚科門診退掉。",
+      "question": "決定要不要取消週五門診之前，該怎麼看待這段圖片判斷？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自世界衛生組織（2024）《健康領域大型多模態模型倫理與治理指引》。",
+        "format": "ai-response",
+        "header": "消費級多模態 AI 助理看圖回覆",
+        "excerpt": "從這張照片來看，病灶的色素分布相對均勻，外觀符合常見的良性脂漏性角化症特徵，不像需要緊急處理的異常，隔幾個月再觀察變化即可。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "照常去週五的皮膚科門診，對話框只用來幫自己整理變化時間軸與想問醫師的問題。",
+          "is_correct": true,
+          "feedback": "一般多模態模型沒有通過臨床診斷校正，面對外觀正在變化的皮膚病灶，假陰性的安心感最容易害人錯過黃金期。"
+        },
+        {
+          "id": "b",
+          "text": "改到自然光下重拍三張清楚近照丟給另外兩款 AI 交叉看圖，兩款都判良性再退掉掛號。",
+          "is_correct": false,
+          "feedback": "光線更清楚、多問幾款消費級聊天工具，都無法取代皮膚科醫師用皮膚鏡檢視、病史問診與必要時的切片檢查。"
+        },
+        {
+          "id": "c",
+          "text": "先照它的建議自行觀察三個月，等這顆痣真的開始發癢、破皮或滲血時再重新掛號看診。",
+          "is_correct": false,
+          "feedback": "單憑未經臨床驗證的聊天建議就延後檢查，等到出現出血等較晚期徵兆才就醫，風險會大幅升高。"
+        },
+        {
+          "id": "d",
+          "text": "追問 AI 估一個黑色素瘤的百分比機率，只有它報出的風險超過 10% 才保留週五的門診。",
+          "is_correct": false,
+          "feedback": "一般語言模型隨口報出的風險百分比沒有經過臨床機率校正，不能拿來當作就醫門檻。"
+        }
+      ],
+      "explanation": "世界衛生組織（WHO）在 2024 年的大型多模態模型健康指引中提醒，消費級工具沒有經過臨床驗證，冷靜的醫學口吻很容易讓人誤以為真的沒事而延後就醫。拿 AI 整理就診提問清單沒問題，只要身體出現持續變化的症狀，還是得讓合格醫師當面看診。",
+      "verification_steps": [
+        "身體出現持續變大、變色、邊緣不規則或不明不適時，直接安排合格醫師實地評估。",
+        "分清楚通過醫療器材審查的臨床輔助軟體，與一般消費級聊天機器人的根本差異。",
+        "就診前把變化日期、尺寸紀錄與想問的問題寫下來帶去門診，別拿聊天截圖取代檢查。"
+      ],
+      "grounded_in": {
+        "event": "世界衛生組織 WHO（2024）：《健康領域 AI 倫理與治理：大型多模態模型指引》",
+        "url": "https://www.who.int/publications/i/item/9789240084759",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "WHO（2024）：健康領域大型多模態模型倫理與治理指引",
+          "url": "https://www.who.int/publications/i/item/9789240084759",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "WHO 數位健康治理總覽頁",
+          "url": "https://www.who.int/health-topics/digital-health",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m06-s05",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "Human-Centred Mindset"
+      ],
+      "title": "五點前要送出的 AI 跨國合約附約",
+      "context": "你的軟體新創公司剛談下第一家德國企業客戶，業務團隊催著下午五點前把正式合約寄出簽署。你是資淺法務營運專員，先請 AI 助理起草一份跨境資料傳輸與責任上限附約，產出的英文條文格式俐落、術語工整，看起來就像合夥律師寫的。",
+      "question": "把這份合約寄給客戶簽署前，怎麼處理才穩妥？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自美國律師協會 ABA Formal Opinion 512（2024）生成式 AI 執業與監督義務。",
+        "format": "report-excerpt",
+        "header": "AI 起草之合約附約節錄",
+        "excerpt": "第 11.4 條跨境責任上限：無論買方所在法域之法定個資或民法強行規定為何，供應商就任何違約（含重大過失）之賠償總額，均以過去三個月已收費用為上限。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "核對附約與主約的名詞定義一致就先寄出，若有牴觸當地法規之處，等德國客戶的律師修訂回來再談。",
+          "is_correct": false,
+          "feedback": "指望對方律師替你抓違法條款，不只把修改主導權拱手讓人，若對方照簽而條款日後無效，公司反而可能承擔無上限求償風險。"
+        },
+        {
+          "id": "b",
+          "text": "請同一個 AI 助理改用德國法視角逐條審查第 11.4 條，把被它標出有風險的句子刪掉後再寄出。",
+          "is_correct": false,
+          "feedback": "讓模型自己審自己的草稿，代替不了熟悉當地法律的執業律師，也無法為跨國條款的效力負責。"
+        },
+        {
+          "id": "c",
+          "text": "先暫緩寄出簽署，把這份 AI 草稿交給熟悉德國與歐盟商務法規的執業律師審閱和改寫。",
+          "is_correct": true,
+          "feedback": "試圖排除強行法規或把重大過失一併納入三個月低額上限的條款，在德國法下極可能直接無效，必須讓合格律師看過再改。"
+        },
+        {
+          "id": "d",
+          "text": "把三個月上限換成公司原本核准的美國 12 個月標準條款，套完公司範本就直接寄給客戶簽約。",
+          "is_correct": false,
+          "feedback": "直接硬套美國標準範本依然會撞上德國對重大過失責任限制與歐盟跨境個資規範的強行條文。"
+        }
+      ],
+      "explanation": "語氣工整的英文法條，還是可能藏著在當地法院直接無效的條文，比如在德國法下限制重大過失賠償上限。美國律師協會（ABA）2024 年第 512 號正式意見書提醒，生成式 AI 頂多幫忙起個頭，凡是具拘束力的合約都得由熟悉適用法域的律師審閱負責；省下幾小時審約時間，事後打官司的代價遠比請律師的顧問費高得多。",
+      "verification_steps": [
+        "凡牽涉跨境準據法、責任上限、智慧財產歸屬或個資跨境傳輸，都交給合格律師審過再送。",
+        "把 AI 產出的合約段落當作爭點整理草稿，別當成可直接簽約的正式條文。",
+        "提前和業務團隊講好跨國合約的法務審閱前置天數，避免臨時趕五點截止線被迫放水。"
+      ],
+      "grounded_in": {
+        "event": "美國律師協會 ABA Formal Opinion 512（2024）：使用生成式 AI 之專業勝任、保密與監督義務",
+        "url": "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/aba-formal-opinion-512.pdf",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "美國律師協會：ABA Formal Opinion 512 原文（PDF）",
+          "url": "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/aba-formal-opinion-512.pdf",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "美國 NIST 人工智慧風險管理框架（AI RMF）",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m06-s06",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "Human-Centred Mindset"
+      ],
+      "title": "偵測器跳「92% AI 寫作」，要扣下作者稿費嗎？",
+      "context": "你在產業媒體負責管理外稿。一位母語是中文、常駐台北的接案作者準時交出一篇 1,500 字的英文技術解析，資料來源齊全。編輯助理順手把稿子貼進商用 AI 偵測網站，螢幕跳出紅字「92% 機率由 AI 生成」。會計來問要不要依合約違約先扣住這筆稿費。",
+      "question": "只憑這張 92% 偵測分數，下一步怎麼做比較合理？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自史丹佛大學 Liang 等人（2023）AI 偵測器誤判非英語母語作者之研究。",
+        "format": "summary",
+        "header": "商用 AI 文字偵測報告畫面",
+        "excerpt": "綜合判讀：92% AI 生成｜信心水準：高｜標記特徵：困惑度（perplexity）偏低、轉折語常見、句型長短整齊。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "把稿子再丟進另外兩款商用偵測工具重測，只要有兩款都給超過 80% 就正式凍結這筆稿費。",
+          "is_correct": false,
+          "feedback": "多款商用偵測器用的都是相近的困惑度統計指標，會集體把簡潔、結構工整的非英語母語寫作誤判為 AI 生成。"
+        },
+        {
+          "id": "b",
+          "text": "不把偵測分數當違約證據，改依查證品質與內容正確度審稿，真的有疑慮再看寫作紀錄與來源。",
+          "is_correct": true,
+          "feedback": "AI 文字偵測分數本來就沒有證據力，編輯審核應回到事實來源、專業準確度與可查證的寫作過程。"
+        },
+        {
+          "id": "c",
+          "text": "先暫扣稿費，請作者把紅字標記的段落反覆改寫到偵測分數掉回 20% 以下再核准撥款。",
+          "is_correct": false,
+          "feedback": "逼作者為了迎合失準演算法而硬把好讀的英文改彆扭，不只無端拖欠報酬，也沒辦法確認內容真實度。"
+        },
+        {
+          "id": "d",
+          "text": "這篇先折衷發一半稿費收場，同時在日後所有外稿合約裡補上「偵測分數不得逾 30%」條款。",
+          "is_correct": false,
+          "feedback": "毫無實證就扣半薪對守規矩的作者不公平，把高誤判工具寫進標準合約更會製造長期的冤案與爭議。"
+        }
+      ],
+      "explanation": "史丹佛大學 Liang 等人（2023）實測七款主流 GPT 文字偵測器，結果超過 61% 非英語母語考生親手寫的托福作文都被誤判成 AI 代寫；連 OpenAI 自己也因為準確度太低而下架官方文字分類器。畫面上的百分比看來很科學，實際上完全不能當作扣款或指控抄襲違規的依據。",
+      "verification_steps": [
+        "明文排除把 AI 文字偵測分數當成扣薪、當掉學生或指控學術不端的單一依據。",
+        "審稿重心放在可客觀檢驗的項目：一手出處是否正確、採訪與數據能否核實、論點是否貼題。",
+        "若真的對稿件原創性存疑，直接找作者核對修改歷程、採訪筆記或受訪來源，別靠黑箱分數定罪。"
+      ],
+      "grounded_in": {
+        "event": "史丹佛大學 Liang 等人（2023 / arXiv:2304.02819）：七款 GPT 偵測器將逾 61% 非英語母語托福作文誤判為 AI 生成",
+        "url": "https://arxiv.org/abs/2304.02819",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Liang 等人（Stanford，2023）：GPT 偵測器對非英語母語寫作者的偏誤研究",
+          "url": "https://arxiv.org/abs/2304.02819",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "OpenAI 官方公告：因準確度不足下架 AI 文字分類器",
+          "url": "https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m06-s07",
+      "drill_type": "scenario-triage",
+      "audience": "education-research",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Ethics of AI"
+      ],
+      "title": "論文請 AI 潤稿排版，要掛共同作者還是寫說明？",
+      "context": "你們三人實驗室完成水質田野研究，所有統計迴歸都是自己用 R 跑完的。投稿國際期刊前，團隊用語言模型潤飾討論章節的英文句型，也把原始 CSV 轉成 LaTeX 表格，事後每個數字都跟 R 紀錄對過一遍。交稿前夕，兩位共同作者對怎麼交代這件事吵了起來。",
+      "question": "依照國際出版倫理委員會（COPE）與 ICMJE 規範，團隊該怎麼處理署名與揭露？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自出版倫理委員會 COPE《作者身分與 AI 工具立場聲明》。",
+        "format": "dialog",
+        "header": "兩位共同作者的內部討論",
+        "excerpt": "共同作者一：「乾脆把這個 AI 模型列成第四作者，最坦白，也沒人能說我們偷藏。」\n共同作者二：「數據全都是我們自己跑的，提了 AI 只會讓審稿人有偏見，別寫比較保險。」"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "作者欄只保留真人研究者，並在方法或致謝段落寫明所用模型、版本與潤稿排版的具體範圍。",
+          "is_correct": true,
+          "feedback": "作者欄必須對應能扛起研究責任的真人，同時透過清楚的說明交代工具輔助範圍。"
+        },
+        {
+          "id": "b",
+          "text": "把 AI 模型列成非通訊第四作者，再補一條註腳聲明所有研究與法律責任都由計畫主持人承擔。",
+          "is_correct": false,
+          "feedback": "COPE 與 ICMJE 明文禁止把 AI 列為作者，因為工具沒辦法審閱定稿、簽署利益衝突聲明，也無法為研究內容負責。"
+        },
+        {
+          "id": "c",
+          "text": "既然英文潤飾與表格轉檔沒改變任何統計結論，投稿文件裡全部略過不提，以免無端被退稿。",
+          "is_correct": false,
+          "feedback": "多數國際期刊都要求如實說明 AI 在寫作或整理上的協助，隱匿不報一旦被察覺反而容易觸發更正或撤稿程序。"
+        },
+        {
+          "id": "d",
+          "text": "只在給主編的私人投稿信裡順口帶過用了 AI 潤稿，正式刊出的論文內文不留任何工具揭露字樣。",
+          "is_correct": false,
+          "feedback": "研究透明度的對象不只主編，還包括審稿人與讀者，應依期刊規範寫在公開的方法或聲明區塊。"
+        }
+      ],
+      "explanation": "掛上作者名字，代表研究方法出錯或數據有爭議時有人得出來負責，這件事軟體扛不了。國際出版倫理委員會（COPE）與醫學期刊編輯委員會（ICMJE）因此明訂 AI 工具不能列為作者，同時要求真人作者在期刊指定的段落寫清楚模型名稱、版本與用途，讓審稿人和讀者一眼看明白。",
+      "verification_steps": [
+        "投稿前先詳讀目標期刊官網最新的 AI 使用與揭露格式規定。",
+        "在方法、致謝或專屬聲明欄記下模型名稱、版本、使用時間與實際協助項目（例如英文潤飾與表格整理）。",
+        "請真人作者逐項核對潤飾後的句子和每個表格欄位，確認模型沒把原意改歪，數字也全沒跑掉。"
+      ],
+      "grounded_in": {
+        "event": "出版倫理委員會 COPE 立場聲明：作者身分與 AI 工具（AI 不具作者資格，使用情形須透明揭露）",
+        "url": "https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "COPE 立場聲明：Authorship and AI tools",
+          "url": "https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "ICMJE 規範：作者與貢獻者角色定義",
+          "url": "https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m06-s08",
+      "drill_type": "framing-diff",
+      "audience": "education-research",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "Human-Centred Mindset"
+      ],
+      "title": "趕流量發理財教學文：兩種編採流程對照",
+      "context": "一個科普實習團隊準備推出新手理財與數據圖解專欄，在流量壓力下，兩位編輯各自提出了一套完全相反的產稿與發布流程。",
+      "question": "細看這兩套產稿與上架流程，它們真正的風險落差出在哪裡？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2023 年 1 月 CNET 未標示發布 AI 理財教學文出現基礎算術錯誤並大規模更正事件。",
+        "format": "prompt-comparison",
+        "header": "數據解釋專欄的兩種產稿與上架流程",
+        "variant_a": {
+          "label": "做法 A：保留數值空欄與具名編採流程",
+          "user_prompt": "請把這三列已核對的試算表資料整理成給理財新手看的文章大綱。凡涉及公式與試算數字先留 [待人工驗算] 標記，由具名撰稿人自己重算並補上來源。",
+          "ai_reply": "大綱已整理完成，所有利息試算欄位都保留 [待人工驗算]。上線前待撰稿人補齊項目：依原始公式驗算 3% 年息、補上主管機關來源連結、掛上撰稿與核稿人署名，並註記大綱整理曾借助 AI。"
+        },
+        "variant_b": {
+          "label": "做法 B：一次生成完稿並掛「編輯部」署名",
+          "user_prompt": "幫我寫一篇 900 字可直接上線的理財科普文，說明 10,000 美元定存以年息 3% 複利計息一年後的收益。語氣要清楚專業，放在我們掛「編輯部」署名的個人理財專欄。",
+          "ai_reply": "以年利率 3% 每年複利計算，存入 10,000 美元定存滿一年即可賺進 10,300 美元利息，展現固定利率儲蓄工具在不承受股市波動下的穩健收益。選擇十二個月期定存即可在整個存期內鎖定這項利率。"
+        }
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "做法 B 只要幫模型接上計算機外掛解決算術誤差，就能兼顧出稿速度，掛不掛具名作者差別不大。",
+          "is_correct": false,
+          "feedback": "就算接了計算機外掛，也無法取代人工全面核對前提與法規，更解決不了不具名且未揭露輔助所帶來的信任風險。"
+        },
+        {
+          "id": "b",
+          "text": "做法 B 主要的缺口只在缺少「本文含 AI 協助」註記，補上揭露就能沿用「編輯部」直接發完稿。",
+          "is_correct": false,
+          "feedback": "補上揭露標籤救不了把 300 美元利息寫成 10,300 美元的基礎錯算，讀者一樣會因為數字離譜出包而失去信任。"
+        },
+        {
+          "id": "c",
+          "text": "做法 A 只會拖慢編採節奏，直接審閱做法 B 的完稿照樣能順手抓出 10,300 美元算錯，還能省下起草時間。",
+          "is_correct": false,
+          "feedback": "在順暢的成稿裡靠目視掃讀很容易鬆懈放行；真實媒體清查已證明，許多基礎算術錯誤都在匆忙校稿時直接溜上了線。"
+        },
+        {
+          "id": "d",
+          "text": "做法 A 強制逐筆人工驗算，並搭配具名負責與透明揭露，既能擋下基礎算錯也能維持公信力。",
+          "is_correct": true,
+          "feedback": "細看做法 B 就會發現它把 300 美元利息寫成了 10,300 美元；唯有人工逐筆驗算、具名扛責加上清楚揭露，才不會讓這種錯字上線。"
+        }
+      ],
+      "explanation": "2023 年 1 月，科技媒體 CNET 悄悄用 AI 產出數十篇理財文章並掛上籠統署名發布，沒多久就被讀者抓出一連串把「本利和 10,300 美元」寫成「利息 10,300 美元」的基礎算錯，最後被迫全面清查與大幅更正。少了人工驗算與誠實揭露，搶快省下的時間最後全得拿來滅火。",
+      "verification_steps": [
+        "凡文章裡出現公式、利率、稅率或金額範例，上稿前一律在試算表自己重算一次。",
+        "保留明確的真人撰稿或核稿署名，不拿籠統的「編輯部」稀釋查核責任。",
+        "清楚寫明 AI 參與的環節（例如大綱整理或初稿協助），出錯時公開留存更正紀錄。"
+      ],
+      "grounded_in": {
+        "event": "CNET（2023 年 1 月）：未標示發布 AI 理財科普文出現基礎算術錯誤，引發全面盤點與大規模更正",
+        "url": "https://www.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "The Verge（2023 年 1 月）：CNET AI 理財文章算術錯誤與更正報導",
+          "url": "https://www.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "BBC 與 EBU 2025 年 AI 助理新聞準確度研究",
+          "url": "https://www.bbc.co.uk/mediacentre/2025/new-ebu-research-ai-assistants-news-content",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m06-s09",
+      "drill_type": "scenario-triage",
+      "audience": "education-research",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "AI Pedagogy"
+      ],
+      "title": "千餘件獎學金申請的自動初篩方案",
+      "context": "基金會的獎學金委員會今年收到 1,800 件申請案，預計錄取 40 位兼顧清寒與表現的學生。一家軟體商前來推銷以歷屆得主資料訓練的 AI 篩選工具，主打先自動淘汰分數最低的七成申請人，評審只需看前 30%；至於分數怎麼算出來，廠商以商業機密為由拒絕公開，也不提供落選理由。",
+      "question": "評估要不要採用這套系統時，委員會最該堅持哪項條件？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自歐盟《人工智慧法》（Regulation (EU) 2024/1689）附錄三高風險教育評估規定。",
+        "format": "summary",
+        "header": "廠商提案的自動篩選模式",
+        "excerpt": "自動分流模式：對照歷屆獲獎者特徵為每份自傳與成績單評分（0 至 100 分）。低於 65 分者 24 小時內自動寄發未錄取通知，可減少委員會 70% 審閱工時；內部權重屬專有機密。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "把自動淘汰比例從七成縮減成最低四成，畢竟排在最後段的申請人本來就很少符合歷屆得主條件。",
+          "is_correct": false,
+          "feedback": "調低淘汰比例一樣是在沒解釋、沒申訴的情況下由黑箱模型剝奪資格，而且拿歷屆得主當基準容易把過去的偏見原封不動複製下去。"
+        },
+        {
+          "id": "b",
+          "text": "先請廠商補交一份拿過去申請書跑出的準確率證明，確認命中率夠高再搭配制式婉拒信上線。",
+          "is_correct": false,
+          "feedback": "對歷史資料跑出高命中率，不代表評分沒有族群或社經偏誤，也滿足不了高風險評估所需的透明與人工審閱要求。"
+        },
+        {
+          "id": "c",
+          "text": "暫緩自動淘汰，先讓評分條件公開可查、做完偏誤檢驗，並由委員親自覆核與受理申訴。",
+          "is_correct": true,
+          "feedback": "涉及升學與獎助資格的系統影響深遠，評分標準公開、偏誤檢驗、人工覆核與申訴管道缺一不可。"
+        },
+        {
+          "id": "d",
+          "text": "維持 65 分以下自動婉拒，但每週由工作人員隨機抽閱 5% 落選檔案，確認沒有明顯誤判。",
+          "is_correct": false,
+          "feedback": "每週抽查 5% 仍會讓其餘 95% 被自動刷掉的申請人在不透明標準下失去資格，既得不到理由也無從申訴。"
+        }
+      ],
+      "explanation": "拿歷屆得主資料訓練篩選工具，很容易把過去的挑選偏誤原封不動鎖進規則裡，自動刷人更讓落選學生連理由都問不到。歐盟《人工智慧法》（Regulation (EU) 2024/1689）附錄三就把影響教育入學與資源資格的 AI 系統列為高風險應用，要求透明說明、偏誤檢驗以及真人監督。",
+      "verification_steps": [
+        "導入任何審查輔助工具前，先由人工委員訂出公開、說得清楚的評分規準。",
+        "依不同申請背景做獨立偏誤檢驗，凡是要刷掉申請人的決定都必須經由真人委員審閱。",
+        "在申請須知寫清楚工具用途，並留給落選申請人容易啟動的人工覆核或申訴管道。"
+      ],
+      "grounded_in": {
+        "event": "歐盟《人工智慧法》Regulation (EU) 2024/1689 附錄三：教育入學與資格評量列為須具人類監督之高風險 AI",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "EUR-Lex：歐盟《人工智慧法》Regulation (EU) 2024/1689 官方條文",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "美國 NIST 人工智慧風險管理框架（AI RMF）",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m06-s10",
+      "drill_type": "framing-diff",
+      "audience": "independent-agent",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "AI System Design",
+        "Human-Centred Mindset"
+      ],
+      "title": "寫密碼重設端點：兩種 AI 輔助開發流程",
+      "context": "一位獨立開發者今晚要替新 SaaS 產品上線重設密碼功能。正式部署前，先對照以下兩種跟 AI 寫程式助理協作的流程。",
+      "question": "兩位工程師都想今晚把這支端點推上線。從資安來看，做法 A 跟做法 B 差在哪裡？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自史丹佛大學 Perry 等人（CCS 2023）AI 輔助寫程式安全性與過度自信研究。",
+        "format": "prompt-comparison",
+        "header": "開發密碼重設端點的兩種 AI 協作流程",
+        "variant_a": {
+          "label": "做法 A：快速生成路由與狀態檢查",
+          "user_prompt": "幫我寫一支 Node.js 密碼重設路由，用 Email 查 Postgres 使用者並發一組六位數重設碼。我測了正常請求有回 200 OK，這樣能直接部署嗎？",
+          "ai_reply": "const q = `SELECT id FROM users WHERE email = '${req.body.email}'`; const token = Math.floor(100000 + Math.random() * 900000); // 寫法精簡俐落，既然端點測試已順利通過，可以直接部署上線。"
+        },
+        "variant_b": {
+          "label": "做法 B：指定安全條件與異常清單",
+          "user_prompt": "請用參數化查詢（$1）、crypto.randomBytes(32) 經 SHA-256 雜湊儲存、15 分鐘失效與依 IP 限流，起草 Node.js 密碼重設程式，並列出合併前我必須手動驗證的安全異常測試。",
+          "ai_reply": "已改採 db.query('SELECT id FROM users WHERE email = $1', [email]) 並僅儲存 sha256(crypto.randomBytes(32)) 與 15 分鐘期限。合併前請手動測試：SQL 特殊字元注入、過期與重複使用 token、避免帳號列舉的一致回應，以及限流是否生效。"
+        }
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "做法 A 的問題只在於手寫 SQL 而沒用 ORM，只要換成資料庫套件就能一併解決重設端點的安全風險。",
+          "is_correct": false,
+          "feedback": "換 ORM 頂多擋住基本 SQL 注入，仍解決不了 Math.random() 可預測重設碼、沒有失效時間與缺少限流等認證設計缺陷。"
+        },
+        {
+          "id": "b",
+          "text": "做法 A 在正常測試過關下掩蓋了 SQL 注入與弱亂數，做法 B 則由人先訂安全條件並測異常路徑。",
+          "is_correct": true,
+          "feedback": "做法 A 同時埋了字串拼接 SQL 注入與非密碼學亂數，必須靠人先訂安全條件並補跑惡意輸入測試才抓得出來。"
+        },
+        {
+          "id": "c",
+          "text": "做法 A 只要在部署前多追問一輪「請依 OWASP 規範修補漏洞」，就能達到和做法 B 同等的安全程度。",
+          "is_correct": false,
+          "feedback": "多問一輪聊天視窗仍常漏掉邊界條件或改壞其他邏輯，無法取代工程師親自檢視程式碼並跑異常路徑測試。"
+        },
+        {
+          "id": "d",
+          "text": "只要幫做法 A 加上語法檢查工具，並補寫單元測試確認六位數驗證碼寄得出去，安全程度就跟做法 B 差不多。",
+          "is_correct": false,
+          "feedback": "一般語法檢查與寄信正常測試只驗證功能會動，抓不到重設碼容易被猜中，也測不出惡意 SQL 字串能否穿透查詢。"
+        }
+      ],
+      "explanation": "程式編譯過了、正常請求也回 200 OK，只證明順著用沒壞，不代表擋得住惡意輸入。史丹佛大學 Perry 等人（CCS 2023）的受控實驗發現，借助 AI 助理寫程式的開發者在加解密與 SQL 題目上寫出的程式碼明顯較不安全，對自己程式碼的信心反而更高。牽涉帳號認證與資料庫查詢，還是得靠人先寫好安全清單並跑異常測試。",
+      "verification_steps": [
+        "逐一檢查所有資料庫查詢是否使用嚴格參數化查詢，絕不拿字串拼接外部輸入。",
+        "對照 OWASP Forgot Password Cheat Sheet 核驗密碼重設流程（密碼學安全亂數、雜湊存放、短效期、單次使用與限流）。",
+        "上線前補寫涵蓋 SQL 特殊字元、過期或重放 token 與帳號列舉的自動化異常測試。"
+      ],
+      "grounded_in": {
+        "event": "史丹佛大學 Perry 等人（CCS 2023）：使用 AI 助理的開發者是否寫出更多不安全程式碼",
+        "url": "https://arxiv.org/abs/2211.03622",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Perry 等人（Stanford，CCS 2023）：Do Users Write More Insecure Code with AI Assistants?",
+          "url": "https://arxiv.org/abs/2211.03622",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "OWASP Top 10 網頁應用十大資安風險",
+          "url": "https://owasp.org/www-project-top-ten/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "OWASP 密碼重設安全檢查表（Forgot Password Cheat Sheet）",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    }
+  ]
+}

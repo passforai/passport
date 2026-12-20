@@ -1,0 +1,20 @@
+---
+import ModuleView from '../../../components/ModuleView.astro';
+import { loadModules, type ModuleData } from '../../../lib/content';
+
+export function getStaticPaths() {
+  const modules = loadModules('zh-Hant');
+  return modules.map((mod, idx) => ({
+    params: { slug: mod.slug },
+    props: { mod, moduleIndex: idx + 1 },
+  }));
+}
+
+interface Props {
+  mod: ModuleData;
+  moduleIndex: number;
+}
+
+const { mod, moduleIndex } = Astro.props;
+---
+<ModuleView locale="zh-Hant" mod={mod} moduleIndex={moduleIndex} />

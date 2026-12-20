@@ -1,0 +1,154 @@
+---
+import PassportLayout from '../layouts/PassportLayout.astro';
+import { loadModules, loadUi, localePrefix, type Locale } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = loadUi(locale);
+const modules = loadModules(locale);
+const prefix = localePrefix(locale);
+const isZh = locale === 'zh-Hant';
+const totalScenarios = modules.reduce((sum, m) => sum + m.scenarios.length, 0);
+const firstModule = modules[0];
+---
+
+<PassportLayout
+  locale={locale}
+  pageTitle={ui.brand.name}
+  description={ui.brand.tagline}
+  activeNav="modules"
+  canonicalPath={`${prefix}/`}
+  altPath={isZh ? '/passport/' : '/passport/zh/'}
+  accent="ocean"
+>
+  <section class="masthead">
+    <div class="shell masthead-grid">
+      <div>
+        <div class="masthead-title-wrap">
+          <span class="section-dot" aria-hidden="true"></span>
+          <h1 id="main-heading" tabindex="-1">{ui.hero.headline}</h1>
+        </div>
+      </div>
+      <div class="masthead-side">
+        <p class="masthead-lead">{ui.hero.summary}</p>
+        <div class="action-row">
+          {firstModule && (
+            <a class="btn-primary" href={`${prefix}/modules/${firstModule.slug}/`}>
+              {ui.hero.primary_cta}
+            </a>
+          )}
+          <a class="btn-secondary" href={`${prefix}/my-passport/`}>
+            {ui.hero.secondary_cta}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell">
+    <div class="telemetry-strip" aria-label={isZh ? '學習進度摘要' : 'Progress summary'}>
+      <div class="telemetry-item">
+        <strong id="home-stamps-count">0 / {modules.length}</strong>
+        <span>{isZh ? '枚護照印章' : 'stamps earned'}</span>
+      </div>
+      <div class="telemetry-item">
+        <strong id="home-drills-count">0 / {totalScenarios}</strong>
+        <span>{isZh ? '題已通過' : 'drills passed'}</span>
+      </div>
+      <div class="telemetry-item">
+        <strong>CC BY 4.0</strong>
+        <span>{isZh ? '開放教育資源' : 'Open Educational Resource'}</span>
+      </div>
+      <div class="telemetry-item">
+        <strong>{isZh ? '本機運作' : 'Local-only'}</strong>
+        <span>{isZh ? '免登入、不收個資' : 'No login, no personal data'}</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="modules-section">
+    <div class="shell">
+      <div class="section-bar">
+        <h2>{isZh ? '六個練習單元' : 'Six Modules'}</h2>
+        <span style="color: var(--ink-3); font-size: 0.88rem;">
+          {isZh ? '每個單元包含三分鐘導讀、十道案例練習與一份查核清單' : 'Each module pairs a 3-minute briefing with 10 case drills and a printable checklist'}
+        </span>
+      </div>
+
+      <ol class="module-list" role="list">
+        {modules.map((mod, idx) => (
+          <li class="module-item" data-accent={mod.stamp.accent_token} data-module-card={mod.id}>
+            <div class="module-head">
+              <span class="module-index">
+                <span class="section-dot" aria-hidden="true"></span>
+                <span>{String(idx + 1).padStart(2, '0')}</span>
+              </span>
+              <span class="stamp-pill" data-stamp-badge={mod.id} data-earned="false">
+                {mod.stamp.label}
+              </span>
+            </div>
+
+            <a class="module-title-link" href={`${prefix}/modules/${mod.slug}/`}>
+              {mod.title}
+            </a>
+
+            <p class="module-sub">{mod.subtitle}</p>
+
+            <div class="module-meta">
+              <span data-module-progress={mod.id}>
+                0 / {mod.scenarios.length} {isZh ? '題通過' : 'passed'}
+              </span>
+              <span>
+                {mod.briefing.reading_minutes} {isZh ? '分鐘導讀' : 'min briefing'}
+              </span>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <p class="disclaimer-banner" style="margin-top: 28px;">
+        {ui.brand.self_assessment_notice}
+      </p>
+    </div>
+  </section>
+
+  <script define:vars={{ moduleIndex: modules.map((m) => ({ id: m.id, ids: m.scenarios.map((s) => s.id) })), isZh }}>
+    window.__PFA_HOME_MODULES__ = { moduleIndex, isZh };
+  </script>
+  <script>
+    import { loadProgress } from '../lib/passport-client';
+
+    const cfg = (window as unknown as { __PFA_HOME_MODULES__?: { moduleIndex: Array<{ id: string; ids: string[] }>; isZh: boolean } }).__PFA_HOME_MODULES__;
+    if (cfg) {
+      const prog = loadProgress();
+      let totalPassed = 0;
+      let earnedStamps = 0;
+
+      for (const m of cfg.moduleIndex) {
+        const passed = m.ids.filter((id) => prog.attempts[id]?.passed).length;
+        totalPassed += passed;
+        const earned = Boolean(prog.stamps[m.id]);
+        if (earned) earnedStamps++;
+
+        const badge = document.querySelector(`[data-stamp-badge="${m.id}"]`);
+        if (badge) badge.setAttribute('data-earned', earned ? 'true' : 'false');
+
+        const el = document.querySelector(`[data-module-progress="${m.id}"]`);
+        if (el) {
+          el.textContent = cfg.isZh
+            ? `${passed} / ${m.ids.length} 題通過`
+            : `${passed} / ${m.ids.length} passed`;
+        }
+      }
+
+      const totalCount = cfg.moduleIndex.reduce((s, m) => s + m.ids.length, 0);
+      const stampsEl = document.getElementById('home-stamps-count');
+      if (stampsEl) stampsEl.textContent = `${earnedStamps} / ${cfg.moduleIndex.length}`;
+      const drillsEl = document.getElementById('home-drills-count');
+      if (drillsEl) drillsEl.textContent = `${totalPassed} / ${totalCount}`;
+    }
+  </script>
+</PassportLayout>

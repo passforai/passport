@@ -1,0 +1,32 @@
+name: Suggest a New Real-World Scenario
+description: Propose a new verification scenario anchored to a publicly documented real-world event or study.
+title: "[Scenario Proposal] "
+labels: ["content-proposal"]
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: Target module
+      options:
+        - "m01: Truth & Citations"
+        - "m02: Framing & Bias"
+        - "m03: Privacy & Data"
+        - "m04: Synthetic Media"
+        - "m05: Agent Safety"
+        - "m06: Responsible Use"
+    validations:
+      required: true
+  - type: textarea
+    id: real_world_anchor
+    attributes:
+      label: Public real-world event or study (required)
+      placeholder: Provide a brief summary and a live authoritative URL (court record, security advisory, regulatory notice, or peer-reviewed paper).
+    validations:
+      required: true
+  - type: textarea
+    id: learning_goal
+    attributes:
+      label: What verification habit should this teach?
+      placeholder: Describe the realistic mistake and the durable check learners should take away.
+    validations:
+      required: true

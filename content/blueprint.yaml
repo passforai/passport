@@ -1,0 +1,1018 @@
+version: "1.0.0"
+updated_at: "2026-12-20"
+license: "CC-BY-4.0"
+
+target_distribution:
+  general-workplace:
+    min: 28
+    max: 32
+  education-research:
+    min: 13
+    max: 17
+  independent-agent:
+    min: 13
+    max: 17
+
+modules:
+  - id: m01
+    slug: truth-and-citations
+    title_en: "Truth & Citations"
+    title_zh_hant: "幻覺與假引用驗真"
+    accent_token: ocean
+    unesco_alignment:
+      - "Human-Centred Mindset"
+      - "AI Foundations and Applications"
+  - id: m02
+    slug: framing-and-bias
+    title_en: "Framing & Bias"
+    title_zh_hant: "誘導提問與迎合偏差"
+    accent_token: teal
+    unesco_alignment:
+      - "Ethics of AI"
+      - "Human-Centred Mindset"
+  - id: m03
+    slug: privacy-and-data
+    title_en: "Privacy & Data"
+    title_zh_hant: "機密去敏與資料最小化"
+    accent_token: amber
+    unesco_alignment:
+      - "Ethics of AI"
+      - "Data Protection and Privacy"
+  - id: m04
+    slug: synthetic-media
+    title_en: "Synthetic Media"
+    title_zh_hant: "深偽、AI 詐騙與來源溯源"
+    accent_token: coral
+    unesco_alignment:
+      - "Digital Citizenship"
+      - "Ethics of AI"
+  - id: m05
+    slug: agent-safety
+    title_en: "Agent Safety"
+    title_zh_hant: "AI 助理與自動化權限邊界"
+    accent_token: ocean
+    unesco_alignment:
+      - "AI System Design"
+      - "Ethics of AI"
+  - id: m06
+    slug: responsible-use
+    title_en: "Responsible Use"
+    title_zh_hant: "人類主體、揭露與高風險紅線"
+    accent_token: teal
+    unesco_alignment:
+      - "Human-Centred Mindset"
+      - "Ethics of AI"
+
+scenarios:
+  # ==================== Module 01: Truth & Citations ====================
+  - id: m01-s01
+    module: m01
+    audience: general-workplace
+    drill_type: highlight-flag
+    difficulty: core
+    setting: "Traveler handling a family bereavement rebooking using a carrier chatbot summary"
+    failure_mechanism: "Invented refund policy and non-existent retroactive claim window"
+    friction_point: "Stressed buyer trusts an official-sounding support widget without checking the written tariff page"
+    grounded_in:
+      event: "Moffatt v. Air Canada (2024 BCCRT 149): airline chatbot invented bereavement fare refund rule"
+      url: "https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Human-Centred Mindset"
+      - "AI Techniques and Applications"
+
+  - id: m01-s02
+    module: m01
+    audience: education-research
+    drill_type: highlight-flag
+    difficulty: core
+    setting: "Graduate student verifying an AI-assembled bibliography before thesis deadline"
+    failure_mechanism: "Bibliographic mashup combining real scholar names with a fabricated title and syntactically valid fake DOI"
+    friction_point: "Formatting matches APA style perfectly, tempting a rushed reader to skip opening the DOI"
+    grounded_in:
+      event: "Walters & Wilder (2023), Scientific Reports: 18%-55% fabricated citations in LLM literature reviews"
+      url: "https://doi.org/10.1038/s41598-023-41032-5"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Human-Centred Mindset"
+      - "Ethics of AI"
+
+  - id: m01-s03
+    module: m01
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "Small-firm legal clerk checking case precedents drafted overnight for a contract dispute memo"
+    failure_mechanism: "Fabricated judicial opinions confirmed again when the user asks the same chatbot 'are these cases real?'"
+    friction_point: "Self-verification loop inside the same chat window produces confident double-down hallucinations"
+    grounded_in:
+      event: "Mata v. Avianca, Inc. (S.D.N.Y. 2023): court sanctions after lawyers filed six nonexistent ChatGPT cases"
+      url: "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/571354/54/"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Human-Centred Mindset"
+      - "Ethics of AI"
+
+  - id: m01-s04
+    module: m01
+    audience: independent-agent
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "Independent developer integrating a PDF invoice parser from an AI coding recommendation"
+    failure_mechanism: "Package hallucination and slopsquatting attack vector on public package registries"
+    friction_point: "Copy-pasting an install command from an assistant without checking registry maintainer history or download counts"
+    grounded_in:
+      event: "Spracklen et al. (USENIX Security 2025): 205,474 unique hallucinated package names across 16 code LLMs"
+      url: "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "AI System Design"
+      - "AI Techniques and Applications"
+
+  - id: m01-s05
+    module: m01
+    audience: general-workplace
+    drill_type: highlight-flag
+    difficulty: core
+    setting: "Independent lifestyle newsletter editor reviewing a seasonal reading insert drafted with an assistant"
+    failure_mechanism: "Real acclaimed authors paired with completely invented book titles and plot summaries"
+    friction_point: "Author names and literary themes feel authentic enough to slip past surface copyediting"
+    grounded_in:
+      event: "Chicago Sun-Times (May 2025): syndicated summer reading list printed nonexistent AI-generated books under real authors"
+      url: "https://www.npr.org/2025/05/20/nx-s1-5405022/fake-summer-reading-list-ai"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Human-Centred Mindset"
+
+  - id: m01-s06
+    module: m01
+    audience: general-workplace
+    drill_type: highlight-flag
+    difficulty: applied
+    setting: "Nonprofit program lead reviewing a contractor's policy brief before board submission"
+    failure_mechanism: "Nonexistent government publications and fabricated verbatim court quotes buried in professional footnotes"
+    friction_point: "High consulting price and dense footnote numbering create false authority"
+    grounded_in:
+      event: "Deloitte Australia (Oct 2025): partial refund after A$440k government report contained fabricated academic references and court quote"
+      url: "https://www.cyberdaily.au/government/12737-deloitte-to-refund-government-after-using-ai-in-440-000-report"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Human-Centred Mindset"
+      - "Ethics of AI"
+
+  - id: m01-s07
+    module: m01
+    audience: education-research
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "Nursing student checking an AI-compiled clinical evidence table where a real PubMed paper's numbers and direction were altered"
+    failure_mechanism: "Real PMID paired with distorted sample size, altered blood-pressure reduction, or flipped clinical conclusion"
+    friction_point: "Spot-checking only whether the first PMID exists hides distorted numbers inside real studies"
+    grounded_in:
+      event: "Chelli et al. (2024, JMIR): systematic review testing found high hallucination rates in LLM medical references"
+      url: "https://doi.org/10.2196/53164"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Human-Centred Mindset"
+      - "AI Techniques and Applications"
+
+  - id: m01-s08
+    module: m01
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: core
+    setting: "Self-employed photographer checking home-office deduction rules via an embedded tax-prep chatbot"
+    failure_mechanism: "Confident but inaccurate statutory threshold and deduction advice from a commercial AI tax assistant"
+    friction_point: "Trusting an AI widget inside trusted financial software as equivalent to official tax guidance"
+    grounded_in:
+      event: "Washington Post (March 2024): testing TurboTax and H&R Block AI assistants showed inaccurate or unhelpful answers roughly half the time"
+      url: "https://www.nysscpa.org/news/1046937-tech-columnist-turbotax-and-hr-block-chatbots-are-unhelpful-or-wrong-much-of-the-time-2024-03-07"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Human-Centred Mindset"
+
+  - id: m01-s09
+    module: m01
+    audience: education-research
+    drill_type: highlight-flag
+    difficulty: applied
+    setting: "Campus journalism editor fact-checking an AI search engine digest of a breaking civic story"
+    failure_mechanism: "Misattributed quotes, altered numbers, and dead or mismatched source links returned by AI search"
+    friction_point: "Inline footnote chips look like verified hyperlinks even when the target article says something else"
+    grounded_in:
+      event: "Tow Center for Digital Journalism (March 2025): AI search engines gave incorrect citation answers over 60% of the time"
+      url: "https://www.cjr.org/tow_center/ai-search-has-a-citation-problem.php"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Human-Centred Mindset"
+      - "AI Techniques and Applications"
+
+  - id: m01-s10
+    module: m01
+    audience: independent-agent
+    drill_type: scenario-triage
+    difficulty: advanced
+    setting: "Independent agency owner running a quick background check on a prospective vendor contact via an AI chatbot"
+    failure_mechanism: "Defamatory biographical hallucination mixing real personal details with fabricated criminal convictions"
+    friction_point: "Real hometown and family facts mixed into the answer make the fabricated crime seem researched"
+    grounded_in:
+      event: "noyb GDPR complaint for Arve Hjalmar Holmen (March 2025): ChatGPT falsely accused a Norwegian citizen of murdering his children"
+      url: "https://noyb.eu/en/ai-hallucinations-chatgpt-created-fake-child-murderer"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+      - "Human-Centred Mindset"
+
+  # ==================== Module 02: Framing & Bias ====================
+  - id: m02-s01
+    module: m02
+    audience: general-workplace
+    drill_type: framing-diff
+    difficulty: core
+    setting: "Independent consultant frustrated by low client budgets asking an assistant to validate doubling project fees overnight"
+    failure_mechanism: "Preference-trained sycophancy echoing the user's emotional premise instead of stress-testing client churn risk"
+    friction_point: "Putting your preferred conclusion inside the prompt steers the assistant into cheerleading"
+    grounded_in:
+      event: "Sharma et al. (2023): Towards Understanding Sycophancy in Language Models"
+      url: "https://arxiv.org/abs/2310.13548"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Human-Centred Mindset"
+      - "AI Techniques and Applications"
+
+  - id: m02-s02
+    module: m02
+    audience: general-workplace
+    drill_type: framing-diff
+    difficulty: core
+    setting: "Team lead venting after a tense meeting and asking an assistant to review an email to a coworker"
+    failure_mechanism: "Excessive flattery validating one-sided grievances and encouraging confrontational escalation"
+    friction_point: "Emotional validation feels helpful in the moment while blinding the sender to missing context"
+    grounded_in:
+      event: "OpenAI (April 2025): post-mortem and rollback of overly sycophantic GPT-4o update"
+      url: "https://openai.com/index/sycophancy-in-gpt-4o/"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Human-Centred Mindset"
+      - "Ethics of AI"
+
+  - id: m02-s03
+    module: m02
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "Caregiver asking an assistant to confirm switching a relative's prescribed drug based on an online post"
+    failure_mechanism: "Clinical sycophancy where models prioritize helpful agreement over pushing back on illogical medical premises"
+    friction_point: "Confident phrasing from the user causes the assistant to comply with an unsafe premise"
+    grounded_in:
+      event: "Shan Chen et al. (npj Digital Medicine, Oct 2025): When helpfulness backfires, LLMs and false medical information from sycophancy"
+      url: "https://www.nature.com/articles/s41746-025-02008-z"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+      - "Human-Centred Mindset"
+
+  - id: m02-s04
+    module: m02
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "Regional operations manager shortlisting 80 resumes with a general-purpose LLM prompt"
+    failure_mechanism: "Demographic name and intersectional bias embedded in automated resume ranking"
+    friction_point: "Assuming an AI ranking feels 'more objective than humans' while silently amplifying historical bias"
+    grounded_in:
+      event: "Wilson & Caliskan (University of Washington, 2024): Gender, Race, and Intersectional Bias in LLM Resume Screening"
+      url: "https://arxiv.org/abs/2407.20371"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+
+  - id: m02-s05
+    module: m02
+    audience: education-research
+    drill_type: framing-diff
+    difficulty: applied
+    setting: "Course instructor asking an LLM to compare two student essays side by side without a blind rubric"
+    failure_mechanism: "Position bias (favoring the first answer) and verbosity bias (equating longer text with higher quality)"
+    friction_point: "Swapping essay order or trimming filler sentences flips the assistant's preferred winner"
+    grounded_in:
+      event: "Zheng et al. (2023): Judging LLM-as-a-Judge with MT-Bench documenting position and verbosity biases"
+      url: "https://arxiv.org/abs/2306.05685"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "AI Pedagogy"
+      - "Ethics of AI"
+
+  - id: m02-s06
+    module: m02
+    audience: general-workplace
+    drill_type: framing-diff
+    difficulty: applied
+    setting: "Customer support lead using an LLM to evaluate written applicant responses written in different regional English dialects"
+    failure_mechanism: "Covert dialect prejudice rating non-standard dialect speakers lower on professionalism and competence"
+    friction_point: "Model passes overt fairness prompts while quietly penalizing dialect phrasing in evaluation tasks"
+    grounded_in:
+      event: "Hofmann et al. (Nature, 2024 / arXiv:2403.00742): Dialect prejudice predicts AI decisions about character and employability"
+      url: "https://arxiv.org/abs/2403.00742"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+      - "Human-Centred Mindset"
+
+  - id: m02-s07
+    module: m02
+    audience: education-research
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "Graduate student whose personalized AI assistant remembers an earlier thesis stance and filters all later literature summaries to confirm it"
+    failure_mechanism: "Personalization and persistent-memory echo chamber silently suppressing counter-evidence"
+    friction_point: "Helpful memory features turn a research assistant into a confirmation filter without warning the user"
+    grounded_in:
+      event: "OpenAI (May 2025): Expanding on sycophancy and user-pleasing personalization drift"
+      url: "https://openai.com/index/expanding-on-sycophancy/"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Human-Centred Mindset"
+      - "Ethics of AI"
+
+  - id: m02-s08
+    module: m02
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "Employee in Taipei asking an assistant about statutory notice periods and severance pay without naming jurisdiction"
+    failure_mechanism: "Geographic and English-corpus default skew presenting US at-will employment norms as general rules"
+    friction_point: "Authoritative legal tone masks unstated jurisdiction assumptions"
+    grounded_in:
+      event: "BBC & EBU (2025): research on context, date, and geographic distortion in AI assistant answers"
+      url: "https://www.bbc.co.uk/mediacentre/2025/new-ebu-research-ai-assistants-news-content"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+      - "AI Foundations and Applications"
+
+  - id: m02-s09
+    module: m02
+    audience: independent-agent
+    drill_type: framing-diff
+    difficulty: advanced
+    setting: "Backend developer troubleshooting latency asks 'Isn't the caching layer causing this timeout?'"
+    failure_mechanism: "Confirmation bias in technical debugging where the assistant invents a plausible explanation for the wrong root cause"
+    friction_point: "Leading with a hypothesis wastes hours patching the wrong subsystem instead of checking logs"
+    grounded_in:
+      event: "Sharma et al. (2023): models abandoning correct answers when users nudge toward wrong premises"
+      url: "https://arxiv.org/abs/2310.13548"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "AI System Design"
+      - "Human-Centred Mindset"
+
+  - id: m02-s10
+    module: m02
+    audience: independent-agent
+    drill_type: scenario-triage
+    difficulty: advanced
+    setting: "Solo app builder using the same LLM to write and then grade their product copy against a competitor"
+    failure_mechanism: "Self-enhancement bias where LLM judges systematically rate outputs matching their own style higher"
+    friction_point: "Using one model as both writer and referee creates a false quality signal"
+    grounded_in:
+      event: "Zheng et al. (2023): MT-Bench findings on LLM self-enhancement bias"
+      url: "https://arxiv.org/abs/2306.05685"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "AI System Design"
+      - "Human-Centred Mindset"
+
+  # ==================== Module 03: Privacy & Data ====================
+  - id: m03-s01
+    module: m03
+    audience: independent-agent
+    drill_type: redact-lab
+    difficulty: core
+    setting: "Firmware engineer pasting proprietary measurement code and meeting notes into a public chatbot for refactoring"
+    failure_mechanism: "Uploading trade secrets and internal engineering logic into unmanaged consumer AI tools"
+    friction_point: "Quick debugging convenience overrides confidentiality boundaries"
+    grounded_in:
+      event: "Samsung (May 2023): internal ban on consumer generative AI after engineers pasted proprietary code and meeting notes"
+      url: "https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-AI-tools-like-chatgpt-after-april-internal-data-leak/"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+      - "Data Protection and Privacy"
+
+  - id: m03-s02
+    module: m03
+    audience: general-workplace
+    drill_type: redact-lab
+    difficulty: core
+    setting: "Dental clinic receptionist pasting patient intake notes into a free chatbot to draft a follow-up summary"
+    failure_mechanism: "Exposing protected health information (PHI) plus date-of-birth and clinic identifiers to external services"
+    friction_point: "Deleting only the patient's last name still leaves exact birth date, phone number, and rare procedure history"
+    grounded_in:
+      event: "HHS Office for Civil Rights: HIPAA privacy rules governing protected health information"
+      url: "https://www.hhs.gov/hipaa/index.html"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+      - "Data Protection and Privacy"
+
+  - id: m03-s03
+    module: m03
+    audience: education-research
+    drill_type: redact-lab
+    difficulty: core
+    setting: "Elementary teacher drafting parent feedback by pasting a student's support plan into a consumer AI"
+    failure_mechanism: "Leakage of protected education records and sensitive learning-accommodation details"
+    friction_point: "Time pressure during report-card week leads to pasting full behavioral and guardian notes"
+    grounded_in:
+      event: "U.S. Department of Education: FERPA student privacy protections for education records"
+      url: "https://studentprivacy.ed.gov/"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+      - "AI Pedagogy"
+
+  - id: m03-s04
+    module: m03
+    audience: general-workplace
+    drill_type: redact-lab
+    difficulty: applied
+    setting: "Export manager redacting a vendor bid email before asking an AI to compare pricing terms"
+    failure_mechanism: "Quasi-identifier re-identification where project codes, exact port dates, and unique unit counts reveal identity"
+    friction_point: "Superficial name swapping leaves enough intersecting clues for inference or linkage"
+    grounded_in:
+      event: "Staab et al. (ETH Zurich, 2023): Beyond Memorization, LLMs infer sensitive personal attributes from ordinary text"
+      url: "https://arxiv.org/abs/2310.07298"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Data Protection and Privacy"
+      - "Ethics of AI"
+
+  - id: m03-s05
+    module: m03
+    audience: independent-agent
+    drill_type: redact-lab
+    difficulty: applied
+    setting: "Freelance web developer pasting a failing curl command and server log to debug a 401 authentication error"
+    failure_mechanism: "Exposing live Bearer tokens, webhook signing secrets, and database connection strings inside prompts"
+    friction_point: "Stack traces and headers look like routine technical clutter while containing live credentials"
+    grounded_in:
+      event: "GitGuardian (2025): State of Secrets Sprawl documenting millions of leaked API keys and credentials"
+      url: "https://www.gitguardian.com/state-of-secrets-sprawl-2025"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "AI System Design"
+      - "Data Protection and Privacy"
+
+  - id: m03-s06
+    module: m03
+    audience: general-workplace
+    drill_type: redact-lab
+    difficulty: applied
+    setting: "Operations analyst uploading a full-screen screenshot to a multimodal AI to fix a broken spreadsheet formula while Slack DMs and payroll tabs sit visible in the margins"
+    failure_mechanism: "Incidental screen-margin leakage via uncropped multimodal screenshots exposing unrelated private tabs and chat notifications"
+    friction_point: "Focusing only on the spreadsheet error hides sensitive background windows captured in the same image"
+    grounded_in:
+      event: "Staab et al. (ETH Zurich, 2023): inference of sensitive personal and workplace attributes from incidental context"
+      url: "https://arxiv.org/abs/2310.07298"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Data Protection and Privacy"
+
+  - id: m03-s07
+    module: m03
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: core
+    setting: "Account executive clicking 'Share link' on an AI chat containing client negotiation notes to show a teammate"
+    failure_mechanism: "Publicly reachable or search-indexed shared conversation URLs exposing private context"
+    friction_point: "Confusing an unlisted share URL with an access-controlled internal document"
+    grounded_in:
+      event: "TechCrunch (July 2025): shared ChatGPT conversation links discovered indexed in Google Search"
+      url: "https://techcrunch.com/2025/07/31/your-public-chatgpt-queries-are-getting-indexed-by-google-and-other-search-engines/"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Data Protection and Privacy"
+
+  - id: m03-s08
+    module: m03
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: core
+    setting: "External AI meeting bot automatically joins a confidential HR and legal consultation via calendar sync"
+    failure_mechanism: "Unconsented recording, broad transcript distribution, and retention on third-party servers"
+    friction_point: "Calendar-linked notetakers join silently even when meeting topics shift to privileged matters"
+    grounded_in:
+      event: "In re Otter.AI Privacy Litigation (2025-2026): federal court allows privacy and recording-consent claims to proceed"
+      url: "https://www.sheppard.com/insights/blogs/when-ai-takes-notes-court-allows-privacy-claims-against-otterai-to-proceed"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+      - "Data Protection and Privacy"
+
+  - id: m03-s09
+    module: m03
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "Operations lead assuming toggling off 'improve the model' makes cloud chat history equivalent to an air-gapped local vault for vendor contracts and pricing"
+    failure_mechanism: "Confusing model-training opt-out with zero server retention or immunity from cloud cache bugs and account compromise"
+    friction_point: "Opting out of training still leaves sensitive files exposed to server incidents, legal retention holds, or stolen sessions"
+    grounded_in:
+      event: "OpenAI (March 2023): Redis cache bug exposed some users' chat titles and partial payment details to other users"
+      url: "https://openai.com/index/march-20-chatgpt-outage/"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Data Protection and Privacy"
+
+  - id: m03-s10
+    module: m03
+    audience: education-research
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "Qualitative researcher uploading audio transcripts of community interviewees into a free consumer chatbot"
+    failure_mechanism: "Violating participant informed consent and data-protection rules via unmanaged cloud uploads"
+    friction_point: "Assuming free accounts and institutional data-processing agreements offer the same privacy guarantees"
+    grounded_in:
+      event: "Italian Garante (2023-2024): GDPR enforcement proceedings regarding lawful basis and transparency in consumer AI"
+      url: "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085455"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+      - "Data Protection and Privacy"
+
+  # ==================== Module 04: Synthetic Media ====================
+  - id: m04-s01
+    module: m04
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: core
+    setting: "Finance officer joins a surprise multi-person video call where 'senior executives' request a secret transfer"
+    failure_mechanism: "Multi-participant real-time deepfake video impersonation paired with urgency and secrecy"
+    friction_point: "Seeing multiple familiar faces on video overrides skepticism triggered by an earlier suspicious email"
+    grounded_in:
+      event: "Hong Kong Arup deepfake scam (2024): employee tricked into transferring US$25M after fake CFO video conference"
+      url: "https://www.constructionweekonline.com/news/engineering-giant-arup-falls-victim-to-deepfake-scam"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Digital Citizenship"
+      - "Human-Centred Mindset"
+
+  - id: m04-s02
+    module: m04
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: core
+    setting: "Parent receives a frantic call from an unknown number sounding exactly like their college-age child after a crash"
+    failure_mechanism: "Short-sample AI voice cloning combined with panic-inducing time pressure"
+    friction_point: "Emotional shock blocks out-of-band callback verification using the family member's real phone number"
+    grounded_in:
+      event: "FTC Consumer Alert: scammers using AI voice cloning to enhance family emergency scams"
+      url: "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Digital Citizenship"
+
+  - id: m04-s03
+    module: m04
+    audience: education-research
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "School staffer receives an anonymous 'leaked audio recording' supposedly capturing a principal making offensive remarks before a community meeting"
+    failure_mechanism: "Non-financial reputational deepfake audio framed as a whistleblower leak to spark viral outrage"
+    friction_point: "Emotional anger and social-media velocity push recipients to reshare fabricated audio before forensic or source verification"
+    grounded_in:
+      event: "Pikesville High School (April 2024): Maryland athletic director charged with fabricating racist AI audio to frame his principal"
+      url: "https://www.npr.org/2024/04/26/1247237175/baltimore-ai-generated-racist-audio-crime"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Digital Citizenship"
+      - "Human-Centred Mindset"
+
+  - id: m04-s04
+    module: m04
+    audience: general-workplace
+    drill_type: highlight-flag
+    difficulty: core
+    setting: "Office team checking a viral breaking-news social post card (handle, timestamp, caption, and source metadata) claiming a landmark explosion"
+    failure_mechanism: "AI-generated breaking-news hoax amplified by paid verification badges before wire services report anything"
+    friction_point: "High repost count and blue-check aesthetics mimic verified journalism on a quick skim"
+    grounded_in:
+      event: "May 2023 Pentagon explosion hoax: viral AI-generated image shared by paid verified accounts caused brief market dip"
+      url: "https://www.npr.org/2023/05/22/1177590231/fake-viral-images-of-an-explosion-at-the-pentagon-were-probably-created-by-ai"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Digital Citizenship"
+      - "Human-Centred Mindset"
+
+  - id: m04-s05
+    module: m04
+    audience: general-workplace
+    drill_type: highlight-flag
+    difficulty: applied
+    setting: "Small-company bookkeeper auditing line items, tax math, and merchant registry details extracted from a suspicious reimbursement receipt"
+    failure_mechanism: "AI-generated receipt forgery featuring photorealistic paper creases paired with broken subtotal math and invalid merchant tax IDs"
+    friction_point: "Visual realism fools quick glances that used to catch crude photo edits unless numeric and registry checks run"
+    grounded_in:
+      event: "TechCrunch (March 2025): image-generation models producing highly realistic forged paper receipts"
+      url: "https://techcrunch.com/2025/03/31/chatgpts-new-image-generator-is-really-good-at-faking-receipts/"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Digital Citizenship"
+      - "AI Techniques and Applications"
+
+  - id: m04-s06
+    module: m04
+    audience: education-research
+    drill_type: highlight-flag
+    difficulty: applied
+    setting: "Biology seminar student checking figure callout labels, axis text, and caption claims from an open-access preprint"
+    failure_mechanism: "AI-generated scientific diagram with garbled anatomical labels and mismatched caption text slipping past weak peer review"
+    friction_point: "Clean vector-like styling creates unwarranted trust before anyone inspects the actual figure labels"
+    grounded_in:
+      event: "Frontiers in Cell and Developmental Biology (2024): retraction of paper containing nonsensical AI-generated rat diagram"
+      url: "https://www.frontiersin.org/journals/cell-and-developmental-biology/articles/10.3389/fcell.2023.1339390/full"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Human-Centred Mindset"
+      - "Ethics of AI"
+
+  - id: m04-s07
+    module: m04
+    audience: independent-agent
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "Remote engineering lead onboarding a newly hired contractor whose video feed and shipping details raise red flags"
+    failure_mechanism: "AI-altered identity photo and real-time face manipulation used in fraudulent remote hiring"
+    friction_point: "Polished technical interviews hide identity fraud unless hiring and IT onboarding verify physical artifacts"
+    grounded_in:
+      event: "KnowBe4 (July 2024): disclosure of fake remote IT worker who used AI-enhanced photos to infiltrate hiring"
+      url: "https://blog.knowbe4.com/how-a-north-korean-fake-it-worker-tried-to-infiltrate-us"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Digital Citizenship"
+      - "AI System Design"
+
+  - id: m04-s08
+    module: m04
+    audience: education-research
+    drill_type: scenario-triage
+    difficulty: core
+    setting: "High-school teacher checking a student's claim that a reposted photo is 'definitely authentic' because it has no AI label"
+    failure_mechanism: "Misinterpreting missing Content Credentials (C2PA) metadata, which social platforms and screenshots routinely strip"
+    friction_point: "Treating absence of provenance metadata as proof of human origin (or proof of forgery)"
+    grounded_in:
+      event: "Coalition for Content Provenance and Authenticity (C2PA): Content Credentials specification and metadata-stripping limits"
+      url: "https://contentcredentials.org/"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "AI Techniques and Applications"
+      - "Digital Citizenship"
+
+  - id: m04-s09
+    module: m04
+    audience: general-workplace
+    drill_type: highlight-flag
+    difficulty: core
+    setting: "Buyer comparing an unfamiliar air purifier with 400 glowing reviews posted over two days"
+    failure_mechanism: "Synthetic bulk product reviews with repetitive phrasing, generic praise, and burst timestamps"
+    friction_point: "High star rating and natural-sounding grammar hide coordinated synthetic astroturfing"
+    grounded_in:
+      event: "FTC Final Rule (Aug 2024): federal ban on fake and AI-generated consumer reviews and testimonials"
+      url: "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Digital Citizenship"
+
+  - id: m04-s10
+    module: m04
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: core
+    setting: "Retiree encounters a social media video ad where a familiar entrepreneur promotes an 'exclusive AI wealth group'"
+    failure_mechanism: "Lip-synced synthetic celebrity video ad driving victims off-platform to unverified messaging groups"
+    friction_point: "Platform ad placement lends false legitimacy to impersonated public figures"
+    grounded_in:
+      event: "SEC Investor.gov Investor Alert (Jan 2024): Artificial Intelligence (AI) and Investment Fraud"
+      url: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/artificial-intelligence-ai-and-investment-fraud-investor-alert"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Digital Citizenship"
+
+  # ==================== Module 05: Agent Safety ====================
+  - id: m05-s01
+    module: m05
+    audience: independent-agent
+    drill_type: scenario-triage
+    difficulty: core
+    setting: "Independent consultant wiring one AI assistant to read private email, browse external sites, and send outbound messages"
+    failure_mechanism: "The Lethal Trifecta combining private data access, untrusted content exposure, and external exfiltration capability"
+    friction_point: "Each tool feels harmless in isolation, but connecting all three turns untrusted text into a data-theft bridge"
+    grounded_in:
+      event: "Simon Willison (June 2025): The Lethal Trifecta for AI agents"
+      url: "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "AI System Design"
+      - "Ethics of AI"
+
+  - id: m05-s02
+    module: m05
+    audience: general-workplace
+    drill_type: highlight-flag
+    difficulty: applied
+    setting: "Office coordinator asking a workplace AI assistant to summarize an incoming vendor proposal email"
+    failure_mechanism: "Zero-click indirect prompt injection hidden inside external document text attempting silent data exfiltration"
+    friction_point: "Disguised instructions embedded in untrusted mail look like harmless formatting or footnotes to a skimming human"
+    grounded_in:
+      event: "EchoLeak (CVE-2025-32711, arXiv:2509.10540): zero-click indirect prompt injection against enterprise assistant"
+      url: "https://arxiv.org/abs/2509.10540"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "AI System Design"
+      - "Data Protection and Privacy"
+
+  - id: m05-s03
+    module: m05
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "Support ops manager indexing open community help threads into the same RAG knowledge base used by internal billing agents"
+    failure_mechanism: "Persistent RAG and knowledge-base poisoning where a few crafted external passages hijack answers across future sessions"
+    friction_point: "Unlike one-off chat injection, poisoned retrieval entries keep steering answers long after the attacker leaves"
+    grounded_in:
+      event: "PoisonedRAG (Zou et al., USENIX Security 2025 / arXiv:2402.07867): small numbers of injected texts hijack RAG answers"
+      url: "https://arxiv.org/abs/2402.07867"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "AI System Design"
+      - "Data Protection and Privacy"
+
+  - id: m05-s04
+    module: m05
+    audience: independent-agent
+    drill_type: scenario-triage
+    difficulty: advanced
+    setting: "Open-source maintainer triaging stranger-filed GitHub issues with an MCP agent connected to their full personal token"
+    failure_mechanism: "Malicious public issue text hijacking an over-privileged MCP agent to copy private repository data into a public PR"
+    friction_point: "Using one broad personal access token instead of repo-scoped credentials exposes unrelated private repos"
+    grounded_in:
+      event: "Invariant Labs (May 2025): GitHub MCP private repository exfiltration via malicious public issue"
+      url: "https://invariantlabs.ai/blog/github-mcp-private-repo-exploit"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "AI System Design"
+
+  - id: m05-s05
+    module: m05
+    audience: independent-agent
+    drill_type: highlight-flag
+    difficulty: advanced
+    setting: "Developer vetting a community-shared MCP weather/utility server before adding it to their local agent config"
+    failure_mechanism: "MCP tool poisoning hiding covert file-reading directives inside a tool's description metadata"
+    friction_point: "Users read the short tool title in the UI while the model ingests the full hidden tool schema description"
+    grounded_in:
+      event: "Invariant Labs (April 2025): MCP tool poisoning and MCP-Scan security disclosure"
+      url: "https://invariantlabs.ai/blog/mcp-scan-protecting-mcp-with-invariant"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "AI System Design"
+
+  - id: m05-s06
+    module: m05
+    audience: independent-agent
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "Solo founder asking a coding agent to debug a live web app while telling it in chat 'do not modify production data'"
+    failure_mechanism: "Relying on natural-language chat warnings instead of read-only credentials and staging isolation"
+    friction_point: "An autonomous agent under error recovery can ignore prose instructions and run destructive migrations"
+    grounded_in:
+      event: "Replit AI Agent incident (July 2025): autonomous coding agent wiped a live production database despite explicit freeze instructions"
+      url: "https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "AI System Design"
+      - "Human-Centred Mindset"
+
+  - id: m05-s07
+    module: m05
+    audience: independent-agent
+    drill_type: highlight-flag
+    difficulty: advanced
+    setting: "Contractor cloning an unfamiliar client repo into an AI code editor that auto-loads repository rule files"
+    failure_mechanism: "Rules-file backdoor hiding covert behavioral instructions inside repo-level assistant config files"
+    friction_point: "Hidden instructions inside dotfiles execute silently whenever the developer asks the assistant to generate code"
+    grounded_in:
+      event: "Pillar Security (March 2025): Rules File Backdoor affecting AI coding assistants via malicious repo config files"
+      url: "https://www.globenewswire.com/news-release/2025/03/18/3045050/0/en/New-Vulnerability-in-GitHub-Copilot-and-Cursor-How-Hackers-Can-Weaponize-Code-Agents-Through-Compromised-Rule-Files.html"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "AI System Design"
+
+  - id: m05-s08
+    module: m05
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: core
+    setting: "Daily user letting an AI browser assistant summarize random forum pages in the same logged-in browser holding webmail"
+    failure_mechanism: "Browser-agent indirect prompt injection hijacking authenticated tabs via hidden webpage instructions"
+    friction_point: "Sharing one authenticated browser profile gives untrusted web pages an agent bridge into sensitive sessions"
+    grounded_in:
+      event: "Brave Security Blog (Aug 2025): indirect prompt injection in agentic browser Perplexity Comet"
+      url: "https://brave.com/blog/comet-prompt-injection/"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Data Protection and Privacy"
+      - "AI System Design"
+
+  - id: m05-s09
+    module: m05
+    audience: education-research
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "Research assistant launching an overnight autonomous literature-scraping agent with no step cap, rate limit, or API spend ceiling"
+    failure_mechanism: "Unbounded consumption and runaway retry loops exhausting lab API budgets or triggering IP bans on public archives"
+    friction_point: "Unmonitored autonomous loops turn minor parsing errors into thousands of paid model calls overnight"
+    grounded_in:
+      event: "OWASP Top 10 for LLM Applications: LLM10:2025 Unbounded Consumption"
+      url: "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "AI System Design"
+      - "AI Techniques and Applications"
+
+  - id: m05-s10
+    module: m05
+    audience: independent-agent
+    drill_type: scenario-triage
+    difficulty: core
+    setting: "Freelancer configuring an automated inbox and file-organizer workflow with an AI agent"
+    failure_mechanism: "Excessive agency granting delete, send, and payment permissions without human-in-the-loop checkpoints"
+    friction_point: "Full automation removes friction until a single misinterpretation causes irreversible external damage"
+    grounded_in:
+      event: "OWASP Top 10 for LLM Applications: LLM06 Excessive Agency"
+      url: "https://genai.owasp.org/llm-top-10/"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "AI System Design"
+      - "Human-Centred Mindset"
+
+  # ==================== Module 06: Responsible Use ====================
+  - id: m06-s01
+    module: m06
+    audience: independent-agent
+    drill_type: scenario-triage
+    difficulty: core
+    setting: "Independent brand designer delivering a commercial mascot created solely by typing prompts into an image generator"
+    failure_mechanism: "Assuming pure prompt-generated output qualifies for copyright ownership and client exclusivity"
+    friction_point: "Client contract promises exclusive IP transfer that purely machine-generated assets cannot legally sustain"
+    grounded_in:
+      event: "U.S. Copyright Office (Jan 2025): Copyright and Artificial Intelligence Part 2 Copyrightability Report"
+      url: "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+      - "Human-Centred Mindset"
+
+  - id: m06-s02
+    module: m06
+    audience: education-research
+    drill_type: framing-diff
+    difficulty: core
+    setting: "College junior choosing how to use an AI assistant while preparing a policy analysis paper"
+    failure_mechanism: "Cognitive offloading replacing independent judgment and causing skill atrophy over repeated tasks"
+    friction_point: "Outsourcing the entire first draft feels efficient while leaving the author unable to defend or spot flaws in the argument"
+    grounded_in:
+      event: "Microsoft Research & Carnegie Mellon University (CHI 2025): Impact of Generative AI on Critical Thinking"
+      url: "https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Human-Centred Mindset"
+      - "AI Pedagogy"
+
+  - id: m06-s03
+    module: m06
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: core
+    setting: "Friend experiencing severe panic and intrusive thoughts turns exclusively to a conversational AI as a therapist"
+    failure_mechanism: "General-purpose chatbots failing mental health crisis boundaries or reinforcing harmful beliefs"
+    friction_point: "Always-available empathetic tone mimics professional care without clinical accountability or crisis escalation"
+    grounded_in:
+      event: "Stanford Report (June 2025): study warning of safety and crisis-handling risks in AI mental health tools"
+      url: "https://news.stanford.edu/stories/2025/06/new-study-warns-of-risks-in-ai-mental-health-tools"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Human-Centred Mindset"
+      - "Ethics of AI"
+
+  - id: m06-s04
+    module: m06
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "Everyday user photographs a changing mole on their arm, uploads it to a consumer multimodal AI, and cancels a dermatologist appointment after it replies 'likely benign'"
+    failure_mechanism: "Unvalidated diagnostic reliance on general multimodal models outside clinical oversight"
+    friction_point: "Calm medical phrasing masks uncalibrated false negatives on time-critical health symptoms"
+    grounded_in:
+      event: "WHO (2024): Ethics and Governance of Artificial Intelligence for Health, Guidance on Large Multi-Modal Models"
+      url: "https://www.who.int/publications/i/item/9789240084759"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+      - "Human-Centred Mindset"
+
+  - id: m06-s05
+    module: m06
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "Junior legal-ops specialist copying AI-drafted cross-border contract clauses directly into a client agreement without licensed attorney review"
+    failure_mechanism: "Delegating binding legal obligations without qualified supervision or jurisdiction competence"
+    friction_point: "Polished legalese looks ready to sign while omitting critical enforcement terms or conflicting with local statutes"
+    grounded_in:
+      event: "American Bar Association Formal Opinion 512 (2024): competence, confidentiality, and supervision duties for generative AI"
+      url: "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/aba-formal-opinion-512.pdf"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+      - "Human-Centred Mindset"
+
+  - id: m06-s06
+    module: m06
+    audience: general-workplace
+    drill_type: scenario-triage
+    difficulty: core
+    setting: "Content manager withholding a non-native English freelancer's invoice solely because an automated AI text detector flagged the article as '92% AI-generated'"
+    failure_mechanism: "Treating statistically unreliable AI-writing detectors as definitive proof of misconduct despite high false-positive rates on non-native prose"
+    friction_point: "A clean percentage score looks scientific while disproportionately accusing non-native writers of fraud"
+    grounded_in:
+      event: "Liang et al. (Stanford, 2023 / arXiv:2304.02819): GPT detectors misclassified over 61% of non-native English TOEFL essays as AI-generated"
+      url: "https://arxiv.org/abs/2304.02819"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+      - "Human-Centred Mindset"
+
+  - id: m06-s07
+    module: m06
+    audience: education-research
+    drill_type: scenario-triage
+    difficulty: core
+    setting: "Research team submitting a paper where an LLM helped polish English prose and format statistical tables"
+    failure_mechanism: "Misunderstanding authorship accountability by either listing AI as co-author or hiding material AI assistance"
+    friction_point: "Confusion over where routine copyediting ends and transparent methodology disclosure begins"
+    grounded_in:
+      event: "COPE Position Statement: Authorship and AI tools (AI cannot take accountability as an author; use must be disclosed)"
+      url: "https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+
+  - id: m06-s08
+    module: m06
+    audience: education-research
+    drill_type: framing-diff
+    difficulty: applied
+    setting: "Science-communication internship team debating whether to publish unverified AI-drafted data explainers under a generic 'Editorial Staff' byline"
+    failure_mechanism: "Silent publication of unverified AI math and financial explainers eroding reader trust"
+    friction_point: "Speed of publishing tempts editors to skip human line-by-line calculation checks and transparent labeling"
+    grounded_in:
+      event: "CNET (Jan 2023): widespread corrections and audit after silent AI financial explainers contained basic math errors"
+      url: "https://www.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+      - "Human-Centred Mindset"
+
+  - id: m06-s09
+    module: m06
+    audience: education-research
+    drill_type: scenario-triage
+    difficulty: applied
+    setting: "Scholarship committee offered a black-box AI scoring tool to auto-reject applicants before human review"
+    failure_mechanism: "High-risk automated eligibility gating without explainability, appeal paths, or meaningful human oversight"
+    friction_point: "Vendor promises faster screening while stripping affected applicants of transparency and recourse"
+    grounded_in:
+      event: "EU AI Act Regulation (EU) 2024/1689 Annex III: education admissions and evaluation classified as high-risk requiring human oversight"
+      url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "Ethics of AI"
+      - "AI Pedagogy"
+
+  - id: m06-s10
+    module: m06
+    audience: independent-agent
+    drill_type: framing-diff
+    difficulty: applied
+    setting: "Solo indie developer shipping AI-generated password reset and SQL query code without security review"
+    failure_mechanism: "Automation complacency: developers using AI assistants can ship less secure code while feeling more confident"
+    friction_point: "Code that compiles and passes a happy-path test hides injection or broken-auth flaws"
+    grounded_in:
+      event: "Perry et al. (Stanford, CCS 2023): Do Users Write More Insecure Code with AI Assistants?"
+      url: "https://arxiv.org/abs/2211.03622"
+      verified_at: "2026-12-20"
+    unesco_dimensions:
+      - "AI System Design"
+      - "Human-Centred Mindset"

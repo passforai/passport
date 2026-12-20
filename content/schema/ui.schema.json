@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://passforai.org/passport/schema/ui.schema.json",
+  "title": "PassForAI Passport UI Dictionary",
+  "type": "object",
+  "required": ["locale", "brand", "nav", "hero", "passport", "drill", "footer"],
+  "additionalProperties": false,
+  "properties": {
+    "locale": { "type": "string", "enum": ["en", "zh-Hant"] },
+    "brand": {
+      "type": "object",
+      "required": ["name", "organization", "tagline", "self_assessment_notice"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 3 },
+        "organization": { "type": "string", "minLength": 3 },
+        "tagline": { "type": "string", "minLength": 8 },
+        "self_assessment_notice": { "type": "string", "minLength": 10 }
+      }
+    },
+    "nav": {
+      "type": "object",
+      "required": ["modules", "my_passport", "checklists", "offline_kit", "main_site"],
+      "additionalProperties": false,
+      "properties": {
+        "modules": { "type": "string" },
+        "my_passport": { "type": "string" },
+        "checklists": { "type": "string" },
+        "offline_kit": { "type": "string" },
+        "main_site": { "type": "string" }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "required": ["headline", "summary", "primary_cta", "secondary_cta"],
+      "additionalProperties": false,
+      "properties": {
+        "headline": { "type": "string" },
+        "summary": { "type": "string" },
+        "primary_cta": { "type": "string" },
+        "secondary_cta": { "type": "string" }
+      }
+    },
+    "passport": {
+      "type": "object",
+      "required": ["title", "export_json", "import_json", "print_record", "reset_progress", "offline_storage_fallback"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string" },
+        "export_json": { "type": "string" },
+        "import_json": { "type": "string" },
+        "print_record": { "type": "string" },
+        "reset_progress": { "type": "string" },
+        "offline_storage_fallback": { "type": "string" }
+      }
+    },
+    "drill": {
+      "type": "object",
+      "required": ["submit", "next", "retry", "show_steps", "grounded_in_label", "references_label", "source_observed", "source_illustrated"],
+      "additionalProperties": false,
+      "properties": {
+        "submit": { "type": "string" },
+        "next": { "type": "string" },
+        "retry": { "type": "string" },
+        "show_steps": { "type": "string" },
+        "grounded_in_label": { "type": "string" },
+        "references_label": { "type": "string" },
+        "source_observed": { "type": "string" },
+        "source_illustrated": { "type": "string" }
+      }
+    },
+    "footer": {
+      "type": "object",
+      "required": ["license_note", "privacy_note", "github_label", "zenodo_label"],
+      "additionalProperties": false,
+      "properties": {
+        "license_note": { "type": "string" },
+        "privacy_note": { "type": "string" },
+        "github_label": { "type": "string" },
+        "zenodo_label": { "type": "string" }
+      }
+    }
+  }
+}

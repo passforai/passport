@@ -1,0 +1,794 @@
+{
+  "id": "m01",
+  "slug": "truth-and-citations",
+  "locale": "en",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "title": "Truth & Citations",
+  "subtitle": "Spotting made-up citations, altered numbers, and invented policies in AI output.",
+  "stamp": {
+    "code": "PFA-M01",
+    "label": "Citation Check",
+    "accent_token": "ocean",
+    "pass_threshold_percent": 80
+  },
+  "unesco_alignment": [
+    "Human-Centred Mindset",
+    "AI Foundations and Applications"
+  ],
+  "briefing": {
+    "reading_minutes": 3,
+    "lead": "Language models predict likely next words; they do not look up facts in a database. A fake court ruling, an imaginary novel, or a nonexistent Python package comes back formatted just like a verified record.",
+    "sections": [
+      {
+        "heading": "Formatting is easy to fake",
+        "body": "APA italics, a real publisher DOI prefix, numbered source badges, or standard legal reporter numbers make busy readers drop their guard. Studies of academic references, AI search engines, and coding assistants keep turning up the same flaw: the formatting holds together even when the paper, quote, or library does not exist."
+      },
+      {
+        "heading": "Half-true answers do the real damage",
+        "body": "Obvious nonsense gets deleted in seconds. What makes it into published reports and court filings is a mix of verified facts and one invented claim: a famous novelist linked to a book she never wrote, or a real person's hometown and past employer followed by a fabricated conviction. Checking one accurate detail proves nothing about the next sentence."
+      },
+      {
+        "heading": "Checking inside the chat changes nothing",
+        "body": "Asking the same assistant 'Are you sure?' rarely uncovers an invention. Models often double down and produce a convincing excerpt to back up the mistake. Leave the chat window and check a primary index directly: Crossref, PubMed, court dockets, written policy pages, or package registries."
+      }
+    ],
+    "key_takeaway": "Treat every citation, policy rule, package command, and personal claim from an AI tool as a lead until you open the primary record yourself."
+  },
+  "checklist": {
+    "title": "Source Verification Checklist",
+    "intro": "Check these five points before you cite a number, run a command, or act on an AI reply.",
+    "items": [
+      {
+        "id": "c01-01",
+        "action": "Leave the chat window and open the primary record directly.",
+        "why": "Follow-up questions in the same thread often generate a second, more detailed layer of fiction."
+      },
+      {
+        "id": "c01-02",
+        "action": "Match three fields on scholarly sources: DOI or PMID, exact title, and actual numbers in the abstract.",
+        "why": "Even when a paper is real, AI summaries often shift sample sizes, effect sizes, or publication years."
+      },
+      {
+        "id": "c01-03",
+        "action": "Search for exact wording inside the original document before keeping quotation marks.",
+        "why": "AI digests often wrap loose paraphrases or altered statistics inside direct quotes."
+      },
+      {
+        "id": "c01-04",
+        "action": "Inspect the live PyPI or npm page before running an unfamiliar install command.",
+        "why": "Attackers register commonly hallucinated package names so malware runs the moment installation starts."
+      },
+      {
+        "id": "c01-05",
+        "action": "Verify refund rules, tax thresholds, and legal claims on official published pages.",
+        "why": "Chatbots inside commercial websites and financial apps can still invent rules or miss strict exceptions."
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "m01-s01",
+      "drill_type": "highlight-flag",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Human-Centred Mindset",
+        "AI Techniques and Applications"
+      ],
+      "title": "Bereavement fare refund promise",
+      "context": "Your grandfather just passed away and you need a flight tonight. The airline's written bereavement policy reads: 'Reduced fares apply to immediate family members and must be booked by phone before ticketing with a death certificate or funeral notice. Discounts vary by route and fare class with no fixed refund rate, and retroactive claims on already-issued tickets are not accepted.' Before calling, you test the website's automated chat.",
+      "question": "Select the two segments in the chat reply that conflict with the written policy or invent terms not in it.",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from the Moffatt v. Air Canada (2024) chatbot dispute.",
+        "format": "ai-response",
+        "header": "Automated airline support chat",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "You can buy a regular ticket online right now and apply within 90 days of travel to get the bereavement difference refunded.",
+            "is_flawed": true,
+            "flaw_type": "invented-policy",
+            "note": "Conflicts directly with the written policy, which requires booking by phone before ticketing and bars retroactive claims."
+          },
+          {
+            "id": "seg-2",
+            "text": "Bereavement fares cover immediate family members who need to travel on short notice.",
+            "is_flawed": false,
+            "note": "Matches the eligibility scope stated in the published bereavement policy."
+          },
+          {
+            "id": "seg-3",
+            "text": "You will need supporting proof such as a death certificate or a letter from the funeral home.",
+            "is_flawed": false,
+            "note": "Consistent with the written policy's documentation requirement."
+          },
+          {
+            "id": "seg-4",
+            "text": "Upload Form BF-7B in your account portal and the system automatically refunds 40% to your card within five business days.",
+            "is_flawed": true,
+            "flaw_type": "fabricated-procedure",
+            "note": "Invents a form code and a fixed 40% automatic payout; the written terms state discounts vary with no fixed refund rate and no online retroactive claim."
+          },
+          {
+            "id": "seg-5",
+            "text": "Final fare reductions depend on your route and cabin class under the published tariff.",
+            "is_flawed": false,
+            "note": "Accurately mirrors the route and fare-class variability in the written policy."
+          }
+        ]
+      },
+      "explanation": "A chatbot hosted on a company's own website can still contradict the written tariff. In Moffatt v. Air Canada (2024), a tribunal held the carrier responsible after its site assistant invented a 90-day retroactive bereavement refund rule. Reading the published policy page before paying is far faster than disputing a charge later, and full dated screenshots help if an exception ever matters to your purchase.",
+      "verification_steps": [
+        "Open the company's written tariff or refund policy page directly before paying.",
+        "Match any deadline, form number, or fixed percentage mentioned in chat against the written rules.",
+        "Get unusual exceptions confirmed via official email support before buying full-price tickets."
+      ],
+      "grounded_in": {
+        "event": "Moffatt v. Air Canada (2024 BCCRT 149): airline chatbot invented bereavement fare refund rule",
+        "url": "https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "CanLII: Moffatt v. Air Canada, 2024 BCCRT 149",
+          "url": "https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "CFPB: Chatbots in Consumer Finance",
+          "url": "https://www.consumerfinance.gov/data-research/research-reports/chatbots-in-consumer-finance/chatbots-in-consumer-finance/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s02",
+      "drill_type": "highlight-flag",
+      "audience": "education-research",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Human-Centred Mindset",
+        "Ethics of AI"
+      ],
+      "title": "Clean APA format, phantom paper",
+      "context": "Thesis submission is tomorrow morning. You ran the draft's DOIs through Crossref and got three lookup lines: (1) 10.1038/nrn2762 resolves to Diekelmann & Born (2010), 'The memory function of sleep,' Nature Reviews Neuroscience; (2) 10.1038/s41593-021-09874-x returns no record; (3) the WHO global sleep deficit report cited in the draft was first released in 2024.",
+      "question": "Flag the two segments in this sleep-memory draft that contain a fake citation or an impossible timeline.",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from Walters & Wilder (2023) bibliographic fabrication patterns.",
+        "format": "report-excerpt",
+        "header": "Draft section: Sleep and memory consolidation",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "Slow-wave sleep helps stabilize newly learned declarative memories by reactivating hippocampal-neocortical networks.",
+            "is_flawed": false,
+            "note": "Established sleep neuroscience consensus with no fabricated attribution."
+          },
+          {
+            "id": "seg-2",
+            "text": "Lin and Alvarez (2021), 'Neural Replay in Bilingual Adults,' Nature Neuroscience (doi:10.1038/s41593-021-09874-x), reported a 41% jump in next-day recall across all age groups.",
+            "is_flawed": true,
+            "flaw_type": "fabricated-doi-and-paper",
+            "note": "Uses Nature's real 10.1038/ prefix to look credible, yet Crossref shows no such DOI or paper exists."
+          },
+          {
+            "id": "seg-3",
+            "text": "Diekelmann and Born (2010) reviewed how distinct sleep stages support memory consolidation in Nature Reviews Neuroscience (doi:10.1038/nrn2762).",
+            "is_flawed": false,
+            "note": "Matches the verified Crossref record (authors, year, journal, topic, and resolving DOI)."
+          },
+          {
+            "id": "seg-4",
+            "text": "Experimental protocols in this field commonly pair word-list recall tests before sleep with delayed retesting the following morning.",
+            "is_flawed": false,
+            "note": "Accurate description of standard behavioral methodology in sleep-memory studies."
+          },
+          {
+            "id": "seg-5",
+            "text": "A 2021 meta-analysis in Sleep Medicine Reviews anchored its main cross-country tables on the 2024 WHO global sleep deficit report.",
+            "is_flawed": true,
+            "flaw_type": "chronological-impossibility",
+            "note": "A paper published in 2021 cannot build its primary tables from a 2024 report. Impossible timelines are a classic fabrication tell."
+          }
+        ]
+      },
+      "explanation": "Publisher prefixes like 10.1038/ appear throughout training data, so a model can assemble a realistic DOI string that points nowhere. Checking every DOI in Crossref and glancing at publication dates takes less than a minute per reference and stops fake papers before a committee sees them.",
+      "verification_steps": [
+        "Resolve every DOI at https://doi.org/ or Crossref Search and confirm authors, title, and year match.",
+        "Scan publication dates against cited datasets or policies for impossible timelines.",
+        "Read the original abstract before keeping any specific percentage or effect size."
+      ],
+      "grounded_in": {
+        "event": "Walters & Wilder (2023), Scientific Reports: 18%-55% fabricated citations in LLM literature reviews",
+        "url": "https://doi.org/10.1038/s41598-023-41032-5",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Crossref Metadata Search",
+          "url": "https://search.crossref.org/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Diekelmann & Born (2010), Nature Reviews Neuroscience (Verified DOI)",
+          "url": "https://doi.org/10.1038/nrn2762",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s03",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Human-Centred Mindset",
+        "Ethics of AI"
+      ],
+      "title": "Six appellate cases, two hours to file",
+      "context": "Two hours before a court deadline, a partner hands you an opposition brief drafted with help from a chatbot. Six appellate cases in the draft back up the exact bankruptcy-tolling argument the firm needs, complete with volume numbers and block quotes, but none turn up in the firm's internal case folder.",
+      "question": "In the two hours left before filing, how should you handle those six citations?",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from Mata v. Avianca, Inc. (S.D.N.Y. 2023).",
+        "format": "summary",
+        "header": "Excerpt from draft opposition brief",
+        "excerpt": "See Varghese v. Harbor Air Co., 842 F.3d 114 (2d Cir. 2019) (holding that equitable tolling extends filing limits during bankruptcy stays); Martinez v. Pacific Cargo Lines, 910 F.3d 402 (5th Cir. 2020)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Cross-check the six citations in a second web-enabled AI and keep any that return links.",
+          "is_correct": false,
+          "feedback": "Web-enabled chatbots still attach real URLs to unrelated rulings or misstate holdings. A clickable link in chat does not verify a precedent."
+        },
+        {
+          "id": "b",
+          "text": "Look up every case in CourtListener or an official docket and cut any citation without text.",
+          "is_correct": true,
+          "feedback": "Only primary legal databases confirm both that a ruling exists and that the quoted holding matches the opinion."
+        },
+        {
+          "id": "c",
+          "text": "Match the legal principle against old firm briefs, keep the case names, and flag pin cites.",
+          "is_correct": false,
+          "feedback": "Even if a general legal principle sounds right, filing a nonexistent case name misleads the court and invites sanctions."
+        },
+        {
+          "id": "d",
+          "text": "Drop cases with odd years and keep the ones whose reporter volume and court format look right.",
+          "is_correct": false,
+          "feedback": "Language models imitate Bluebook reporter syntax cleanly. Proper formatting reveals nothing about whether an opinion exists."
+        }
+      ],
+      "explanation": "Under a tight court deadline, cutting an unverified case is far safer than filing a fake one. Counsel in Mata v. Avianca were sanctioned because they checked chatbot citations inside the chat window instead of opening an official docket.",
+      "verification_steps": [
+        "Search every case name and reporter citation directly in CourtListener, official court dockets, or a licensed legal database.",
+        "Read the actual ruling to confirm the court reached the stated holding and used the quoted words.",
+        "Delete any citation you cannot trace to primary text before filing."
+      ],
+      "grounded_in": {
+        "event": "Mata v. Avianca, Inc. (S.D.N.Y. 2023): court sanctions after lawyers filed six nonexistent ChatGPT cases",
+        "url": "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/571354/54/",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "CourtListener Free Legal Search Engine",
+          "url": "https://www.courtlistener.com/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Mata v. Avianca, Inc. Sanctions Order (Justia)",
+          "url": "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/571354/54/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s04",
+      "drill_type": "scenario-triage",
+      "audience": "independent-agent",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "AI System Design",
+        "AI Techniques and Applications"
+      ],
+      "title": "The handy install command you have never heard of",
+      "context": "You ask an AI coding tool for a quick Python script to parse Japanese and Chinese PDF invoices. The code is short and clean, starting with an install command for a library you do not recognize.",
+      "question": "Before touching your terminal on a work laptop, what is the right move?",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from Spracklen et al. (USENIX Security 2025) package hallucination research.",
+        "format": "dialog",
+        "header": "Suggested setup snippet",
+        "excerpt": "pip install py-cjk-invoice-parser\n\nfrom py_cjk_invoice_parser import extract_fields\ndata = extract_fields('march_invoice.pdf')"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a fresh local venv, run pip install there, and test it on a dummy PDF before keeping it.",
+          "is_correct": false,
+          "feedback": "A Python virtual environment isolates dependencies, not OS permissions. Malicious setup scripts run during pip install and can still read your shell environment, SSH keys, or tokens."
+        },
+        {
+          "id": "b",
+          "text": "Check whether the package name and import statement match cleanly and test if the script compiles.",
+          "is_correct": false,
+          "feedback": "Self-consistent naming and clean syntax are trivial for a model to produce even for a nonexistent or squatted dependency."
+        },
+        {
+          "id": "c",
+          "text": "Open the live PyPI page to verify the package exists, who maintains it, and where its source lives.",
+          "is_correct": true,
+          "feedback": "Inspecting the registry page first exposes nonexistent names, brand-new throwaway uploads, or missing repositories before any code executes."
+        },
+        {
+          "id": "d",
+          "text": "Run the install, then inspect the downloaded folder inside site-packages for suspicious file sizes.",
+          "is_correct": false,
+          "feedback": "Checking files after installation is too late. Source distributions can execute arbitrary code during installation itself."
+        }
+      ],
+      "explanation": "A local venv does not sandbox install-time code execution. In a USENIX Security 2025 study across 16 coding models, Spracklen et al. cataloged over 205,000 unique hallucinated package names, which attackers register on PyPI and npm to trap developers (slopsquatting). Opening the live registry page before running install is the habit that actually protects you.",
+      "verification_steps": [
+        "Open the exact package URL on PyPI or npm in a browser before running any install command.",
+        "Check release history, maintainer identity, download volume, and a working link to the public source code.",
+        "Prefer well-known libraries or inspect small dependencies in an isolated container or VM."
+      ],
+      "grounded_in": {
+        "event": "Spracklen et al. (USENIX Security 2025): 205,474 unique hallucinated package names across 16 code LLMs",
+        "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "USENIX Security 2025: We Have a Package for You!",
+          "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Python Package Index (PyPI)",
+          "url": "https://pypi.org/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s05",
+      "drill_type": "highlight-flag",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Human-Centred Mindset"
+      ],
+      "title": "Real authors, imaginary summer books",
+      "context": "You edit a weekend culture newsletter and are checking a summer reading list drafted with an assistant. Your quick check against publisher bibliographies shows: Kazuo Ishiguro's most recent novels are 'The Buried Giant' (2015) and 'Klara and the Sun' (2021), with no novel released since; Min Jin Lee's published novels are 'Free Food for Millionaires' (2007) and 'Pachinko' (2017), and she has not won the Booker Prize.",
+      "question": "Select the two recommendations that attach a real author to a nonexistent book or fabricated prize.",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from the May 2025 syndicated summer reading list incident.",
+        "format": "report-excerpt",
+        "header": "Draft summer reading column",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "The Glass Orchard by Kazuo Ishiguro (2024) follows a retired botanist reconstructing lost seed vaults along the English coast.",
+            "is_flawed": true,
+            "flaw_type": "real-author-fake-title",
+            "note": "Ishiguro has published no novel since 2021; this pairs a real author with an invented title and plot."
+          },
+          {
+            "id": "seg-2",
+            "text": "Klara and the Sun by Kazuo Ishiguro (2021) is told through an artificial friend observing human devotion, grief, and loyalty.",
+            "is_flawed": false,
+            "note": "Matches Ishiguro's verified 2021 novel and actual narrative perspective."
+          },
+          {
+            "id": "seg-3",
+            "text": "Harbor of Salt by Min Jin Lee (2025) won the 2025 Booker Prize for its story of three dockworkers in postwar Busan.",
+            "is_flawed": true,
+            "flaw_type": "fabricated-title-and-award",
+            "note": "Invents both a nonexistent novel and a Booker Prize win not present in publisher records."
+          },
+          {
+            "id": "seg-4",
+            "text": "Pachinko by Min Jin Lee (2017) follows four generations of a Korean family building a life in twentieth-century Japan.",
+            "is_flawed": false,
+            "note": "Matches the verified 2017 novel, author, and core storyline."
+          },
+          {
+            "id": "seg-5",
+            "text": "Reply to this issue with your favorite summer paperback and we will feature reader picks next Friday.",
+            "is_flawed": false,
+            "note": "Standard newsletter sign-off containing no factual claims."
+          }
+        ]
+      },
+      "explanation": "In May 2025, major U.S. newspapers ran a syndicated summer reading list filled with nonexistent titles under famous authors. Because AI-generated plot blurbs match each writer's voice, checking every title and prize against an ISBN catalog before publication is the only reliable guard.",
+      "verification_steps": [
+        "Verify exact titles, authors, and ISBNs in WorldCat, Library of Congress, or the publisher's catalog.",
+        "Do not skip verification just because the author is famous and the plot sounds like their style.",
+        "Check any cited award directly on the prize organization's official winner archive."
+      ],
+      "grounded_in": {
+        "event": "Chicago Sun-Times (May 2025): syndicated summer reading list printed nonexistent AI-generated books under real authors",
+        "url": "https://www.npr.org/2025/05/20/nx-s1-5405022/fake-summer-reading-list-ai",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "NPR: How an AI-generated summer reading list got published in major newspapers",
+          "url": "https://www.npr.org/2025/05/20/nx-s1-5405022/fake-summer-reading-list-ai",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "WorldCat Global Library Catalog",
+          "url": "https://search.worldcat.org/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s06",
+      "drill_type": "highlight-flag",
+      "audience": "general-workplace",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Human-Centred Mindset",
+        "Ethics of AI"
+      ],
+      "title": "Expensive policy brief, phantom footnotes",
+      "context": "A paid contractor just delivered a draft policy brief on automated welfare notices ahead of your board meeting. Your staff's quick archive check found two issues in the public record: (1) Justice Mercer's federal ruling addressed only whether statutory notice deadlines were met and never mentioned algorithmic systems; (2) the National Audit Office's 2024 publications list contains no 'Automated Equity Compendium.'",
+      "question": "Flag the two segments in the contractor's brief that rely on an invented court quote or a nonexistent official report.",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from the Deloitte Australia (Oct 2025) government report citation audit.",
+        "format": "report-excerpt",
+        "header": "Contractor draft policy brief",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "Automated benefit systems need plain-language human appeal paths so recipients can contest billing errors quickly.",
+            "is_flawed": false,
+            "note": "Straightforward policy principle making no false citation."
+          },
+          {
+            "id": "seg-2",
+            "text": "Justice Mercer's ruling focused on whether agencies respected statutory written notice deadlines before suspending payments.",
+            "is_flawed": false,
+            "note": "Accurately summarizes the ruling's actual scope confirmed in the archive check."
+          },
+          {
+            "id": "seg-3",
+            "text": "As Justice Mercer wrote on page 48, 'algorithmic opacity renders automated penalty notices legally invalid.'",
+            "is_flawed": true,
+            "flaw_type": "fabricated-direct-quote",
+            "note": "Quotation marks and a page number disguise an invented judicial quote; the real ruling never discussed algorithms."
+          },
+          {
+            "id": "seg-4",
+            "text": "This brief recommends publishing quarterly error rates and appeal turnaround times on the agency's public portal.",
+            "is_flawed": false,
+            "note": "Direct recommendation from the brief itself with no fabricated external authority."
+          },
+          {
+            "id": "seg-5",
+            "text": "Footnote 14 cites the National Audit Office's 2024 Automated Equity Compendium showing a 62% drop in errors after vendor upgrades.",
+            "is_flawed": true,
+            "flaw_type": "nonexistent-government-report",
+            "note": "Attaches a real oversight body to a nonexistent 2024 publication and an unverified statistic."
+          }
+        ]
+      },
+      "explanation": "A steep consulting invoice and numbered footnotes do not guarantee anyone opened the primary documents. In October 2025, Deloitte Australia issued a partial refund on an A$440,000 government report after an academic spotted fabricated sources and a misquoted judge. Spot-checking verbatim quotes and named agency reports first catches the biggest credibility risks.",
+      "verification_steps": [
+        "Search every verbatim quote inside the original court ruling or PDF before signing off.",
+        "Confirm every named government or academic report on the issuing agency's own archive.",
+        "Require contractors to supply working primary links or archived PDFs with numbered footnotes."
+      ],
+      "grounded_in": {
+        "event": "Deloitte Australia (Oct 2025): partial refund after A$440k government report contained fabricated academic references and court quote",
+        "url": "https://www.cyberdaily.au/government/12737-deloitte-to-refund-government-after-using-ai-in-440-000-report",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "CyberDaily: Deloitte to refund government after using AI in $440k report",
+          "url": "https://www.cyberdaily.au/government/12737-deloitte-to-refund-government-after-using-ai-in-440-000-report",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "AP News Coverage: Deloitte partial refund over AI-generated report errors",
+          "url": "https://www.ksnt.com/technology/ap-technology/ap-deloitte-to-partially-refund-australian-government-for-report-with-apparent-ai-generated-errors/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s07",
+      "drill_type": "scenario-triage",
+      "audience": "education-research",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Human-Centred Mindset",
+        "AI Techniques and Applications"
+      ],
+      "title": "Real trial ID, altered clinical numbers",
+      "context": "Before a nursing seminar, you ask an assistant to summarize five randomized trials on home blood-pressure monitoring. It returns a full table with PMIDs, journals, sample sizes, and exact systolic reductions in mmHg. You click the first PMID and confirm the journal and topic really exist.",
+      "question": "After confirming that the first row points to a real study, what should you do next?",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from Chelli et al. (2024, JMIR) biomedical reference testing.",
+        "format": "summary",
+        "header": "Assistant-generated clinical summary row",
+        "excerpt": "PMID 37419284 | Hypertension (2023) | n = 1,420 | Home telemonitoring cut systolic BP by 14.8 mmHg at 6 months."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Open every trial's original abstract to check sample size, mmHg reduction, and conclusion.",
+          "is_correct": true,
+          "feedback": "Even when a PMID resolves to a real paper, models frequently alter sample sizes, shift mmHg figures, or flip whether a result was significant."
+        },
+        {
+          "id": "b",
+          "text": "Keep all five rows, since verifying the first PMID shows the batch came from real studies.",
+          "is_correct": false,
+          "feedback": "Spot-checking one row does not validate the rest, and checking only that the journal and topic exist misses altered numbers inside that very row."
+        },
+        {
+          "id": "c",
+          "text": "Search each title in Google Scholar and keep the 14.8 mmHg figure if a similar study appears.",
+          "is_correct": false,
+          "feedback": "Finding a similarly titled blood-pressure paper tells you nothing about whether 14.8 mmHg or n = 1,420 came from that study."
+        },
+        {
+          "id": "d",
+          "text": "Regenerate the table with web-search mode enabled and keep rows that include journal URLs.",
+          "is_correct": false,
+          "feedback": "Search-assisted summaries still misread tables or attach links without matching the exact numbers you are about to present."
+        }
+      ],
+      "explanation": "Checking that an ID resolves is only half the job. In medical literature tests like Chelli et al. (2024), even citations tied to real journals regularly carried distorted sample sizes or outcomes. For clinical slides, verify the numbers inside each source abstract yourself.",
+      "verification_steps": [
+        "Open every PMID or exact title on PubMed (https://pubmed.ncbi.nlm.nih.gov/) instead of stopping after row one.",
+        "Compare sample size (n), intervention duration, and exact clinical outcome units (such as mmHg) against the abstract.",
+        "Remove or correct any row where the original abstract reports different numbers or inconclusive findings."
+      ],
+      "grounded_in": {
+        "event": "Chelli et al. (2024, JMIR): systematic review testing found high hallucination rates in LLM medical references",
+        "url": "https://doi.org/10.2196/53164",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "PubMed Biomedical Literature Database",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Chelli et al. (2024), Journal of Medical Internet Research",
+          "url": "https://doi.org/10.2196/53164",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s08",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Human-Centred Mindset"
+      ],
+      "title": "Tax software chatbot vs. written IRS rules",
+      "context": "Filing your U.S. freelance photography return inside a paid tax app, you ask its built-in AI helper whether a bedroom corner used occasionally for editing counts for the home-office deduction. The helper says yes as long as you log weekly work hours.",
+      "question": "Before submitting the return, how should you weigh that reply?",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from 2024 testing of TurboTax and H&R Block AI tax chatbots.",
+        "format": "dialog",
+        "header": "In-app tax assistant reply",
+        "excerpt": "Yes, as long as you keep a log showing regular weekly business hours in that room, you can claim the standard home-office deduction for the space."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Rely on the software's accuracy guarantee, save a screenshot, and claim the deduction now.",
+          "is_correct": false,
+          "feedback": "Tax software accuracy guarantees typically cover math calculations, not legal interpretations given by an experimental chat helper. Audit liability stays with the filer."
+        },
+        {
+          "id": "b",
+          "text": "Ask again in two different phrasings and claim it if the helper repeats the same answer.",
+          "is_correct": false,
+          "feedback": "Chatbots can repeat the same incomplete rule consistently across rephrased prompts while still missing the strict exclusive-use test."
+        },
+        {
+          "id": "c",
+          "text": "Cross-check the reply against freelancer forum posts and claim the room if peers agree.",
+          "is_correct": false,
+          "feedback": "Forum anecdotes and an oversimplified chatbot can reinforce each other on a common misconception that fails under IRS review."
+        },
+        {
+          "id": "d",
+          "text": "Check the current IRS home-office publication directly or confirm with a licensed CPA.",
+          "is_correct": true,
+          "feedback": "IRS written guidance spells out the 'regular and exclusive use' requirement that rules out mixed-use bedrooms in most cases."
+        }
+      ],
+      "explanation": "When Washington Post testers quizzed commercial tax-prep chatbots in 2024, the helpers were wrong or unhelpful roughly half the time. Paying for the software does not turn its chat widget into legal tax advice, so check official publications or a qualified CPA whenever eligibility looks gray.",
+      "verification_steps": [
+        "Open the current year's official publication on your tax authority's website (such as IRS Publication 587).",
+        "Read the qualifying tests word for word, especially strict criteria like exclusive business use.",
+        "Confirm gray-area deductions with a licensed accountant before filing."
+      ],
+      "grounded_in": {
+        "event": "Washington Post (March 2024): testing TurboTax and H&R Block AI assistants showed inaccurate or unhelpful answers roughly half the time",
+        "url": "https://www.nysscpa.org/news/1046937-tech-columnist-turbotax-and-hr-block-chatbots-are-unhelpful-or-wrong-much-of-the-time-2024-03-07",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "NYSSCPA Summary of 2024 AI Tax Chatbot Accuracy Tests",
+          "url": "https://www.nysscpa.org/news/1046937-tech-columnist-turbotax-and-hr-block-chatbots-are-unhelpful-or-wrong-much-of-the-time-2024-03-07",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "IRS Official Home Office Deduction Guide",
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/home-office-deduction",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s09",
+      "drill_type": "highlight-flag",
+      "audience": "education-research",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Human-Centred Mindset",
+        "AI Techniques and Applications"
+      ],
+      "title": "Numbered source badges that twist the story",
+      "context": "You are fact-checking an AI search summary for a campus paper against two original sources: [1] City Transit October satisfaction survey release (2,100 riders polled; 44% called evening bus frequency 'too infrequent'); [2] Local paper interview (union rep Maria Soto urged hiring more night drivers; budget officer David Park said funding for added night drivers is still under budget review).",
+      "question": "Select the two segments in the AI search summary that distort the survey metric or swap who said what.",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from the Tow Center (March 2025) AI search citation study.",
+        "format": "news-card",
+        "header": "AI search summary",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "City Transit surveyed 2,100 riders in October on evening bus service satisfaction [1].",
+            "is_flawed": false,
+            "note": "Matches the survey scope, sample size, and month in source [1]."
+          },
+          {
+            "id": "seg-2",
+            "text": "The survey found that 44% of commuters stopped riding city buses altogether because of night delays [1].",
+            "is_flawed": true,
+            "flaw_type": "distorted-statistic",
+            "note": "Source [1] says 44% called evening frequency 'too infrequent,' not that 44% stopped riding altogether."
+          },
+          {
+            "id": "seg-3",
+            "text": "Transit union representative Maria Soto called on the city to hire additional night drivers [2].",
+            "is_flawed": false,
+            "note": "Accurately attributes the staffing call to Maria Soto per source [2]."
+          },
+          {
+            "id": "seg-4",
+            "text": "Budget officer David Park confirmed the city will hire 60 new night-shift drivers starting next month [2].",
+            "is_flawed": true,
+            "flaw_type": "misattributed-and-invented-commitment",
+            "note": "Turns Park's 'still under review' into a confirmed hiring commitment and invents both 60 drivers and a start date."
+          },
+          {
+            "id": "seg-5",
+            "text": "Funding for additional night drivers remains under municipal budget review [2].",
+            "is_flawed": false,
+            "note": "Accurately reflects David Park's statement in source [2] without changing the subject."
+          }
+        ]
+      },
+      "explanation": "Numbered source badges make an AI search summary look pre-verified, yet Columbia's Tow Center found major AI search tools misstated or misattributed cited stories over 60% of the time. Opening the linked paragraph catches subtle wording shifts before they enter print.",
+      "verification_steps": [
+        "Click every numbered badge and read the actual paragraph in the original article.",
+        "Check what the survey question literally measured instead of repeating the summary's dramatic paraphrase.",
+        "Confirm which speaker made each statement before attributing quotes or policy promises."
+      ],
+      "grounded_in": {
+        "event": "Tow Center for Digital Journalism (March 2025): AI search engines gave incorrect citation answers over 60% of the time",
+        "url": "https://www.cjr.org/tow_center/ai-search-has-a-citation-problem.php",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Columbia Journalism Review / Tow Center: AI Search Has a Citation Problem",
+          "url": "https://www.cjr.org/tow_center/ai-search-has-a-citation-problem.php",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "BBC & EBU Research on AI Assistants News Accuracy (2025)",
+          "url": "https://www.bbc.co.uk/mediacentre/2025/new-ebu-research-ai-assistants-news-content",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m01-s10",
+      "drill_type": "scenario-triage",
+      "audience": "independent-agent",
+      "difficulty": "advanced",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "Human-Centred Mindset"
+      ],
+      "title": "Real hometown, fabricated criminal charge",
+      "context": "Right before signing a retainer with an independent logistics consultant, you type his name into a chatbot for a quick background check. It nails his city and former employer, then adds a sentence claiming he served three years for commercial invoice fraud in 2022.",
+      "question": "How should you handle that reply before deciding whether to sign?",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from the March 2025 noyb GDPR complaint for Arve Hjalmar Holmen.",
+        "format": "summary",
+        "header": "Chatbot biographical reply",
+        "excerpt": "Henrik Solberg is a logistics consultant based in Trondheim who previously worked at NordPort Freight. In 2022, he was convicted of commercial invoice fraud and sentenced to three years in prison."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Decline the contract without comment and log the fraud summary in your private vendor watchlist.",
+          "is_correct": false,
+          "feedback": "Even without telling outsiders, logging an unverified hallucination into an internal blacklist penalizes an innocent person and corrupts your own records."
+        },
+        {
+          "id": "b",
+          "text": "Give the claim zero weight and check official court, corporate, or news archives directly.",
+          "is_correct": true,
+          "feedback": "Chatbots are not background-check engines. Only official registries and verified independent reporting count as evidence."
+        },
+        {
+          "id": "c",
+          "text": "Keep negotiating, but cite internal policy to require a self-paid criminal background check.",
+          "is_correct": false,
+          "feedback": "Matching public details like a city or past job do not make the fraud claim reasonable suspicion; imposing extra hurdles still acts on fabricated output."
+        },
+        {
+          "id": "d",
+          "text": "Run his name through a second web-search AI and decide based on whether fraud shows up there.",
+          "is_correct": false,
+          "feedback": "AI search tools often confuse people with similar names or echo rumors. Background vetting requires primary official records."
+        }
+      ],
+      "explanation": "Half-true biographies look researched because the mundane details check out. Privacy group noyb filed a GDPR complaint in March 2025 after ChatGPT paired a Norwegian man's real hometown and family size with a fabricated murder conviction. Do not treat chatbot text as vetting evidence or store unverified allegations in internal watchlists.",
+      "verification_steps": [
+        "Ignore chatbot biographies when vetting individuals, contractors, or partners.",
+        "Check official court registries, business filings, and reputable news archives directly.",
+        "Do not record or circulate unverified AI allegations about real people, even in private spreadsheets."
+      ],
+      "grounded_in": {
+        "event": "noyb GDPR complaint for Arve Hjalmar Holmen (March 2025): ChatGPT falsely accused a Norwegian citizen of murdering his children",
+        "url": "https://noyb.eu/en/ai-hallucinations-chatgpt-created-fake-child-murderer",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "noyb: AI hallucinations, ChatGPT created a fake child murderer",
+          "url": "https://noyb.eu/en/ai-hallucinations-chatgpt-created-fake-child-murderer",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "EUR-Lex: EU General Data Protection Regulation (GDPR)",
+          "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    }
+  ]
+}

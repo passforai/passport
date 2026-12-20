@@ -1,0 +1,136 @@
+---
+import PassportLayout from '../layouts/PassportLayout.astro';
+import { loadModules, loadUi, localePrefix, type Locale } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = loadUi(locale);
+const modules = loadModules(locale);
+const prefix = localePrefix(locale);
+const isZh = locale === 'zh-Hant';
+const totalScenarios = modules.reduce((sum, m) => sum + m.scenarios.length, 0);
+---
+
+<PassportLayout
+  locale={locale}
+  pageTitle={ui.nav.offline_kit}
+  description={isZh ? '免連線單檔互動 HTML、教學者與工作坊講義包、開放資料集下載與引用資訊。' : 'Single-file offline HTML bundle, educator workshop kit, open datasets, and citation metadata.'}
+  activeNav="offline_kit"
+  canonicalPath={`${prefix}/offline/`}
+  altPath={isZh ? '/passport/offline/' : '/passport/zh/offline/'}
+  accent="ocean"
+>
+  <section class="masthead">
+    <div class="shell masthead-grid">
+      <div>
+        <div class="masthead-title-wrap">
+          <span class="section-dot" aria-hidden="true"></span>
+          <h1 id="main-heading" tabindex="-1">
+            {isZh ? '離線教材包與開放資料集' : 'Offline Kit & Open Datasets'}
+          </h1>
+        </div>
+      </div>
+      <div class="masthead-side">
+        <p class="masthead-lead">
+          {isZh
+            ? '沒有網路也能用。以下檔案全數免登入下載，適合教室、工作坊或研究使用，以 CC BY 4.0 授權開放改編。'
+            : 'Everything here downloads once and runs without an internet connection, ready for classrooms, workshops, or research. All learning materials are licensed under CC BY 4.0.'}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell" style="padding-block: clamp(32px, 4vw, 52px);">
+    <div class="kit-grid">
+      <article class="kit-card">
+        <div class="module-index" style="color: var(--ocean);">
+          <span class="section-dot" style="background: var(--pfa-ocean);" aria-hidden="true"></span>
+          <span>01 · HTML</span>
+        </div>
+        <h2>{isZh ? '單檔離線互動版' : 'Single-File Offline HTML'}</h2>
+        <p style="color: var(--ink-2);">
+          {isZh
+            ? `把全部 ${modules.length} 個單元、${totalScenarios} 道雙語練習、本機印章紀錄與查核清單全包進一個 HTML 檔。存進 USB，在瀏覽器點兩下就能直接開啟，不需要網路或伺服器。`
+            : `All ${modules.length} modules, ${totalScenarios} bilingual drills, local stamp tracking, and checklists packed into one standalone HTML file. Copy to a USB drive and open in any browser with zero network access.`}
+        </p>
+        <div class="action-row" style="margin-top: auto;">
+          <a class="btn-primary" href="/passport/downloads/passforai-passport-offline.html" download>
+            {isZh ? '下載離線互動 HTML' : 'Download Offline HTML'}
+          </a>
+        </div>
+      </article>
+
+      <article class="kit-card">
+        <div class="module-index" style="color: var(--teal);">
+          <span class="section-dot" style="background: var(--pfa-teal);" aria-hidden="true"></span>
+          <span>02 · ZIP / EPUB</span>
+        </div>
+        <h2>{isZh ? '教學與工作坊套件' : 'Educator & Workshop Kit'}</h2>
+        <p style="color: var(--ink-2);">
+          {isZh
+            ? '含英繁雙語學員講義（Markdown）、講師解答與案例出處，以及 EPUB 3 電子書，方便印成紙本講義或放進課程平台。'
+            : 'Includes bilingual student workbooks (Markdown), facilitator answer keys with case citations, and valid EPUB 3 e-books ready for print handouts or offline readers.'}
+        </p>
+        <div class="action-row" style="margin-top: auto;">
+          <a class="btn-primary" href="/passport/downloads/passforai-passport-educator-kit-v1.0.0.zip" download>
+            {isZh ? '下載教學套件（ZIP）' : 'Download Educator Kit (ZIP)'}
+          </a>
+        </div>
+      </article>
+
+      <article class="kit-card">
+        <div class="module-index" style="color: var(--amber);">
+          <span class="section-dot" style="background: var(--pfa-amber);" aria-hidden="true"></span>
+          <span>03 · JSONL / PARQUET</span>
+        </div>
+        <h2>{isZh ? '雙語開放資料集' : 'Bilingual Open Dataset'}</h2>
+        <p style="color: var(--ink-2);">
+          {isZh
+            ? `收錄 ${totalScenarios * 2} 筆平行雙語（EN／繁中）AI 查證情境與步驟，每筆附原始事件出處與 UNESCO 素養分類，提供 JSONL 與 Parquet 格式。`
+            : `${totalScenarios * 2} parallel bilingual (English and Traditional Chinese) AI verification scenarios with documented case citations and UNESCO competency tags in JSONL and Parquet formats.`}
+        </p>
+        <div class="action-row" style="margin-top: auto;">
+          <a class="btn-secondary" href="https://huggingface.co/datasets/PassForAI/passport" target="_blank" rel="noopener noreferrer">
+            Hugging Face Dataset
+          </a>
+          <a class="btn-secondary" href="https://github.com/passforai/passport" target="_blank" rel="noopener noreferrer">
+            GitHub Repository
+          </a>
+        </div>
+      </article>
+
+      <article class="kit-card">
+        <div class="module-index" style="color: var(--coral);">
+          <span class="section-dot" style="background: var(--pfa-coral);" aria-hidden="true"></span>
+          <span>04 · DOI / CITATION</span>
+        </div>
+        <h2>{isZh ? '學術引用與長期封存' : 'Citation & Long-Term Archive'}</h2>
+        <p style="color: var(--ink-2);">
+          {isZh
+            ? '每個正式版本都封存在 CERN Zenodo 並配有永久 DOI，GitHub 儲存庫根目錄附有 CITATION.cff 與 UNESCO、DPG 對照文件。'
+            : 'Every tagged release is archived on CERN Zenodo with a persistent DOI. Machine-readable citation metadata (CITATION.cff) and UNESCO / UN DPG alignment tables live in the repository.'}
+        </p>
+        <div class="action-row" style="margin-top: auto;">
+          <a class="btn-secondary" href="https://doi.org/10.5281/zenodo.25443281" target="_blank" rel="noopener noreferrer">
+            DOI: 10.5281/zenodo.25443281
+          </a>
+          <a class="btn-secondary" href="/passport/llms.txt">
+            llms.txt
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <div class="sidebar-box" style="margin-top: 32px;">
+      <h3>{isZh ? '授權與再使用說明' : 'Licensing & Reuse'}</h3>
+      <p style="color: var(--ink-2);">
+        {isZh
+          ? '本教材與雙語題庫採 Creative Commons Attribution 4.0 International（CC BY 4.0）授權，程式碼採 MIT 授權。學校、圖書館、社群工作坊與機構都能免費使用、翻譯、改寫與分享，只要標註出處為 PassForAI Foundation（https://passforai.org/passport/）。'
+          : 'All learning modules, checklists, and datasets are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0); website and tooling code are licensed under MIT. Educators, libraries, and community groups may freely copy, translate, adapt, and redistribute with attribution to PassForAI Foundation (https://passforai.org/passport/).'}
+      </p>
+    </div>
+  </section>
+</PassportLayout>

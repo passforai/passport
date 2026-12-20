@@ -1,0 +1,46 @@
+{
+  "locale": "en",
+  "brand": {
+    "name": "PassForAI Passport",
+    "organization": "PassForAI Foundation",
+    "tagline": "AI verification drills and printable checklists built from documented incidents.",
+    "self_assessment_notice": "Local self-assessment record only. No login, no personal data collected, and no formal academic credit."
+  },
+  "nav": {
+    "modules": "Modules",
+    "my_passport": "My Passport",
+    "checklists": "Checklists",
+    "offline_kit": "Offline Kit",
+    "main_site": "passforai.org"
+  },
+  "hero": {
+    "headline": "AI verification drills from real incidents",
+    "summary": "Six modules and 60 exercises adapted from documented AI failures and studies. Each module pairs a short briefing with interactive cases and a printable checklist, with no login and local-only progress.",
+    "primary_cta": "Start Module 01",
+    "secondary_cta": "My Passport"
+  },
+  "passport": {
+    "title": "My Passport",
+    "export_json": "Export progress (JSON)",
+    "import_json": "Import progress",
+    "print_record": "Print record and checklists",
+    "reset_progress": "Clear local progress",
+    "offline_storage_fallback": "Browser storage is unavailable in this offline mode. Use Export JSON to save your stamps before closing the tab."
+  },
+  "drill": {
+    "submit": "Check answer",
+    "next": "Next scenario",
+    "retry": "Try again",
+    "show_steps": "Verification steps",
+    "grounded_in_label": "Documented case",
+    "references_label": "Tools and references",
+    "source_observed": "Based on observed model output",
+    "source_illustrated": "Composite scenario adapted from a real case"
+  },
+  "footer": {
+    "license_note": "Code: MIT. Content and datasets: CC BY 4.0. Copyright PassForAI Foundation.",
+    "privacy_note": "No login, no cookies set by this site, and local-only progress storage.",
+    "github_label": "Source on GitHub",
+    "zenodo_label": "Archived on CERN Zenodo"
+  }
+}

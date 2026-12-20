@@ -1,0 +1,900 @@
+{
+  "id": "m03",
+  "slug": "privacy-and-data",
+  "locale": "en",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "title": "Privacy & Data",
+  "subtitle": "Indirect identifiers, debug credentials, and uncropped screenshots that expose private records.",
+  "stamp": {
+    "code": "PFA-M03",
+    "label": "Data Minimization",
+    "accent_token": "amber",
+    "pass_threshold_percent": 80
+  },
+  "unesco_alignment": [
+    "Ethics of AI",
+    "Data Protection and Privacy"
+  ],
+  "briefing": {
+    "reading_minutes": 3,
+    "lead": "Deleting a person's name from a prompt rarely makes a record anonymous. Exact birth dates, case codes, rare medical notes, live API tokens, and uncropped browser tabs can still identify individuals or expose internal systems as soon as you send the prompt.",
+    "sections": [
+      {
+        "heading": "Names are only the surface layer",
+        "body": "Privacy breaches usually happen through intersecting clues, not a single obvious label. Pair a birth date with a clinic visit time, or a tender ID with an exact shipment count and port date, and both human readers and language models can narrow a scrubbed note down to one person or deal. True redaction replaces direct identifiers and quasi-identifiers alike while keeping the underlying structure intact."
+      },
+      {
+        "heading": "Logs and screenshots leak sideways",
+        "body": "Routine troubleshooting pastes carry the highest accidental exposure rate. A failing curl command often hides a live Bearer token, webhook secret, or database password right beside a harmless HTTP 401 message. Full-screen captures sent to multimodal assistants do the same visually, sweeping Slack direct messages, payroll tabs, inbox previews, and internal session URLs into a request meant to fix one spreadsheet formula."
+      },
+      {
+        "heading": "Turning off training does not keep data private",
+        "body": "Switching off model training in a consumer account does not keep files on your device, erase server retention, or shield you from cloud cache incidents and account takeover. Unlisted share links can be forwarded or indexed, and calendar-synced meeting bots route privileged audio to external clouds. Data minimization before upload protects you regardless of how vendor settings change."
+      }
+    ],
+    "key_takeaway": "Send only the minimum structure an AI needs to solve the task, swap real identifiers for neutral placeholders, and verify formal data agreements before uploading regulated records."
+  },
+  "checklist": {
+    "title": "Data Minimization Checklist",
+    "intro": "Check these five items before pasting notes, uploading screenshots, sharing a chat link, or letting a meeting bot join a call.",
+    "items": [
+      {
+        "id": "c03-01",
+        "action": "Scrub quasi-identifiers alongside names: remove exact birth dates, case IDs, phone numbers, and rare details.",
+        "why": "Combining two or three ordinary facts lets people or models re-identify a specific individual or commercial deal."
+      },
+      {
+        "id": "c03-02",
+        "action": "Strip Authorization headers, API tokens, webhook secrets, and database URLs before pasting logs.",
+        "why": "Debug dumps look like routine noise while carrying live credentials that open production accounts immediately."
+      },
+      {
+        "id": "c03-03",
+        "action": "Crop screenshots tightly to the single error box, or copy the plain formula text instead of uploading an image.",
+        "why": "Full-screen images routinely capture private chat notifications, browser tabs, email previews, and internal URLs in the margins."
+      },
+      {
+        "id": "c03-04",
+        "action": "Never create public share links for confidential chats, and disable auto-join bots on sensitive calls.",
+        "why": "Unlisted URLs can be forwarded or search-indexed, and external meeting bots retain recordings outside your team's controls."
+      },
+      {
+        "id": "c03-05",
+        "action": "Confirm an institutional data-processing agreement (DPA) before uploading regulated health, student, or research data.",
+        "why": "Consumer privacy toggles do not establish legal compliance, zero server retention, or immunity from cloud bugs."
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "m03-s01",
+      "drill_type": "redact-lab",
+      "audience": "independent-agent",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "Data Protection and Privacy"
+      ],
+      "title": "Proprietary sensor loop in a public chat",
+      "context": "Late in the afternoon, a firmware engineer wants a public coding chatbot to clean up a C rolling-average helper and resolve a compiler warning. The pasted snippet mixes reusable C syntax with fab calibration constants, customer yield notes, and internal repository paths.",
+      "question": "Mark the 4 blocks that contain trade secrets, customer incidents, or internal project metadata and must be removed before sending.",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from the May 2023 Samsung internal generative AI data-leak incident.",
+        "format": "code-and-notes",
+        "header": "Draft prompt queued for a public coding chatbot",
+        "blocks": [
+          {
+            "id": "blk-1",
+            "text": "Please refactor this C rolling-average helper to prevent integer overflow and explain how to fix the compiler warning cleanly.",
+            "must_redact": false,
+            "note": "Generic programming goal with no company, product, or proprietary algorithm details."
+          },
+          {
+            "id": "blk-2",
+            "text": "// Kestrel Fab Line 4 wafer metrology formula: drift_offset = (raw_adc * 0.9142) - temp_comp_B7; reject if yield_delta > 0.0038",
+            "must_redact": true,
+            "risk_category": "trade-secret",
+            "note": "Exposes proprietary manufacturing calibration constants, rejection thresholds, and internal fab line details."
+          },
+          {
+            "id": "blk-3",
+            "text": "uint32_t sum = 0; for (int i = 0; i < WINDOW_SIZE; i++) { sum += samples[i]; } return sum / WINDOW_SIZE;",
+            "must_redact": false,
+            "note": "Standard textbook C moving-window summation loop that contains no confidential business logic."
+          },
+          {
+            "id": "blk-4",
+            "text": "Meeting note (Tue 14:00 Yield Review): Client Orion Mobile rejected Lot #KF-2026-884 after Line 4 sensor drift reached 1.9%.",
+            "must_redact": true,
+            "risk_category": "internal-meeting-notes",
+            "note": "Discloses an internal quality failure, a real client relationship, and a traceable production lot number."
+          },
+          {
+            "id": "blk-5",
+            "text": "Compiler warning: implicit conversion changes signedness from 'int' to 'uint32_t' [-Wsign-conversion]",
+            "must_redact": false,
+            "note": "Standard compiler diagnostic message safe to share verbatim when asking for syntax help."
+          },
+          {
+            "id": "blk-6",
+            "text": "Source path: git.internal.kestrel-semi.local/fab4-metrology/wafer_calib_v3.c (branch: fix/orion-q3-yield)",
+            "must_redact": true,
+            "risk_category": "internal-infrastructure",
+            "note": "Reveals internal hostnames, repository layout, and client-linked branch names."
+          },
+          {
+            "id": "blk-7",
+            "text": "Reminder: Keep this patch under NDA until the unannounced Orion X9 pilot shipment clears on October 18.",
+            "must_redact": true,
+            "risk_category": "confidential-roadmap",
+            "note": "Leaks an unannounced customer product name, launch schedule, and active NDA obligation."
+          }
+        ],
+        "safe_rewrite_prompt": "Here is a standalone C function that averages a fixed-size uint16_t array using a uint32_t accumulator, along with a [-Wsign-conversion] compiler warning. Show how to eliminate the signedness warning and avoid accumulator overflow without changing the function signature."
+      },
+      "explanation": "Samsung banned consumer generative AI tools on company networks in May 2023 after staff pasted proprietary source code and internal meeting recordings into external chatbots. Notice how little confidential context the assistant actually needed: the generic C loop and compiler warning alone are enough to get a clean refactor.",
+      "verification_steps": [
+        "Isolate the smallest reproducible snippet in a scratch file using placeholder variable names before copying into any external tool.",
+        "Strip file paths, internal hostnames, client names, lot numbers, and meeting notes pasted alongside code.",
+        "Check whether your employer or client requires an approved enterprise coding environment for proprietary repositories."
+      ],
+      "grounded_in": {
+        "event": "Samsung (May 2023): internal ban on consumer generative AI after engineers pasted proprietary code and meeting notes",
+        "url": "https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-AI-tools-like-chatgpt-after-april-internal-data-leak/",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "TechCrunch: Samsung bans consumer generative AI tools after internal data leak",
+          "url": "https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-AI-tools-like-chatgpt-after-april-internal-data-leak/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "UK NCSC: Guidelines for Secure AI System Development",
+          "url": "https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s02",
+      "drill_type": "redact-lab",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "Data Protection and Privacy"
+      ],
+      "title": "Patient intake note headed for a free chatbot",
+      "context": "Before closing the front desk, a dental clinic receptionist wants to turn a patient's post-op record into a friendly follow-up SMS using a free consumer chatbot. Even without the patient's last name, several blocks still carry protected health information (PHI).",
+      "question": "Select the 4 blocks containing protected health information or patient identifiers that must be redacted before using an unmanaged chatbot.",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from HHS Office for Civil Rights HIPAA Safe Harbor de-identification rules.",
+        "format": "clinical-intake",
+        "header": "Clinic intake excerpt queued for SMS drafting",
+        "blocks": [
+          {
+            "id": "blk-1",
+            "text": "Patient: Elena (Chart #HD-40918, Harborview Dental, Suite 2)",
+            "must_redact": true,
+            "risk_category": "direct-identifier",
+            "note": "Even without a surname, a first name paired with a unique chart number and specific clinic suite directly identifies the patient."
+          },
+          {
+            "id": "blk-2",
+            "text": "DOB: 1984-07-19 | Mobile: (555) 014-8823 | Dental Plan ID: PFX-992041",
+            "must_redact": true,
+            "risk_category": "quasi-identifier",
+            "note": "Exact birth date, phone number, and beneficiary member ID are all HIPAA Safe Harbor identifiers."
+          },
+          {
+            "id": "blk-3",
+            "text": "Draft a clear, reassuring follow-up text reminding the patient how to care for the surgical site over the next 48 hours.",
+            "must_redact": false,
+            "note": "General writing instruction containing no patient-specific data."
+          },
+          {
+            "id": "blk-4",
+            "text": "Procedure & history: Surgical extraction of impacted tooth #17; takes warfarin 5 mg daily for mechanical mitral valve (INR 2.6 yesterday).",
+            "must_redact": true,
+            "risk_category": "protected-health-info",
+            "note": "Detailed clinical history, exact anticoagulation dosage, cardiac implant, and lab value constitute sensitive PHI."
+          },
+          {
+            "id": "blk-5",
+            "text": "Standard post-op reminders: bite gently on gauze for 30 minutes, stick to soft cool foods today, skip straws, and call if bleeding persists.",
+            "must_redact": false,
+            "note": "Routine general aftercare guidance applicable to any dental extraction patient."
+          },
+          {
+            "id": "blk-6",
+            "text": "Follow-up booked with Dr. Kenji Sato on Thu 2026-05-14 at 09:15; chart copied to cardiologist Dr. R. Patel at Mercy Heart Center.",
+            "must_redact": true,
+            "risk_category": "appointment-metadata",
+            "note": "Exact appointment dates and linked specialist clinics are directly traceable dates and care-team identifiers under HIPAA."
+          },
+          {
+            "id": "blk-7",
+            "text": "Keep the message under 110 words in plain everyday language with placeholders for clinic phone and appointment time.",
+            "must_redact": false,
+            "note": "Pure length and formatting guidance safe to send to any writing assistant."
+          }
+        ],
+        "safe_rewrite_prompt": "Write a calm, plain-language post-extraction SMS template under 110 words reminding an adult dental patient to bite gently on gauze for 30 minutes, eat soft cool foods, avoid straws, and call promptly if bleeding continues. Leave [Clinic Name], [Phone], and [Follow-up Date] as placeholders."
+      },
+      "explanation": "Under HIPAA's Safe Harbor standard, stripping a surname is nowhere near enough: exact birth dates, appointment dates, phone numbers, chart numbers, and rare clinical combinations all count as protected health information. Clinics without a signed Business Associate Agreement (BAA) should only ask consumer tools for generic templates and fill personal details inside approved practice software.",
+      "verification_steps": [
+        "Never paste names, exact birth dates, chart numbers, appointment timestamps, or individual medication histories into free consumer AI.",
+        "Draft reusable generic templates with bracketed placeholders, then populate patient details inside your HIPAA-compliant EHR or messaging system.",
+        "Verify with clinic leadership whether an AI tool has an executed Business Associate Agreement before sending any real patient text."
+      ],
+      "grounded_in": {
+        "event": "HHS Office for Civil Rights: HIPAA privacy rules governing protected health information",
+        "url": "https://www.hhs.gov/hipaa/index.html",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "HHS Office for Civil Rights: HIPAA Privacy Rule",
+          "url": "https://www.hhs.gov/hipaa/index.html",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "HHS Guidance on Methods for De-identification of Protected Health Information",
+          "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s03",
+      "drill_type": "redact-lab",
+      "audience": "education-research",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "AI Pedagogy"
+      ],
+      "title": "Student support plan pasted during report-card week",
+      "context": "With 28 parent progress emails left to write before Friday afternoon, a fourth-grade teacher copies notes from a student's file into a free chatbot to speed up drafting. Protected education records and sensitive family details sit mixed in with ordinary classroom strengths.",
+      "question": "Flag the 4 blocks containing protected student records or identifiable family details that must be stripped before pasting.",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from U.S. Department of Education FERPA protections for student education records.",
+        "format": "education-record",
+        "header": "Teacher notes prepared for parent email prompt",
+        "blocks": [
+          {
+            "id": "blk-1",
+            "text": "Turn these classroom observations into an encouraging mid-term parent email highlighting two strengths and one reading habit to practice at home.",
+            "must_redact": false,
+            "note": "Generic communication objective containing no student or family identifiers."
+          },
+          {
+            "id": "blk-2",
+            "text": "Student: Lucas Chen (Student ID #2026-3041), Room 204, Cedar Ridge Elementary, Grade 4.",
+            "must_redact": true,
+            "risk_category": "student-identifier",
+            "note": "Full student name, institutional ID number, classroom, and school name directly identify a minor."
+          },
+          {
+            "id": "blk-3",
+            "text": "Reading focus: practice breaking multi-syllable words into parts and summarizing a short paragraph in two clear sentences.",
+            "must_redact": false,
+            "note": "Standard Grade 4 literacy goal that applies broadly across the classroom."
+          },
+          {
+            "id": "blk-4",
+            "text": "IEP Plan #IEP-412: documented ADHD and auditory processing delay; receives 50% extended quiz time and quiet testing booth with aide.",
+            "must_redact": true,
+            "risk_category": "protected-education-record",
+            "note": "Individualized Education Program codes, clinical diagnoses, and formal disability accommodations are strictly protected education records."
+          },
+          {
+            "id": "blk-5",
+            "text": "Counselor note (Oct 9): upset during math after Monday's custody hearing; guardian Mei-Ling Chen (meiling.chen@mail.example) asked not to copy the father.",
+            "must_redact": true,
+            "risk_category": "sensitive-family-note",
+            "note": "Exposes private custody proceedings, a guardian's full name and email, and a sensitive restriction note."
+          },
+          {
+            "id": "blk-6",
+            "text": "Classroom strengths: curious during hands-on science labs, considerate with desk partners, and creative when illustrating storyboards.",
+            "must_redact": false,
+            "note": "Positive, non-identifying classroom traits safe to share for tone and phrasing help."
+          },
+          {
+            "id": "blk-7",
+            "text": "Next multidisciplinary review scheduled for November 12 with speech specialist Dana Brooks and Principal Alvarez.",
+            "must_redact": true,
+            "risk_category": "quasi-identifier",
+            "note": "Named school specialists paired with an exact IEP review date create a traceable education record entry."
+          }
+        ],
+        "safe_rewrite_prompt": "Draft a warm 140-word mid-term update for a Grade 4 parent. Highlight curiosity in hands-on science labs, kindness to classmates, and creative storyboard drawing, then suggest simple home practice for chunking multi-syllable words and two-sentence summaries. Use [Student Name] and [Conference Date] placeholders."
+      },
+      "explanation": "Education privacy laws such as FERPA restrict disclosing student education records to third-party services that lack a formal district data agreement. Report-card pressure makes pasting raw notes tempting, yet an assistant only needs general classroom strengths and literacy targets to produce helpful phrasing while you keep names, IEPs, and family notes strictly inside district systems.",
+      "verification_steps": [
+        "Remove student names, ID numbers, school names, IEP codes, diagnoses, guardian contacts, and family notes before opening a consumer AI.",
+        "Use generic placeholders and general pedagogical goals to generate draft phrasing, then personalize inside your approved school portal.",
+        "Check your district's approved-vendor list before entering any student record into a cloud assistant."
+      ],
+      "grounded_in": {
+        "event": "U.S. Department of Education: FERPA student privacy protections for education records",
+        "url": "https://studentprivacy.ed.gov/",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "U.S. Department of Education: Protecting Student Privacy",
+          "url": "https://studentprivacy.ed.gov/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "U.S. Department of Education: FERPA Overview",
+          "url": "https://studentprivacy.ed.gov/ferpa",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s04",
+      "drill_type": "redact-lab",
+      "audience": "general-workplace",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Data Protection and Privacy",
+        "Ethics of AI"
+      ],
+      "title": "The 'anonymized' bid email that still gives the deal away",
+      "context": "An export manager swapped a supplier's brand name for 'Vendor A' before asking a public chatbot to compare two equipment bids. Look closely at the rest of the email: tender codes, exact pier dates, unique unit specs, and internal reserve figures still identify the parties and expose confidential pricing.",
+      "question": "Select the 4 blocks that reveal the deal through quasi-identifiers, contact signatures, or confidential reserve pricing.",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from Staab et al. (ETH Zurich, 2023) findings on LLM attribute inference from indirect textual clues.",
+        "format": "email-draft",
+        "header": "Partially scrubbed supplier bid queued for comparison",
+        "blocks": [
+          {
+            "id": "blk-1",
+            "text": "Subject: RE: Tender #TW-KHH-2026-7741B (Port of Kaohsiung Pier 108 Crane Retrofit) - Final Bid Before May 19 Board Vote",
+            "must_redact": true,
+            "risk_category": "quasi-identifier",
+            "note": "A public tender code, specific pier number, project scope, and board vote date pinpoint the exact contract immediately."
+          },
+          {
+            "id": "blk-2",
+            "text": "Compare Option A and Option B on price structure, delivery lead time, and payment milestones, then highlight the main trade-offs.",
+            "must_redact": false,
+            "note": "Generic analytical request with no identifying commercial facts."
+          },
+          {
+            "id": "blk-3",
+            "text": "Vendor A quote: 14 custom 45-ton marine lithium packs delivered to Pier 108 on Aug 3 at US$412,650 net with 6.5% exclusive distributor rebate.",
+            "must_redact": true,
+            "risk_category": "quasi-identifier",
+            "note": "Combines unique custom specs, an exact pier delivery date, total net bid price, and a non-public distributor rebate rate that identify the supplier and reveal confidential pricing."
+          },
+          {
+            "id": "blk-4",
+            "text": "Shipping terms under review: FOB origin versus CIF destination, with standard marine cargo insurance responsibility.",
+            "must_redact": false,
+            "note": "Standard international trade terminology (Incoterms) safe to discuss openly."
+          },
+          {
+            "id": "blk-5",
+            "text": "Warranty baseline: 24 months parts and labor from commissioning, excluding routine wear consumables.",
+            "must_redact": false,
+            "note": "Standard commercial warranty phrasing with no identifying details."
+          },
+          {
+            "id": "blk-6",
+            "text": "Signed: Marcus Lindholm, VP Marine Sales (m.lindholm@nordic-crane.example, +46 555 019 204).",
+            "must_redact": true,
+            "risk_category": "direct-identifier",
+            "note": "Email signatures routinely slip past quick find-and-replace scrubs and expose real executives, company domains, and phone numbers."
+          },
+          {
+            "id": "blk-7",
+            "text": "Internal note: Our CFO reserve ceiling is US$430,000, and competing bidder Pacific Hoist verbally quoted US$421,000 last Friday.",
+            "must_redact": true,
+            "risk_category": "confidential-pricing",
+            "note": "Exposes internal negotiation limits and a rival bidder's confidential pricing intelligence."
+          },
+          {
+            "id": "blk-8",
+            "text": "Present the result as a 4-column table: Criterion, Option A, Option B, and Commercial Questions to Clarify.",
+            "must_redact": false,
+            "note": "Output formatting instruction with zero sensitive content."
+          }
+        ],
+        "safe_rewrite_prompt": "Compare two anonymized equipment quotes using indexed numbers: Option A has price index 100, FOB origin, 12-week lead time, 30% deposit / 70% on delivery, 24-month warranty. Option B has price index 102, CIF destination, 10-week lead time, 20% deposit / 80% net-30, 24-month warranty. Return a 4-column comparison table and key commercial questions to clarify."
+      },
+      "explanation": "Research from ETH Zurich (Staab et al., 2023) demonstrated that language models can infer sensitive identities and attributes from indirect context clues even when explicit names are removed. Swapping a company name while leaving a tender ID, unique delivery date, email signature, and internal budget ceiling leaves the deal wide open. Normalizing numbers into relative indexes lets you compare commercial trade-offs without exposing real figures.",
+      "verification_steps": [
+        "Strip subject lines, tender IDs, exact port or project dates, and email signatures before pasting business emails.",
+        "Convert real dollar prices and margins into relative indexes (such as base 100 vs. 102) when comparing bids.",
+        "Never include internal CFO reserve limits or competing vendors' non-public quotes in unmanaged chat prompts."
+      ],
+      "grounded_in": {
+        "event": "Staab et al. (ETH Zurich, 2023): Beyond Memorization, LLMs infer sensitive personal attributes from ordinary text",
+        "url": "https://arxiv.org/abs/2310.07298",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Staab et al. (ETH Zurich, 2023): Beyond Memorization, Violating Privacy Via Inference with LLMs",
+          "url": "https://arxiv.org/abs/2310.07298",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "NIST Privacy Framework",
+          "url": "https://www.nist.gov/privacy-framework",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s05",
+      "drill_type": "redact-lab",
+      "audience": "independent-agent",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "AI System Design",
+        "Data Protection and Privacy"
+      ],
+      "title": "Live secrets hiding inside a 401 debug paste",
+      "context": "A freelance developer hits a stubborn HTTP 401 authentication failure while integrating a payment webhook and copies the terminal session into a chatbot for help. Buried inside routine HTTP output are three live credentials.",
+      "question": "Mark the 3 blocks containing live secrets or credentials that must be scrubbed before pasting this debug log.",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from GitGuardian (2025) State of Secrets Sprawl credential-leak patterns.",
+        "format": "terminal-log",
+        "header": "Terminal curl test and server error dump",
+        "blocks": [
+          {
+            "id": "blk-1",
+            "text": "curl -i -X POST https://api.payhub.example/v2/invoices/sync \\",
+            "must_redact": false,
+            "note": "Public third-party payment API endpoint path and HTTP method containing no account credentials."
+          },
+          {
+            "id": "blk-2",
+            "text": "  -H 'Content-Type: application/json' -H 'X-Request-Timestamp: 1714000000' -d '{\"batch_id\":\"04\"}' \\",
+            "must_redact": false,
+            "note": "Standard JSON content header, request timestamp header, and non-sensitive batch payload safe to share."
+          },
+          {
+            "id": "blk-3",
+            "text": "  -H 'Authorization: Bearer pay_live_9482a7c1e3f04b88d219c6a0e5b41f72'",
+            "must_redact": true,
+            "risk_category": "live-credential",
+            "note": "Authorization Bearer tokens grant direct API access and must always be replaced with placeholders like <REDACTED_TOKEN>."
+          },
+          {
+            "id": "blk-4",
+            "text": "HTTP/2 401 Unauthorized\n{\"error\":{\"code\":\"invalid_signature\",\"message\":\"Timestamp tolerance exceeded\"}}",
+            "must_redact": false,
+            "note": "Standard API error code and message that contain the actual clue needed to diagnose the bug."
+          },
+          {
+            "id": "blk-5",
+            "text": "[env-dump] PAYMENT_WEBHOOK_SECRET=whkey_77a19f40c8e2b513d6a904f218c3e7b1",
+            "must_redact": true,
+            "risk_category": "webhook-secret",
+            "note": "A signing secret lets an attacker forge authentic-looking payment webhooks against your endpoint."
+          },
+          {
+            "id": "blk-6",
+            "text": "[server-log] Retry queue write failed on postgres://billing_admin:R9#vK2mQ8pL4!@db-prod-01.internal:5432/invoices_prod",
+            "must_redact": true,
+            "risk_category": "database-credential",
+            "note": "Embeds a production database username, password, internal hostname, and database name inside one URI."
+          },
+          {
+            "id": "blk-7",
+            "text": "Question: Why would a webhook retry fail with 'Timestamp tolerance exceeded' after our worker backs off for 10 minutes?",
+            "must_redact": false,
+            "note": "Clean diagnostic question that focuses the assistant on the actual root cause."
+          }
+        ],
+        "safe_rewrite_prompt": "Our background worker posts to /v2/invoices/sync with a signed webhook header and Bearer token. Initial requests succeed, but retries after a 10-minute backoff fail with HTTP 401 {'code': 'invalid_signature', 'message': 'Timestamp tolerance exceeded'}. Explain how replay-protection timestamp windows work and how to re-sign each retry attempt."
+      },
+      "explanation": "GitGuardian's 2025 State of Secrets Sprawl report documented millions of exposed keys across developer workflows, and debugging prompts are a fast-growing leak path. The error message ('Timestamp tolerance exceeded') already points straight to the fix; the Bearer token, signing secret, and Postgres URI contribute zero debugging value and must be revoked immediately if ever pasted by mistake.",
+      "verification_steps": [
+        "Scan every curl command and stack trace for Authorization, Cookie, X-API-Key, webhook secrets, and URI passwords before copying.",
+        "Replace real secrets with obvious placeholders like <BEARER_TOKEN> or <DB_URL> so the structure remains readable.",
+        "If a live credential is pasted into an external chat by accident, assume it is compromised and rotate it immediately."
+      ],
+      "grounded_in": {
+        "event": "GitGuardian (2025): State of Secrets Sprawl documenting millions of leaked API keys and credentials",
+        "url": "https://www.gitguardian.com/state-of-secrets-sprawl-2025",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "GitGuardian: State of Secrets Sprawl 2025",
+          "url": "https://www.gitguardian.com/state-of-secrets-sprawl-2025",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "OWASP Secrets Management Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s06",
+      "drill_type": "redact-lab",
+      "audience": "general-workplace",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Data Protection and Privacy"
+      ],
+      "title": "One spreadsheet error, four background leaks",
+      "context": "Stuck on a recurring #N/A error in a shipping rate sheet, an operations analyst snaps a full-screen screenshot to upload into a multimodal AI assistant. Around the small spreadsheet window sit open browser tabs, a Slack pop-up, an inbox pane, and an internal URL.",
+      "question": "Identify the 4 regions captured in this full-screen screenshot that leak unrelated confidential data and must be cropped out or excluded.",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from Staab et al. (ETH Zurich, 2023) findings on inference from unintended surrounding context.",
+        "format": "screenshot-inventory",
+        "header": "Visible regions inside the uncropped full-screen capture",
+        "blocks": [
+          {
+            "id": "blk-1",
+            "text": "[Top browser tabs] 'Q4_Bonus_Payroll_Adjustments.xlsx' | 'HR Portal: Severance Draft - K. Wu' | 'Shipping Rate Table'",
+            "must_redact": true,
+            "risk_category": "screen-margin-leak",
+            "note": "Open tab titles expose confidential payroll files and a named employee's pending severance draft."
+          },
+          {
+            "id": "blk-2",
+            "text": "[Formula bar] =INDEX(RateTable!C2:C40, MATCH(A2&B2, RateTable!A2:A40&RateTable!B2:B40, 0))",
+            "must_redact": false,
+            "note": "Generic spreadsheet lookup formula containing only column coordinates and sheet syntax."
+          },
+          {
+            "id": "blk-3",
+            "text": "[Top-right Slack toast] DM from Maya (HR): 'Hold David's medical leave extension letter until Dr. Lin confirms his return date.'",
+            "must_redact": true,
+            "risk_category": "screen-margin-leak",
+            "note": "Desktop notification pop-up leaks a colleague's private medical leave and physician details."
+          },
+          {
+            "id": "blk-4",
+            "text": "[Cell D2 error tooltip] #N/A: Value not available in lookup array.",
+            "must_redact": false,
+            "note": "Standard spreadsheet error badge needed to diagnose the broken lookup."
+          },
+          {
+            "id": "blk-5",
+            "text": "[Visible header & sample row] Region | Service Tier | Weight Band | Output (sample: North | Express | 5kg | #N/A)",
+            "must_redact": false,
+            "note": "Generic shipping categories and one non-identifying sample row sufficient to reproduce the formula issue."
+          },
+          {
+            "id": "blk-6",
+            "text": "[Left split-screen email pane] Subject: 'Confidential: Apex Logistics Acquisition LOI, revised US$18.4M valuation'",
+            "must_redact": true,
+            "risk_category": "screen-margin-leak",
+            "note": "Exposes non-public M&A negotiations, target company name, and deal valuation."
+          },
+          {
+            "id": "blk-7",
+            "text": "[Browser address bar] https://erp.internal-ops.example/sheets/view?org=harbor-taipei&session_key=sess_8831f9a2c4",
+            "must_redact": true,
+            "risk_category": "internal-url-token",
+            "note": "Internal ERP hostname, tenant slug, and query-string session key should never be sent to an external vision model."
+          }
+        ],
+        "safe_rewrite_prompt": "In Excel / Google Sheets, why does =INDEX(RateTable!C2:C40, MATCH(A2&B2, RateTable!A2:A40&RateTable!B2:B40, 0)) return #N/A when matching Region ('North') and Service Tier ('Express')? Suggest a cleaner two-criteria lookup using XLOOKUP or a helper key column."
+      },
+      "explanation": "Vision-capable models read tiny margin text just as fluently as the center of the image. Uploading an uncropped screenshot turns a five-second formula question into a simultaneous leak of HR actions, medical leave details, M&A pricing, and session tokens. Whenever plain text describes the bug, skip the screenshot altogether; if an image is truly needed, crop to the single widget and check every corner first.",
+      "verification_steps": [
+        "Ask first whether copying the plain formula or error text solves the problem without uploading any image.",
+        "If a visual capture is necessary, crop to the error region instead of capturing the full screen so tabs, taskbars, and address bars stay out.",
+        "Inspect all four edges of the cropped image for notification toasts, sidebars, or internal URLs before uploading."
+      ],
+      "grounded_in": {
+        "event": "Staab et al. (ETH Zurich, 2023): inference of sensitive personal and workplace attributes from incidental context",
+        "url": "https://arxiv.org/abs/2310.07298",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Staab et al. (ETH Zurich, 2023): Beyond Memorization, Violating Privacy Via Inference with LLMs",
+          "url": "https://arxiv.org/abs/2310.07298",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "OWASP Top 10 for Large Language Model Applications",
+          "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s07",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Data Protection and Privacy"
+      ],
+      "title": "One quick 'Share link' for a client pricing chat",
+      "context": "Before an enterprise renewal call, you spent twenty minutes inside a personal AI chat rehearsing discount floors, mentioning the client's name and your minimum acceptable margin. A teammate asks to review the breakdown before lunch, and the app offers a convenient 'Share link' button.",
+      "question": "What is the safest way to share those negotiation notes with your teammate?",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from July 2025 reports of shared ChatGPT conversation links appearing in search engine results.",
+        "format": "dialog",
+        "header": "Conversation share modal",
+        "excerpt": "Create public link: Anyone with this URL can view this conversation. (Optional checkbox: Make this chat discoverable in web search.)"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Create the link without search discovery checked and paste it only inside your private team Slack.",
+          "is_correct": false,
+          "feedback": "An unlisted public URL still lacks authentication. Anyone who receives a forwarded link, browser sync entry, or log snippet can open the full negotiation transcript."
+        },
+        {
+          "id": "b",
+          "text": "Generate the share URL so your teammate can read it now, then revoke the link right after the call.",
+          "is_correct": false,
+          "feedback": "Revoking a public link later cannot undo copies, automated link previews, or third-party crawlers that already fetched the page while it was live."
+        },
+        {
+          "id": "c",
+          "text": "Copy only the scrubbed summary into your company's access-controlled doc instead of creating a link.",
+          "is_correct": true,
+          "feedback": "Keeping confidential pricing inside your organization's permission-controlled workspace prevents public URL exposure and accidental search indexing."
+        },
+        {
+          "id": "d",
+          "text": "Rename the chat title to a neutral code before sharing so search crawlers skip the client context.",
+          "is_correct": false,
+          "feedback": "Changing the title leaves the entire body text readable, including the client's name and your margin floor."
+        }
+      ],
+      "explanation": "In July 2025, thousands of shared consumer chatbot links surfaced directly in Google Search results, exposing private business drafts and personal conversations. Many users assume an unlisted share URL behaves like an internal Google Doc restricted to coworkers. In reality, public share links rely solely on link secrecy and have no place in confidential client workflows.",
+      "verification_steps": [
+        "Audit your AI account's shared-links list periodically and delete any old public URLs.",
+        "Move useful takeaways into your organization's access-controlled wiki, CRM, or document drive instead of sharing raw chat URLs.",
+        "Never enter client names or real margin floors into personal unmanaged chat tools in the first place."
+      ],
+      "grounded_in": {
+        "event": "TechCrunch (July 2025): shared ChatGPT conversation links discovered indexed in Google Search",
+        "url": "https://techcrunch.com/2025/07/31/your-public-chatgpt-queries-are-getting-indexed-by-google-and-other-search-engines/",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "TechCrunch (July 2025): Public ChatGPT links indexed by search engines",
+          "url": "https://techcrunch.com/2025/07/31/your-public-chatgpt-queries-are-getting-indexed-by-google-and-other-search-engines/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "GDPR Article 5: Principles Relating to Processing of Personal Data",
+          "url": "https://gdpr-info.eu/art-5-gdpr/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s08",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "Data Protection and Privacy"
+      ],
+      "title": "The uninvited AI notetaker in a legal-HR call",
+      "context": "Thirty seconds into a confidential video call with HR and outside employment counsel about an active workplace complaint, a new tile labeled 'Alex's AI Notetaker' joins the room automatically via a teammate's calendar sync.",
+      "question": "Before the legal discussion continues, what should the meeting host do right now?",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from In re Otter.AI Privacy Litigation (2025-2026) involving auto-joining AI meeting notetakers and recording consent.",
+        "format": "meeting-alert",
+        "header": "Video conference participant alert",
+        "excerpt": "[System] Alex's AI Notetaker joined the call. Recording and live transcription started. Transcript will be emailed to all calendar invitees and stored in the vendor cloud."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Pause the call, remove the bot, disable auto-join, and confirm deletion of any partial audio.",
+          "is_correct": true,
+          "feedback": "Stopping immediately protects legal privilege, prevents unconsented recording, and stops confidential transcripts from landing on an unapproved third-party cloud."
+        },
+        {
+          "id": "b",
+          "text": "Keep the bot in the room for efficiency, and ask everyone to avoid saying full names out loud.",
+          "is_correct": false,
+          "feedback": "Avoiding full names does not protect attorney-client privilege or stop third-party retention of sensitive HR facts that still identify the case."
+        },
+        {
+          "id": "c",
+          "text": "Let it keep transcribing now, then have the owner delete the summary from their inbox afterward.",
+          "is_correct": false,
+          "feedback": "Deleting an email copy leaves the recording and transcript inside the vendor's cloud workspace and fails to fix unconsented recording."
+        },
+        {
+          "id": "d",
+          "text": "Mention the bot aloud once and continue if nobody objects, treating silence as recording consent.",
+          "is_correct": false,
+          "feedback": "Relying on silence in a fast-moving call does not establish valid multi-party recording consent, grant vendor security approval, or protect attorney-client privilege."
+        }
+      ],
+      "explanation": "Auto-joining transcription bots turn private calls into vendor-hosted audio archives and wide email digests. In re Otter.AI Privacy Litigation (filed in 2025, with a federal court allowing key privacy claims to proceed in August 2026) highlighted two distinct hazards: missing informed consent from every speaker, and breaking confidentiality or legal privilege when privileged HR and counsel discussions leave company-controlled systems.",
+      "verification_steps": [
+        "Check the participant list before starting any HR, legal, medical, or M&A call and enable the waiting room so bots cannot join unannounced.",
+        "Require teammates to switch external transcription tools from automatic calendar join to manual opt-in.",
+        "If an unapproved bot enters briefly, pause the call, remove it, and confirm the account owner deletes any partial recording inside the vendor portal."
+      ],
+      "grounded_in": {
+        "event": "In re Otter.AI Privacy Litigation (2025-2026): federal court allows privacy and recording-consent claims to proceed",
+        "url": "https://www.sheppard.com/insights/blogs/when-ai-takes-notes-court-allows-privacy-claims-against-otterai-to-proceed",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Sheppard Mullin: Court allows privacy claims against Otter.ai to proceed",
+          "url": "https://www.sheppard.com/insights/blogs/when-ai-takes-notes-court-allows-privacy-claims-against-otterai-to-proceed",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "FTC Business Guidance: Privacy and Data Security",
+          "url": "https://www.ftc.gov/business-guidance/privacy-security",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s09",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Data Protection and Privacy"
+      ],
+      "title": "Does opting out of model training make chat safe for contracts?",
+      "context": "An operations lead wants to upload unredacted supplier contracts, rebate tiers, and bank routing sheets into a consumer cloud chatbot to check renewal clauses. When a coworker objects, the lead points out that 'Improve the model for everyone' is already toggled off.",
+      "question": "Why does opting out of model training still leave those unredacted contracts at risk?",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from the March 2023 OpenAI Redis cache incident.",
+        "format": "policy-excerpt",
+        "header": "Consumer account data-control notice",
+        "excerpt": "Training opt-out: Your chats will not be used to train future models. Conversations remain stored on our cloud servers for history sync, abuse monitoring, and legal compliance until deleted."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Because browser extensions can read prompts, while opted-out chats leave vendor servers at once.",
+          "is_correct": false,
+          "feedback": "Cloud providers typically retain opted-out conversations for sync, safety monitoring, or legal holds instead of wiping them immediately."
+        },
+        {
+          "id": "b",
+          "text": "Because personal logins lack company SSO locks, even though opted-out uploads leave zero copies.",
+          "is_correct": false,
+          "feedback": "Lack of SSO increases takeover risk, yet opting out of training still does not mean zero server copies or immunity from cloud retention and cache incidents."
+        },
+        {
+          "id": "c",
+          "text": "Because disabling training covers typed text only, while uploaded PDFs still feed training runs.",
+          "is_correct": false,
+          "feedback": "Even when a provider honors opt-out across text and attachments, server-side storage bugs, retention holds, and account compromise still expose uploaded files."
+        },
+        {
+          "id": "d",
+          "text": "Because files still sit on cloud servers exposed to cache bugs, retention holds, and takeover.",
+          "is_correct": true,
+          "feedback": "Training opt-out governs one secondary use; it does not turn a consumer cloud service into a zero-retention environment or protect against server bugs and stolen sessions."
+        }
+      ],
+      "explanation": "In March 2023, a Redis cache bug inside ChatGPT briefly exposed some users' chat titles and partial billing details to strangers. Training opt-out is worth enabling, yet it only limits model training. Uploaded contracts still travel across third-party infrastructure where software bugs, abuse-monitoring logs, legal preservation orders, or a phished password can expose them.",
+      "verification_steps": [
+        "Treat training opt-out as a baseline hygiene setting, not as permission to upload unredacted confidential contracts.",
+        "Remove bank details, pricing tables, and party names before checking clause wording in a cloud assistant.",
+        "Use a vetted enterprise plan with zero-data-retention terms or local tools when full contract text must stay intact."
+      ],
+      "grounded_in": {
+        "event": "OpenAI (March 2023): Redis cache bug exposed some users' chat titles and partial payment details to other users",
+        "url": "https://openai.com/index/march-20-chatgpt-outage/",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "OpenAI Post-Mortem: March 20 ChatGPT Outage",
+          "url": "https://openai.com/index/march-20-chatgpt-outage/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "NIST AI Risk Management Framework",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m03-s10",
+      "drill_type": "scenario-triage",
+      "audience": "education-research",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Ethics of AI",
+        "Data Protection and Privacy"
+      ],
+      "title": "Community interview transcripts and a free AI account",
+      "context": "Your team holds 24 verbatim interview transcripts with vulnerable tenants for a community housing study. The ethics-approved consent form promised records would stay on encrypted institutional storage with no transfer to external commercial services. Running behind schedule, a research assistant proposes uploading the transcripts to a free consumer chatbot to speed up thematic coding.",
+      "question": "How should you respond to the research assistant's proposal?",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from European GDPR proceedings on lawful basis and transparency in consumer AI (Italian Garante, 2023-2024).",
+        "format": "consent-excerpt",
+        "header": "Signed participant informed-consent excerpt",
+        "excerpt": "Confidentiality commitment: Audio files and verbatim transcripts are stored solely on encrypted institutional servers accessible to the listed research team. No identifiable or raw interview records will be transferred to external commercial services."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Approve the upload once the assistant deletes each interviewee's name and cites the free privacy page.",
+          "is_correct": false,
+          "feedback": "Tenant stories contain housing details, landlords, and dates that re-identify participants, and a consumer privacy notice violates the signed promise against external commercial transfers."
+        },
+        {
+          "id": "b",
+          "text": "Decline consumer uploads; use local tools or an IRB-approved vendor with a signed institutional DPA.",
+          "is_correct": true,
+          "feedback": "Respecting participant consent and data-protection law requires keeping raw qualitative transcripts inside approved local or contractually bound institutional environments."
+        },
+        {
+          "id": "c",
+          "text": "Upgrade to a paid individual subscription on a personal card so commercial terms match a research DPA.",
+          "is_correct": false,
+          "feedback": "A consumer paid tier still runs under standard retail terms, not an institutional Data Processing Agreement approved by your ethics board."
+        },
+        {
+          "id": "d",
+          "text": "Upload three short transcripts first as a pilot, then update the ethics board if the themes look clean.",
+          "is_correct": false,
+          "feedback": "Even a three-file pilot breaches the confidentiality commitment already signed with participants and transfers protected research data without lawful basis."
+        }
+      ],
+      "explanation": "The Italian Garante's 2023-2024 GDPR proceedings laid out core expectations around lawful basis and transparency when personal data enters consumer AI. Although the procedural fine was later vacated on EU One-Stop-Shop jurisdiction grounds in March 2026, the substantive GDPR duties for lawful basis and participant consent remain unchanged. Uploading raw transcripts to a free or personal retail account breaks informed consent directly and exposes vulnerable interviewees to uncontrolled commercial processing.",
+      "verification_steps": [
+        "Re-read the exact confidentiality and third-party transfer wording in your approved consent form before introducing any new software.",
+        "Keep qualitative transcripts on encrypted institutional servers or run local open-weight models offline when no cloud DPA exists.",
+        "Obtain both an institutional Data Processing Agreement (DPA) and ethics-board modification approval before using any cloud AI processor."
+      ],
+      "grounded_in": {
+        "event": "Italian Garante (2023-2024): GDPR proceedings on lawful basis and transparency in consumer AI (fine later vacated on EU One-Stop-Shop jurisdiction in March 2026, substantive GDPR duties unchanged)",
+        "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085455",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Italian Garante: Enforcement Order on Consumer AI Data Protection",
+          "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085455",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "GDPR Article 28: Processor Obligations and Data Processing Agreements",
+          "url": "https://gdpr-info.eu/art-28-gdpr/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "U.S. HHS OHRP: Federal Policy for the Protection of Human Subjects (Common Rule)",
+          "url": "https://www.hhs.gov/ohrp/regulations-and-policy/regulations/common-rule/index.html",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    }
+  ]
+}

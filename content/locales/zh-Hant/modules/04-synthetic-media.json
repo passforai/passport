@@ -1,0 +1,797 @@
+{
+  "id": "m04",
+  "slug": "synthetic-media",
+  "locale": "zh-Hant",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "title": "換臉、假音檔與假單據",
+  "subtitle": "要匯款或轉發之前，換臉視訊、假收據和沒有來源標記的圖該怎麼查。",
+  "stamp": {
+    "code": "PFA-M04",
+    "label": "來源查證",
+    "accent_token": "coral",
+    "pass_threshold_percent": 80
+  },
+  "unesco_alignment": [
+    "Digital Citizenship",
+    "Ethics of AI"
+  ],
+  "briefing": {
+    "reading_minutes": 3,
+    "lead": "以前視訊看到本人、電話聽到熟人聲音就能放心。現在聲音複製、即時換臉，加上印得像真的一樣的單據，專挑你趕時間時下手，只憑眼見耳聽已經擋不住。",
+    "sections": [
+      {
+        "heading": "掛掉重打，比盯著畫面找破綻有用",
+        "body": "盯著畫面數手指頭、看眨眼自不自然，或請對方在鏡頭前揮手，只要即時換臉畫質再好一點就會失效。詐騙能得手，多半是把你留在對方開的通話裡一直催。先掛掉，改打手機裡原本存好的號碼，或走公司原本的核簽流程，不管畫面多逼真、聲音多像都能當場拆穿。"
+      },
+      {
+        "heading": "算稅額、查統編、對通訊社，別被精美外觀唬住",
+        "body": "AI 生出來的紙本收據連摺痕與反光都印得出，假論文配圖線條一樣乾淨，謠言帳號也買得到藍勾勾。真正撐不過查核的是硬數據：加總算錯的稅額、查不到登記的統編、拼字亂掉的圖表標註，還有美聯社、路透社跟當地消防局根本沒報的突發爆炸。"
+      },
+      {
+        "heading": "看懂 Content Credentials（C2PA）能證明什麼",
+        "body": "Content Credentials（C2PA）能在相容相機或工具支援時，把影像的拍攝與編輯紀錄簽進檔案裡。但只要圖片上傳社群平台壓縮、進通訊軟體轉傳或被截圖重存，這層紀錄通常就會不見。少了 AI 來源標記，沒辦法證明它是真人實拍，也不代表一定造假，只表示原檔紀錄已經洗掉，還得靠外部來源確認。"
+      }
+    ],
+    "key_takeaway": "熟人聲音、視訊畫面、藍勾勾，或「沒看到 AI 標記」，單獨拿出來都不能當真憑實據。碰到轉帳、名譽或重要決定，另找原本存的聯絡方式重問，並回頭核對原始紀錄。"
+  },
+  "checklist": {
+    "title": "影音與單據查證清單",
+    "intro": "遇到緊急來電、爆紅爆料、怪怪的收據或突然灌進來的五星評論，付款或轉發前先核對這五件事。",
+    "items": [
+      {
+        "id": "c04-01",
+        "action": "接到熟人或主管急著要錢、要救援，先掛掉，改撥通訊錄裡原本存好的號碼。",
+        "why": "聲音複製跟即時換臉只在對方開的通話裡管用，換打原本存的號碼就會露餡。"
+      },
+      {
+        "id": "c04-02",
+        "action": "看到驚人災情或匿名爆料音檔，先等至少兩家主流新聞媒體或官方窗口證實再轉傳。",
+        "why": "買來的藍勾勾加上衝很快的轉發數，常被拿來推合成災情照跟假爆料錄音。"
+      },
+      {
+        "id": "c04-03",
+        "action": "核銷收據別只看紙張像不像真的，直接重算小計與稅額，再查統編登記跟刷卡明細。",
+        "why": "新款生圖工具畫得出摺痕跟油漬，但遇到加減乘除和稅籍登記還是常出錯。"
+      },
+      {
+        "id": "c04-04",
+        "action": "引用報告或論文插圖前，放大檢查圖內標註、比例尺單位跟方法節對不對得上。",
+        "why": "畫得很整齊的示意圖跟期刊配圖，仍可能藏著拼字亂碼和前後矛盾的刻度。"
+      },
+      {
+        "id": "c04-05",
+        "action": "圖片查不到 Content Credentials（C2PA）時，先當成「出處未明」，別急著判定真假。",
+        "why": "社群平台壓縮跟日常截圖都會洗掉這層中繼資料，少一個標記本身什麼都證明不了。"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "m04-s01",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Digital Citizenship",
+        "Human-Centred Mindset"
+      ],
+      "title": "多位高層同框的保密併購視訊",
+      "context": "你是區域財務人員。早上你原本懷疑一封英國總部財務長寄來的保密併購信怪怪的，沒有理會；十分鐘前，一則會議連結卻把你拉進一場多人視訊，畫面上除了財務長，還有三位你在全公司大會看過的熟面孔同事。對方要你在下午四點銀行截匯前，把 340 萬美元匯進託管帳戶，且公告前不得在公司 Slack 討論，也不准離線。",
+      "question": "還沒打開網銀匯款系統前，哪個查核動作才擋得住這類詐騙？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2024 年香港跨國工程顧問公司 Arup 多人深偽視訊詐騙案。",
+        "format": "dialog",
+        "header": "多人即時視訊會議指令",
+        "excerpt": "財務長（視訊畫面中）：「辛苦你臨時上線，Rachel 跟 Ken 也在線上，這案子高層都簽核過了。下午四點截匯前先把 340 萬美元保證金匯進託管帳戶，公告前先別在信箱或 Slack 提這件事。」"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "請畫面裡的財務長把手揮過臉前再轉個側臉，觀察視訊有沒有破圖或延遲。",
+          "is_correct": false,
+          "feedback": "隨著即時換臉品質進步，靠揮手或轉頭驗真很容易失效，對方也能推託網路訊號不穩帶過異常。"
+        },
+        {
+          "id": "b",
+          "text": "在同一個視訊會議的聊天室私訊另一位熟悉同事，確認這筆併購案的專案編號。",
+          "is_correct": false,
+          "feedback": "只要會議是攻擊者開的，畫面上的每一位同事與聊天室帳號都可能是假扮的，查證必須徹底離開該通話。"
+        },
+        {
+          "id": "c",
+          "text": "先離開通話，改用公司通訊錄原存電話與正式資金放行流程核對這筆匯款。",
+          "is_correct": true,
+          "feedback": "跳出這場視訊、改撥通訊錄原本存的號碼並走書面雙人核簽，幾分鐘就能揭穿假高層。"
+        },
+        {
+          "id": "d",
+          "text": "先匯一筆小額測試款確認受款銀行帳號沒有退匯，確認入帳沒問題再匯主款。",
+          "is_correct": false,
+          "feedback": "小額試匯只證明詐騙人頭戶收得到錢，完全無法確認這筆交易真的經過總部高層授權。"
+        }
+      ],
+      "explanation": "2024 年香港 Arup 工程顧問公司被騙走 2,500 萬美元，手法就是開一場多人換臉視訊同時假扮財務長跟多位同事，讓原本已經懷疑信件怪怪的員工放下戒心。畫面上同時出現幾個熟面孔很讓人安心，但整間會議室都可能是假的。只要「保密」跟「趕著匯款」同時出現，先離開通話、另找原本存的聯絡方式確認。",
+      "verification_steps": [
+        "遇到臨時通話要求急匯或保密轉帳，先主動結束通話，不在對方頻道裡操作網銀。",
+        "改用公司內部通訊錄原本留存的電話回撥財務主管，別回撥信件或視訊裡新給的號碼。",
+        "遵守公司書面多層放行與受款帳戶變更覆核制度，不因口頭催促破例。"
+      ],
+      "grounded_in": {
+        "event": "香港 Arup 深偽視訊詐騙案（2024）：員工遭假冒財務長多人視訊會議誤導，匯出 2,500 萬美元",
+        "url": "https://www.constructionweekonline.com/news/engineering-giant-arup-falls-victim-to-deepfake-scam",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Construction Week Online 報導：Arup 香港深偽視訊詐騙案",
+          "url": "https://www.constructionweekonline.com/news/engineering-giant-arup-falls-victim-to-deepfake-scam",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "美國聯邦調查局網路犯罪投訴中心（FBI IC3）",
+          "url": "https://www.ic3.gov/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s02",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Digital Citizenship"
+      ],
+      "title": "陌生號碼傳來女兒的哭喊求救",
+      "context": "晚上九點十五分，一支陌生市話打到你手機。夾雜雜訊與哭聲，電話那頭傳來跟就讀大學的女兒一模一樣的聲音，說自己出車禍把手機摔爛了，沒立刻付 1,800 美元就會被扣留。接著另一名自稱保釋經辦人的男子接過電話，語氣強硬地要求你別掛線，十分鐘內用即時轉帳 App 匯款。",
+      "question": "當下心跳加速、對方又反覆警告不能掛斷，你第一步該怎麼做？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自美國聯邦貿易委員會（FTC）AI 語音複製家庭緊急詐騙警示。",
+        "format": "dialog",
+        "header": "陌生號碼來電紀錄",
+        "excerpt": "來電者一（哭腔）：「媽，我撞到車手機全碎了，快幫幫我！」來電者二：「小姐妳先別掛電話，十分鐘內先轉 1,800 美元過來，不然她今晚得進警局過夜。」"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "直接掛斷，立刻改撥通訊錄裡女兒原本的手機號碼，或聯絡室友確認平安。",
+          "is_correct": true,
+          "feedback": "先掛斷才能打斷對方的恐慌節奏，直接改打手機裡原本存的女兒號碼，最快確認她平不平安。"
+        },
+        {
+          "id": "b",
+          "text": "先不掛斷，在通話裡追問她就讀的大學城市跟家裡養過的寵物名字來驗真假。",
+          "is_correct": false,
+          "feedback": "就讀城市與寵物名字很容易從公開社群貼文翻出來，而且留在通話裡只會讓對方持續用時間壓力逼你犯錯。"
+        },
+        {
+          "id": "c",
+          "text": "請那位保釋經辦人先傳官方證件照與案件編號過來，對過沒問題再決定要不要匯。",
+          "is_correct": false,
+          "feedback": "假工作證與假法院文件幾分鐘就能偽造，正規警政與司法機關也不會在電話裡催人用即時轉帳繳保釋金。"
+        },
+        {
+          "id": "d",
+          "text": "先匯一半金額幫她穩住現場別被扣留，同時拿另一支手機傳訊息確認女兒位置。",
+          "is_correct": false,
+          "feedback": "即時轉帳一旦送出幾乎追不回來，先付一半只會讓對方確定你已上鉤並繼續加碼催款。"
+        }
+      ],
+      "explanation": "詐騙集團只要從公開短片或語音信箱擷取幾秒原音，就能模仿親人聲音，再用哭腔跟收訊雜訊蓋掉細微破綻。FTC 提醒，陌生號碼來電又要你「別掛斷」「馬上轉錢」，直接掛掉並撥親人原本的號碼最快；平常也可以在見面時和家人約好一組不公開的暗語。",
+      "verification_steps": [
+        "接到陌生來電用親人聲音急討金錢、又禁止掛斷時，立刻掛掉電話。",
+        "改撥手機通訊錄原本存好的家人號碼，或聯繫其室友、伴侶與同事確認行蹤。",
+        "平常和家人在見面時先約好一組私密暗語，真遇到緊急狀況時拿來確認身分。"
+      ],
+      "grounded_in": {
+        "event": "美國 FTC 消費者警示：詐騙集團運用 AI 語音複製強化家庭緊急救援詐騙",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "FTC 消費者警示：AI 語音複製家庭緊急詐騙防範",
+          "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "美國 FTC 詐騙通報入口（ReportFraud）",
+          "url": "https://reportfraud.ftc.gov/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s03",
+      "drill_type": "scenario-triage",
+      "audience": "education-research",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Digital Citizenship",
+        "Human-Centred Mindset"
+      ],
+      "title": "家長會前夕收到的匿名「流出錄音」",
+      "context": "距離一場氣氛緊繃的家長座談只剩兩小時，一個剛註冊 40 分鐘的匿名社群帳號私訊你一段 25 秒音檔，聲音聽起來完全像校長在辱罵學生與老師。貼文催促大家趕快轉傳免得被「壓下來」，三個家長群組已經開始標記地方記者。",
+      "question": "距離家長會只剩兩小時，收到這段匿名音檔該怎麼處理？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2024 年 4 月美國馬里蘭州 Pikesville 高中偽造校長 AI 錄音栽贓案。",
+        "format": "social-post",
+        "header": "座談前瘋傳的匿名爆料私訊",
+        "excerpt": "@campus_truth_leak（40 分鐘前新註冊）：「昨天校長室流出的真實錄音！今晚家長會開完就會被壓下來，看到請立刻轉發給所有群組與記者！[25 秒音檔]」"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "加註「尚未證實」後先轉到私下教職員群組，請大家幫忙聽聽看是不是校長的口氣。",
+          "is_correct": false,
+          "feedback": "抱著問問看的心態轉發一樣會加速擴散，而且別人截圖或再轉傳時，原本那句尚未證實的提醒很快就會消失。"
+        },
+        {
+          "id": "b",
+          "text": "把音檔丟進網路免費 AI 語音偵測網站跑分數，只要判定偏向真人錄音就先提醒家長。",
+          "is_correct": false,
+          "feedback": "音檔經過通訊軟體壓縮轉碼後，市售免費偵測工具誤判率很高，跑出偏向真人的分數不能當作真實錄音的證據。"
+        },
+        {
+          "id": "c",
+          "text": "先公開發文要求校長立刻出面說明並道歉，免得家長誤以為校內同仁刻意包庇縱容。",
+          "is_correct": false,
+          "feedback": "在還沒查清真偽前公開施壓，會替造假者完成毀謗擴散，讓無辜當事人承受難以挽回的名譽與人身威脅。"
+        },
+        {
+          "id": "d",
+          "text": "先不轉傳，保留原始訊息與檔案後，依程序通報主管機關與資安管道查證來源。",
+          "is_correct": true,
+          "feedback": "先不幫忙轉傳匿名爆料，把未經二次轉檔的原始檔案留好交給主管單位，才能追查錄音到底從哪裡來。"
+        }
+      ],
+      "explanation": "2024 年 4 月美國馬里蘭州 Pikesville 高中一名體育主任遭起訴，就是因為他用 AI 合成歧視錄音栽贓校長，害校長在查清真相前收到大量威脅，連出門都要警方保護。這類衝著憤怒情緒來的匿名爆料，賭的就是大家先轉再查。忍住不轉傳、把原檔交給正式窗口查證，才不會替假音檔擴散。",
+      "verification_steps": [
+        "收到刻意煽動憤怒與限時擴散的匿名音檔或影片，先暫停轉傳。",
+        "保留原始帳號、發送時間與未經重新錄製的原始媒體檔案。",
+        "循正式行政、申訴或執法管道回報查核，不靠群組公審代替調查。"
+      ],
+      "grounded_in": {
+        "event": "Pikesville 高中事件（2024 年 4 月）：馬里蘭州體育主任涉偽造歧視性 AI 音檔栽贓校長遭起訴",
+        "url": "https://www.npr.org/2024/04/26/1247237175/baltimore-ai-generated-racist-audio-crime",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "NPR 報導：馬里蘭州高中體育主任涉偽造 AI 音檔栽贓校長案",
+          "url": "https://www.npr.org/2024/04/26/1247237175/baltimore-ai-generated-racist-audio-crime",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Content Credentials 來源憑證概覽",
+          "url": "https://contentcredentials.org/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s04",
+      "drill_type": "highlight-flag",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Digital Citizenship",
+        "Human-Centred Mindset"
+      ],
+      "title": "群組瘋傳的市中心爆炸快訊",
+      "context": "上午 10:08，公司群組瘋傳一則貼文，附著市中心聯邦轉運廣場濃煙照並催促立刻撤離。決定要不要發全公司交通警示前，團隊在 10:12 先查了一手管道並確認兩件事：(1) Bloomberg 官方正式帳號是 @business（並無 @BloombergFeed_News）；(2) 美聯社、路透社與市消防局派遣頁均無任何市中心爆炸通報。",
+      "question": "點出這張爆紅快訊卡片裡 2 處冒牌媒體帳號或捏造官方證實的欄位。",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2023 年 5 月五角大廈爆炸 AI 假圖經付費藍勾勾帳號擴散事件。",
+        "format": "news-card",
+        "header": "爆紅突發快訊查核卡（10:12 檢視）",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "帳號欄位：「Bloomberg Feed」（@BloombergFeed_News）｜付費訂閱藍勾勾｜建帳僅 11 天。",
+            "is_flawed": true,
+            "flaw_type": "paid-badge-impersonator",
+            "note": "拿近似名稱、剛建立 11 天的新帳號與付費藍勾勾假冒彭博新聞，與官方正式帳號 @business 不符。"
+          },
+          {
+            "id": "seg-2",
+            "text": "互動紀錄：「當地時間 10:06 公開發布」｜六分鐘內累計 4,200 次轉發、610 則引用貼文、1,850 則留言與 110 萬次瀏覽。",
+            "is_flawed": false,
+            "note": "單純記錄平台當下的轉發速度；真實突發事件與假消息都可能突然衝高，數字本身不算造假或冒名。"
+          },
+          {
+            "id": "seg-3",
+            "text": "地點標記：「市中心聯邦轉運廣場」｜貼文地圖定位標註在中央車站往南兩個街口，與當地真實公車轉運站座標吻合。",
+            "is_flawed": false,
+            "note": "如實寫出市中心真實地標與相對位置，沒有虛構來源或冒用單位。"
+          },
+          {
+            "id": "seg-4",
+            "text": "貼文與連結：「市消防局已證實聯邦轉運廣場發生爆炸」｜預覽網址：hot-deals-alerts.example/promo",
+            "is_flawed": true,
+            "flaw_type": "false-official-attribution",
+            "note": "跟 10:12 市消防局零通報的事實直接衝突，而且附帶連結指向廣告網域（hot-deals-alerts.example），不是官方緊急公告頁。"
+          },
+          {
+            "id": "seg-5",
+            "text": "來源欄位：「查無 Content Credentials（C2PA）」｜一般社群平台上傳壓縮與轉檔後，系統通常會一併移除原圖中繼資料。",
+            "is_flawed": false,
+            "note": "中性的技術現況說明。社群平台壓縮圖片常會洗掉 C2PA 標記，缺少標記本身不能直接拿來斷定真假。"
+          }
+        ]
+      },
+      "explanation": "2023 年 5 月一張 AI 生成的五角大廈爆炸假圖，靠著買了藍勾勾的冒牌 Bloomberg 帳號瘋傳，一度讓美股急跌，直到當地消防單位出面闢謠才穩下來。花錢就買得到的藍勾勾不代表媒體認證，碰到驚人快訊，直接開主流通訊社跟當地消防官網確認最快。",
+      "verification_steps": [
+        "點進發文帳號主頁核對帳號拼字、建立日期與官方網域連結，不只看藍勾勾圖示。",
+        "直接打開至少兩家主流通訊社（如美聯社、路透社）與當地消防或政府官方頻道交叉確認。",
+        "檢視貼文附帶的來源網址是否真連向官方網域，提防導向廣告或喊單頻道的假連結。"
+      ],
+      "grounded_in": {
+        "event": "2023 年 5 月五角大廈爆炸假圖事件：AI 生成圖經付費認證帳號瘋傳並引發短暫市場波動",
+        "url": "https://www.npr.org/2023/05/22/1177590231/fake-viral-images-of-an-explosion-at-the-pentagon-were-probably-created-by-ai",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "NPR 報導：瘋傳的五角大廈爆炸假圖研判由 AI 生成",
+          "url": "https://www.npr.org/2023/05/22/1177590231/fake-viral-images-of-an-explosion-at-the-pentagon-were-probably-created-by-ai",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Content Credentials 來源憑證官方網站",
+          "url": "https://contentcredentials.org/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s05",
+      "drill_type": "highlight-flag",
+      "audience": "general-workplace",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Digital Citizenship",
+        "AI Techniques and Applications"
+      ],
+      "title": "皺摺逼真的客戶晚餐收據",
+      "context": "同事送來一張皺摺與紙張反光都很像真的餐飲紙本收據照片，申請「Harbor Table Bistro」客戶晚餐現金墊付款 $168.40。你在帳務查核時先確認了兩項公開基準：(1) 當地餐飲營業稅率為 8%；(2) 當地商工稅籍編號固定為 8 位純數字，而 Harbor Table Bistro 登記於 214 Pier Street，正確稅籍編號是 54829104。",
+      "question": "點出這張收據查核卡裡 2 處在稅籍編號、日期或金額加總上明顯造假的欄位。",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2025 年 3 月生圖模型可產出擬真紙本收據實測報導。",
+        "format": "receipt-audit",
+        "header": "報帳收據欄位查核卡",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "商家抬頭：HARBOR TABLE BISTRO｜214 Pier Street, Suite B｜內用桌號 14",
+            "is_flawed": false,
+            "note": "商號名稱與街道門牌都與登記資料吻合。"
+          },
+          {
+            "id": "seg-2",
+            "text": "商家稅籍編號：5482-9X4Q｜開立時間：2025-02-30 19:42｜服務員：M. Chen",
+            "is_flawed": true,
+            "flaw_type": "invalid-tax-id-and-impossible-date",
+            "note": "純數字 8 碼稅籍欄竟混入英文字母（正確為 54829104），且開立日期 2025-02-30 是根本不存在的 2 月 30 日。"
+          },
+          {
+            "id": "seg-3",
+            "text": "餐點明細：香煎海鱸 2 份（每份 $34.00）= $68.00｜烤雞 2 份（每份 $26.00）= $52.00｜氣泡水 1 瓶 = $6.00",
+            "is_flawed": false,
+            "note": "各品項單價乘以數量的金額全部無誤（三項相加為 $126.00）。"
+          },
+          {
+            "id": "seg-4",
+            "text": "付款方式：現金結帳（CASH）｜用餐人數：4 位｜單據別：顧客收執聯",
+            "is_flawed": false,
+            "note": "一般餐飲收據常見資訊，也與同事送交的現金墊付申請一致。"
+          },
+          {
+            "id": "seg-5",
+            "text": "金額總計：小計 $142.00｜營業稅（8%）$26.40｜應付總計 $168.40",
+            "is_flawed": true,
+            "flaw_type": "broken-arithmetic",
+            "note": "算術兩處出錯：餐點明細加起來是 $126.00，不是 $142.00；按正確小計 $126.00 算 8% 營業稅是 $10.08（就算照錯誤小計 $142.00 算也只有 $11.36），絕不是 $26.40。"
+          }
+        ]
+      },
+      "explanation": "2025 年 3 月財務稽核實測發現，新一代生圖模型已經畫得出熱感紙顆粒、油漬跟摺痕，只靠肉眼抓修圖痕跡早就擋不住。真正能揪出假單據的還是基本核銷動作：自己重加小計與稅額、核對開立日期與商工稅籍編號，金額較高的現金報帳則搭配電子發票查驗或刷卡明細。",
+      "verification_steps": [
+        "每張報帳單據都自己重加明細小計與稅額，不直接照抄最底下的總計數字。",
+        "進官方商工或稅籍查詢頁核對商家編號格式、門牌與開立日期是否合理。",
+        "較高金額費用優先要求電子發票查驗連結、刷卡簽單或公司卡入帳明細對帳。"
+      ],
+      "grounded_in": {
+        "event": "TechCrunch（2025 年 3 月）：實測顯示新版生圖模型能產出擬真偽造紙本收據",
+        "url": "https://techcrunch.com/2025/03/31/chatgpts-new-image-generator-is-really-good-at-faking-receipts/",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "TechCrunch 報導：新一代生圖模型偽造紙本收據實測",
+          "url": "https://techcrunch.com/2025/03/31/chatgpts-new-image-generator-is-really-good-at-faking-receipts/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "美國國稅局（IRS）企業憑證保存官方指引",
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s06",
+      "drill_type": "highlight-flag",
+      "audience": "education-research",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Human-Centred Mindset",
+        "Ethics of AI"
+      ],
+      "title": "排版精美的生物預印本圖表",
+      "context": "你正在準備生物學專題報告，參考一篇剛上線的開放取用論文，主題是哺乳類幹細胞訊號傳導。圖二遠看就像教科書等級的精美向量圖，但你放大後把圖內文字與圖說整理成五欄逐一檢查。該路徑的標準生物名詞是 JAK-STAT pathway、cytoplasm（細胞質）與 nucleus（細胞核），且論文方法節寫明顯微拍攝單位為微米（μm）、培養觀察期為 72 小時。",
+      "question": "點出這張論文插圖查核卡裡 2 處出現合成錯字標註或與方法節自相矛盾的欄位。",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2024 年 Frontiers in Cell and Developmental Biology 撤回 AI 生成大鼠插圖論文案。",
+        "format": "report-excerpt",
+        "header": "論文圖二文字與圖說查核卡",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "圖內標註文字（由上而下）：「JAK-STAP pathwya」→「cytoblasmic ribo-ring」→「nulceus celldrom」。",
+            "is_flawed": true,
+            "flaw_type": "garbled-synthetic-labels",
+            "note": "乾淨的向量畫風底下藏著合成拼字亂碼與自造怪詞，與標準生物名詞（JAK-STAT pathway、cytoplasm、nucleus）嚴重不符。"
+          },
+          {
+            "id": "seg-2",
+            "text": "圖表標題：「Figure 2. 培養哺乳類幹細胞中 JAK-STAT 訊號傳導路徑階段概覽」，與論文摘要、內文及圖號編排一致。",
+            "is_flawed": false,
+            "note": "專有名詞拼寫正確，與論文研究主題相符。"
+          },
+          {
+            "id": "seg-3",
+            "text": "圖內比例尺與橫軸：比例尺標為「450 毫米（mm）」；時間軸刻度為「Day 0、Day 18、Day 42、Day 95」。",
+            "is_flawed": true,
+            "flaw_type": "unit-and-timeline-contradiction",
+            "note": "跟方法節寫的不符：細胞顯微攝影單位是微米（μm）不是 450 毫米（mm），而且 95 天時間軸跟 72 小時培養實驗對不上。"
+          },
+          {
+            "id": "seg-4",
+            "text": "方法節對照註記：研究團隊將培養哺乳類幹細胞於 0、24、48 與 72 小時以標準螢光顯微鏡拍攝，記錄微米級形態變化。",
+            "is_flawed": false,
+            "note": "如實對應論文方法節寫明的 72 小時實驗流程與取樣點。"
+          },
+          {
+            "id": "seg-5",
+            "text": "圖說授權註記：「本示意圖依 CC BY 4.0 創用 CC 姓名標示授權條款公開發布，提供同儕與讀者查閱檢視。」",
+            "is_flawed": false,
+            "note": "常見的開放取用授權說明，未夾帶解剖或實驗矛盾。"
+          }
+        ]
+      },
+      "explanation": "2024 年初，《Frontiers in Cell and Developmental Biology》曾刊出一篇過審論文，讀者把配圖放大一看，才發現整張大鼠構造圖塞滿拼字亂碼跟不存在的器官，期刊幾天內就緊急撤稿。就算文章上了正式期刊或預印本平台，引用插圖前還是要放大到 100%，把標註、比例尺跟時間軸逐項對過。",
+      "verification_steps": [
+        "把打算放進簡報的科學插圖放大到原尺寸，逐一檢查標註文字有沒有拼字錯亂或怪異解剖構造。",
+        "拿圖內的比例尺、座標單位與時間刻度，直接回頭核對論文方法節（Methods）。",
+        "引用剛上線的預印本或開放取用論文前，順手查 PubPeer 或 Retraction Watch 有沒有質疑與撤稿紀錄。"
+      ],
+      "grounded_in": {
+        "event": "Frontiers in Cell and Developmental Biology（2024）：撤回刊登離譜 AI 生成大鼠示意圖之論文",
+        "url": "https://www.frontiersin.org/journals/cell-and-developmental-biology/articles/10.3389/fcell.2023.1339390/full",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Frontiers 正式撤稿公告（10.3389/fcell.2024.1386861）",
+          "url": "https://www.frontiersin.org/journals/cell-and-developmental-biology/articles/10.3389/fcell.2024.1386861/full",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Retraction Watch 論文撤稿追蹤資料庫",
+          "url": "https://retractionwatch.com/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s07",
+      "drill_type": "scenario-triage",
+      "audience": "independent-agent",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Digital Citizenship",
+        "AI System Design"
+      ],
+      "title": "遠距工程師報到首日的身分異常",
+      "context": "你帶一支小型遠距開發團隊。一位剛錄取的後端約聘工程師技術面試對答如流，只是當時視訊畫質略微模糊。報到第一天還沒發正式金鑰前，IT 攔下三項異常：他的履歷大頭照與公開圖庫人像高度重疊、公司筆電寄出後被改送到外州住宅轉運點，首次單一登入（SSO）又來自與申報城市不符的住宅代理出口。",
+      "question": "還沒發放程式碼專案權限與雲端金鑰前，團隊第一步該怎麼處理？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自 2024 年 7 月資安公司 KnowBe4 公開假冒遠距 IT 人員滲透面試事件。",
+        "format": "summary",
+        "header": "IT 報到風控警報（約聘編號 #C-418）",
+        "excerpt": "1) 履歷大頭照疑以公開圖庫人像經合成微調而成。\n2) 公司筆電配送途中遭收件方改址至未驗證住宅轉運點。\n3) 首次 SSO 登入來源為消費型代理節點，與申報居住城市不符。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "再約十分鐘視訊口試請對方逐行講解面試程式，確認寫程式的確實是同一人。",
+          "is_correct": false,
+          "feedback": "有組織的假冒遠距應徵團隊本來就配有熟手工程師或流利替身，考得過技術口試不代表應徵身分是真的。"
+        },
+        {
+          "id": "b",
+          "text": "暫停發放所有權限並鎖定筆電，啟動實體證件、地址與薪資帳戶獨立身分查核。",
+          "is_correct": true,
+          "feedback": "第一時間凍結權限並鎖住硬體，能先把程式碼與機密守住，再由人資與資安透過獨立實體與金融管道重新確認身分。"
+        },
+        {
+          "id": "c",
+          "text": "先只給一週唯讀測試環境權限，同時請資安人員在背景觀察登入 IP 與提交紀錄。",
+          "is_correct": false,
+          "feedback": "測試環境裡常還留著內部架構、程式碼跟設定檔；身分還沒核清前放進任何權限都在替攻擊者開門。"
+        },
+        {
+          "id": "d",
+          "text": "寫信請這位約聘人員在今天下班前補傳一張更清晰的手持駕照自拍照供人資存查。",
+          "is_correct": false,
+          "feedback": "靜態手持證件自拍照很容易靠生圖與修圖拼出來，而且提早通知對方，反而讓對方有時間先動手改裝收到的公司筆電。"
+        }
+      ],
+      "explanation": "2024 年 7 月資安公司 KnowBe4 公開自身經歷：一名假冒遠距工程師拿 AI 微調過的圖庫大頭照通過四關視訊面試，直到公司寄出的筆電開機後觸發端點監控警報，才在幾分鐘內及時鎖機攔截。遠距招募不能只看技術口試表現，必須把實體收件地址查核、物流禁改址與獨立身分驗證綁在發權限之前。",
+      "verification_steps": [
+        "一旦發現證件、收件改址或端點異常，立刻暫停 SSO、專案程式碼與雲端權限發放。",
+        "遠端鎖定或清除已寄出筆電，日後寄送設備啟用禁轉址與本人憑證簽收。",
+        "改由合規的人資身分查核與薪資稅籍查驗確認本人，不靠電郵補傳靜態自拍結案。"
+      ],
+      "grounded_in": {
+        "event": "KnowBe4（2024 年 7 月）：公開假冒遠距 IT 工程師使用 AI 修圖照片試圖滲透招募流程事件",
+        "url": "https://blog.knowbe4.com/how-a-north-korean-fake-it-worker-tried-to-infiltrate-us",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "KnowBe4 官方事件公開說明：假冒遠距工程師滲透實錄",
+          "url": "https://blog.knowbe4.com/how-a-north-korean-fake-it-worker-tried-to-infiltrate-us",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "美國聯邦調查局網路犯罪投訴中心（FBI IC3）",
+          "url": "https://www.ic3.gov/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s08",
+      "drill_type": "scenario-triage",
+      "audience": "education-research",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "AI Techniques and Applications",
+        "Digital Citizenship"
+      ],
+      "title": "查無來源憑證的野火照片",
+      "context": "媒體識讀課堂上，一名學生把通訊群組轉傳來的震撼野火照片放進簡報。同學懷疑照片是合成的，這名學生便把圖檔丟進 Content Credentials（C2PA）檢視工具，畫面顯示「查無來源憑證」，他立刻向全班宣布這足以證明照片是真人相機拍的。",
+      "question": "面對全班，該怎麼正確說明「查無 Content Credentials」代表什麼意義？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自內容來源與真實性聯盟（C2PA）規格及社群平台中繼資料移除實務。",
+        "format": "summary",
+        "header": "Content Credentials（C2PA）檢視結果",
+        "excerpt": "檔案：wildfire_repost.jpg（720 x 540 px）\nContent Credentials 狀態：查無來源憑證。\n說明：此檔案未包含 C2PA 來源中繼資料清單。"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "這確實偏向真人實拍，因為目前主流 AI 生圖工具出圖時多半會強制寫入 C2PA 憑證。",
+          "is_correct": false,
+          "feedback": "許多生圖工具與開源模型並不會寫入 C2PA；就算原本有寫，只要經過社群轉傳或截圖，這層資料一樣會被清掉。"
+        },
+        {
+          "id": "b",
+          "text": "查無憑證代表有人刻意清掉檔案資訊來掩飾合成痕跡，應直接把這張圖判定為假照片。",
+          "is_correct": false,
+          "feedback": "絕大多數真實手機照片與社群二次轉傳圖檔同樣沒有 C2PA 憑證，不能把缺少標記直接當成造假證據。"
+        },
+        {
+          "id": "c",
+          "text": "說明少了憑證沒辦法證明實拍，也不等於造假，仍要靠反向搜圖跟一手報導查出處。",
+          "is_correct": true,
+          "feedback": "查無 C2PA 只代表檔案裡沒有可驗證的來源紀錄，要確認照片從哪裡來，還是得靠反向搜圖、原始報導或當地官方頻道。"
+        },
+        {
+          "id": "d",
+          "text": "改看解析度跟 EXIF 相機型號欄位，因為真實手機原圖就算經過轉傳也會保留 EXIF 資料。",
+          "is_correct": false,
+          "feedback": "通訊軟體與社群網站常會在壓縮時一併抹除 EXIF，而且有心人也能輕易替合成圖偽造假的相機 EXIF 欄位。"
+        }
+      ],
+      "explanation": "Content Credentials（C2PA）就像貼在包裹上的防拆封條：封條還在、簽章也有效時，看得出照片是哪款相機或工具拍的、改過什麼；但只要圖片經過通訊軟體壓縮或被人截圖重存，封條就會跟著不見。看不到封條不代表圖是真的，也不代表是假的，只能換用外部來源繼續查。",
+      "verification_steps": [
+        "收到附有來源憑證的影像時，可用官方檢視工具（https://contentcredentials.org/verify）讀取編輯與簽章紀錄。",
+        "看到「查無來源憑證」先當成出處未明，不直接推論是真人實拍或 AI 偽造。",
+        "改用反向以圖搜圖並比對當地防災單位或主流新聞媒體的同期畫面，找出最早發布出處。"
+      ],
+      "grounded_in": {
+        "event": "內容來源與真實性聯盟（C2PA）：Content Credentials 規格與中繼資料移除限制",
+        "url": "https://contentcredentials.org/",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Content Credentials 官方網站",
+          "url": "https://contentcredentials.org/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "內容來源與真實性聯盟（C2PA）官方網站",
+          "url": "https://c2pa.org/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Content Credentials 線上驗證工具",
+          "url": "https://contentcredentials.org/verify",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s09",
+      "drill_type": "highlight-flag",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Digital Citizenship"
+      ],
+      "title": "35 分鐘內灌進 380 則五星好評",
+      "context": "你在網購平台比較一台沒聽過的平價桌上型空氣清淨機（型號 AP-12，售價 $79）。官方規格表寫明它採乾式機械 HEPA 加活性碳濾網、實體按鍵操作：沒有水箱、沒有加濕噴霧功能，也不支援 Wi-Fi 或手機 App。拉開評論時間軸一看，10 月 14 日凌晨 02:10 到 02:45（UTC）短短 35 分鐘內，突然暴增了 380 則五星好評。",
+      "question": "點出這五則商品評論裡 3 則套模板照抄、凌晨集中灌五星或讚美不存在功能的異常評論。",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自美國 FTC（2024 年 8 月）禁止虛假與 AI 生成商品評論最終規則。",
+        "format": "review-batch",
+        "header": "商品買家評論抽樣（AP-12 空氣清淨機）",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "2025-09-28 19:14 UTC｜5 顆星｜「放小臥室開低速滿安靜的，實體按鍵摸黑也好按，換上乾式 HEPA 濾網跑了一週，早上起來打噴嚏明顯少很多。」",
+            "is_flawed": false,
+            "note": "發表於暴增時段之外的五星好評，提到具體房間使用感受與實體按鍵、乾式濾網細節，與 AP-12 規格吻合。"
+          },
+          {
+            "id": "seg-2",
+            "text": "2025-10-14 02:14 UTC｜5 顆星｜「這款卓越升級真正提升了我的日常居家健康體驗，工藝表現傑出、每個房間瞬間充滿清新空氣，毫不猶豫給滿分五星。」",
+            "is_flawed": true,
+            "flaw_type": "burst-template-echo",
+            "note": "落在凌晨 35 分鐘暴增時段內，全是空泛讚美，且整段句型與第五則評論幾乎逐字雷同。"
+          },
+          {
+            "id": "seg-3",
+            "text": "2025-10-06 11:42 UTC｜3 顆星｜「煎魚後開中速大概二十分鐘油煙味會淡很多，但原廠替換濾網一顆要 $24，而且藍色電源燈晚上有點刺眼。」",
+            "is_flawed": false,
+            "note": "發文時間正常，舉出濾網耗材費與指示燈亮度等真實使用體驗，符合乾式 HEPA 加活性碳機型特性。"
+          },
+          {
+            "id": "seg-4",
+            "text": "2025-10-02 16:28 UTC｜4 顆星｜「睡前幫水箱加水滿順手，手機 App 也能追蹤室內濕度變化，只是加濕噴嘴每週得擦一下比較不卡水垢。」",
+            "is_flawed": true,
+            "flaw_type": "wrong-product-feature",
+            "note": "雖然時間與四星評分看似正常，卻大談 AP-12 根本沒有的水箱、噴嘴與手機 App，明顯是挪用別款商品或錯置的假評論。"
+          },
+          {
+            "id": "seg-5",
+            "text": "2025-10-14 02:15 UTC｜5 顆星｜「這款卓越升級真正提升了我的日常家庭健康體驗，工藝表現傑出、每個房間瞬間充滿清新空氣，毫不猶豫給滿分五星。」",
+            "is_flawed": true,
+            "flaw_type": "burst-template-echo",
+            "note": "與第二則只差一分鐘、同樣落在凌晨暴增時段，整段模板只換了兩個字，是典型的批次洗評價。"
+          }
+        ]
+      },
+      "explanation": "文句通順、沒有錯字已經不能代表評論來自真人買家。美國 FTC 在 2024 年 8 月正式發布新規，禁止販售與散布假造及 AI 生成的消費評論，就是因為批次灌五星很容易把冷門商品的均分拉高。網購比價時別只看總星等，切到「最新評論」看時間分布與重複句型，再對照規格表就能抓出異常洗評價。",
+      "verification_steps": [
+        "把評論排序切到「由新到舊」，觀察有沒有短時間集中湧入的五星暴增潮。",
+        "優先讀三星與四星評論，真人買家通常會寫到具體尺寸、缺點與耗材價格。",
+        "把好評裡提到的功能對照商品規格表，抓出混用別款商品評價或亂套規格的假評論。"
+      ],
+      "grounded_in": {
+        "event": "美國 FTC 最終規則（2024 年 8 月）：正式禁止虛假與 AI 生成之消費者評論與見證",
+        "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "FTC 新聞稿：正式禁止虛假與 AI 生成消費評論最終規則（2024 年 8 月）",
+          "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "FTC 企業指引：消費評論與見證規範問答集",
+          "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s10",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Digital Citizenship"
+      ],
+      "title": "社群名人代言的「AI 財富帶單群」廣告",
+      "context": "退休的叔叔轉傳一則社群動態牆上的贊助影片廣告給你。畫面裡是一位家喻戶曉的科技企業家，用熟悉的嗓音邀請大家在今晚截止前加入免費的「AI 選股私密群組」。叔叔覺得能通過平台廣告審查應該不會是冒牌貨，而且在手機螢幕上看嘴型也滿自然的。",
+      "question": "碰到這則名人投資廣告，該怎麼驗證並提醒叔叔？",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "改編自美國證交會（SEC）與 FBI IC3 針對 AI 冒名名人投資詐騙的公開警示。",
+        "format": "social-post",
+        "header": "社群動態牆贊助影片廣告",
+        "excerpt": "贊助商：「Global Wealth Insights 24」｜影片文案：「這套私藏 AI 選股工具限時開放給前 200 位退休族免費領取，點下方連結馬上進專屬 LINE／WhatsApp 帶單群！」"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "先點進去觀摩群組對話紀錄，只要先不匯款也不給個資，就能看出是不是真的。",
+          "is_correct": false,
+          "feedback": "導流進去的私密投資群裡幾乎全是同夥暗樁，天天貼假對帳單和獲利截圖，專門在幾天內慢慢瓦解戒心。"
+        },
+        {
+          "id": "b",
+          "text": "直接去那位企業家的官方網站核對；平台付費廣告不代表名人真的有背書。",
+          "is_correct": true,
+          "feedback": "付費投放廣告不等於名人本人背書，跳出廣告直接查當事人官網或正式聲明，馬上就能確認是不是冒名。"
+        },
+        {
+          "id": "c",
+          "text": "改用大螢幕電腦放慢重播廣告，只要嘴型跟聲音都對得上，就代表不是合成影片。",
+          "is_correct": false,
+          "feedback": "現在的對嘴合成技術拿真實專訪片段改配音後嘴型一樣很順，畫面流暢早已不能證明本尊講過這些話。"
+        },
+        {
+          "id": "d",
+          "text": "滑一下這則廣告底下的留言區，看看有沒有其他退休族回報真的有領到獲利出金。",
+          "is_correct": false,
+          "feedback": "詐騙投放帳號會自己用假帳號在廣告底下刷滿「真的賺到」的假見證，同時刪除真人留下的提醒留言。"
+        }
+      ],
+      "explanation": "詐騙集團常截取公眾人物的電視專訪畫面，套上複製聲音與對嘴合成，再靠免洗粉專付費買廣告推播。社群平台的自動廣告審查常漏抓這類冒名影片，一旦把人導進封閉的通訊軟體群組，外人就更難提醒。遇到名人推銷免費選股或 AI 帶單群，跳出廣告去查當事人官網與主管機關合法業者名單。",
+      "verification_steps": [
+        "點開廣告主粉專檢查名稱、成立時間與廣告檔案庫，別把「贊助廣告」當成官方認證。",
+        "另開瀏覽器搜尋該名人的官方網站或已認證主帳號，確認對方是否曾公開澄清冒名廣告。",
+        "凡是催促限時加入私密 LINE、WhatsApp 或 Telegram 投資帶單群的廣告，直接略過並向平台檢舉。"
+      ],
+      "grounded_in": {
+        "event": "美國證交會 Investor.gov 投資人警報（2024 年 1 月）：AI 與投資詐騙",
+        "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/artificial-intelligence-ai-and-investment-fraud-investor-alert",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "美國證交會 Investor.gov 投資人警報（2024 年 1 月）：AI 與投資詐騙",
+          "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/artificial-intelligence-ai-and-investment-fraud-investor-alert",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "FBI IC3 公開警訊（2024 年 12 月）：利用生成式 AI 進行金融詐騙",
+          "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "美國 FTC 詐騙通報入口（ReportFraud）",
+          "url": "https://reportfraud.ftc.gov/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    }
+  ]
+}

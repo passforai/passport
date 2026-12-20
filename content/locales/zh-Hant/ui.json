@@ -1,0 +1,46 @@
+{
+  "locale": "zh-Hant",
+  "brand": {
+    "name": "PassForAI 通行護照",
+    "organization": "PassForAI 基金會",
+    "tagline": "改編自公開案例的 AI 查證練習與查核清單。",
+    "self_assessment_notice": "作答進度只保存在這台裝置的瀏覽器，免登入、不收個人資料，也不具正式學分或學位效力。"
+  },
+  "nav": {
+    "modules": "練習單元",
+    "my_passport": "我的護照",
+    "checklists": "查核清單",
+    "offline_kit": "離線教材包",
+    "main_site": "回到 passforai.org"
+  },
+  "hero": {
+    "headline": "從公開案例練 AI 查核",
+    "summary": "收錄六個單元、六十道改編自公開事故與研究的練習題。每個單元附三分鐘導讀、互動練習與可列印查核清單，免登入，進度只存在你的瀏覽器裡。",
+    "primary_cta": "從單元 01 開始",
+    "secondary_cta": "查看我的護照"
+  },
+  "passport": {
+    "title": "我的護照",
+    "export_json": "匯出進度（JSON）",
+    "import_json": "匯入進度",
+    "print_record": "列印紀錄與查核清單",
+    "reset_progress": "清除本機進度",
+    "offline_storage_fallback": "目前的離線開啟模式限制了瀏覽器本機儲存，關閉分頁前請點選「匯出進度」備份印章紀錄。"
+  },
+  "drill": {
+    "submit": "檢查答案",
+    "next": "下一題",
+    "retry": "重新作答",
+    "show_steps": "查證步驟",
+    "grounded_in_label": "案例出處",
+    "references_label": "查證工具與參考資料",
+    "source_observed": "取自實測模型輸出紀錄",
+    "source_illustrated": "依公開案例改編"
+  },
+  "footer": {
+    "license_note": "程式碼採 MIT 授權；教材與資料集採 CC BY 4.0 授權。版權屬 PassForAI Foundation。",
+    "privacy_note": "免登入、本站不讀寫 Cookie，作答進度只存在你的瀏覽器裡。",
+    "github_label": "GitHub 開放原始碼",
+    "zenodo_label": "CERN Zenodo 永久封存"
+  }
+}

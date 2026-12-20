@@ -1,0 +1,128 @@
+---
+import PassportLayout from '../layouts/PassportLayout.astro';
+import { loadModules, loadUi, localePrefix, type Locale } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = loadUi(locale);
+const modules = loadModules(locale);
+const prefix = localePrefix(locale);
+const isZh = locale === 'zh-Hant';
+
+const fullMarkdown = modules
+  .map(
+    (m, i) =>
+      `## ${String(i + 1).padStart(2, '0')}. ${m.checklist.title}\n\n${m.checklist.intro}\n\n${m.checklist.items
+        .map((it) => `- [ ] **${it.action}**${isZh ? '：' : ': '}${it.why}`)
+        .join('\n')}`
+  )
+  .join('\n\n');
+---
+
+<PassportLayout
+  locale={locale}
+  pageTitle={ui.nav.checklists}
+  description={isZh ? '六個單元的查核清單，可直接列印或複製成 Markdown。' : 'Six printable AI verification checklists ready for reference or classroom handouts.'}
+  activeNav="checklists"
+  canonicalPath={`${prefix}/checklists/`}
+  altPath={isZh ? '/passport/checklists/' : '/passport/zh/checklists/'}
+  accent="amber"
+>
+  <section class="masthead">
+    <div class="shell masthead-grid">
+      <div>
+        <div class="masthead-title-wrap">
+          <span class="section-dot" aria-hidden="true"></span>
+          <h1 id="main-heading" tabindex="-1">
+            {isZh ? '查核清單' : 'Verification Checklists'}
+          </h1>
+        </div>
+      </div>
+      <div class="masthead-side">
+        <p class="masthead-lead">
+          {isZh
+            ? '六個單元的查核步驟集中整理在這一頁，方便列印、放進團隊流程或課堂發放。內容採 CC BY 4.0 授權，可自由改寫與轉載。'
+            : 'All six module checklists gathered on one print-ready page for teams, classrooms, and personal reference under CC BY 4.0.'}
+        </p>
+        <div class="action-row no-print">
+          <button type="button" class="btn-primary" id="btn-print-all">
+            {isZh ? '列印全部清單' : 'Print all checklists'}
+          </button>
+          <button type="button" class="btn-secondary" id="btn-copy-all">
+            {isZh ? '複製完整 Markdown' : 'Copy all as Markdown'}
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell" style="padding-block: clamp(28px, 4vw, 48px);">
+    <nav class="no-print" aria-label={isZh ? '快速跳轉模組清單' : 'Jump to checklist'} style="display: flex; flex-wrap: wrap; gap: 10px 18px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); margin-bottom: 32px; font-size: 0.9rem;">
+      {modules.map((mod, idx) => (
+        <a href={`#cl-${mod.id}`}>
+          {String(idx + 1).padStart(2, '0')} · {mod.title}
+        </a>
+      ))}
+    </nav>
+
+    <div style="display: flex; flex-direction: column; gap: 44px;">
+      {modules.map((mod, idx) => (
+        <section id={`cl-${mod.id}`} data-accent={mod.stamp.accent_token} style="break-inside: avoid;">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: baseline; gap: 10px;">
+              <span class="section-dot" aria-hidden="true"></span>
+              <h2 style="font-size: clamp(1.25rem, 2vw, 1.55rem);">
+                {String(idx + 1).padStart(2, '0')} · {mod.checklist.title}
+              </h2>
+            </div>
+            <a class="no-print" href={`${prefix}/modules/${mod.slug}/`} style="font-size: 0.88rem; color: var(--ink-2);">
+              {isZh ? '進入單元練習' : 'Open module drills'}
+            </a>
+          </div>
+          <p style="color: var(--ink-2); margin-top: 8px; max-width: 72ch;">
+            {mod.checklist.intro}
+          </p>
+
+          <ul class="checklist-items" role="list">
+            {mod.checklist.items.map((item) => (
+              <li class="checklist-item">
+                <span class="check-box" aria-hidden="true"></span>
+                <div>
+                  <div class="checklist-action">{item.action}</div>
+                  <div class="checklist-why">{item.why}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <script define:vars={{ fullMarkdown, isZh }}>
+    window.__PFA_ALL_CHECKLISTS__ = { fullMarkdown, isZh };
+  </script>
+  <script>
+    import { announcePolite } from '../lib/passport-client';
+
+    const cfg = (window as unknown as { __PFA_ALL_CHECKLISTS__?: { fullMarkdown: string; isZh: boolean } }).__PFA_ALL_CHECKLISTS__;
+    document.getElementById('btn-print-all')?.addEventListener('click', () => window.print());
+    const copyBtn = document.getElementById('btn-copy-all');
+    copyBtn?.addEventListener('click', async () => {
+      if (!cfg) return;
+      try {
+        await navigator.clipboard.writeText(cfg.fullMarkdown);
+        const orig = copyBtn.textContent;
+        const doneMsg = cfg.isZh ? '已複製六份清單' : 'Copied all checklists';
+        copyBtn.textContent = doneMsg;
+        announcePolite(doneMsg);
+        window.setTimeout(() => { copyBtn.textContent = orig; }, 2000);
+      } catch {
+        // clipboard unavailable
+      }
+    });
+  </script>
+</PassportLayout>

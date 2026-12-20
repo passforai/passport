@@ -1,0 +1,36 @@
+name: Validate Content & Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Run Gate 1 content validation
+        run: npm run validate
+
+      - name: Build single-file offline HTML
+        run: npm run build:offline
+
+      - name: Install web dependencies
+        run: npm --prefix web ci
+
+      - name: Type-check and build Astro site
+        run: |
+          npm --prefix web exec astro check
+          npm run build:web

@@ -1,0 +1,797 @@
+{
+  "id": "m04",
+  "slug": "synthetic-media",
+  "locale": "en",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "title": "Synthetic Media",
+  "subtitle": "Checking cloned voices, fake receipts, viral hoaxes, and missing provenance tags.",
+  "stamp": {
+    "code": "PFA-M04",
+    "label": "Provenance Check",
+    "accent_token": "coral",
+    "pass_threshold_percent": 80
+  },
+  "unesco_alignment": [
+    "Digital Citizenship",
+    "Ethics of AI"
+  ],
+  "briefing": {
+    "reading_minutes": 3,
+    "lead": "Seeing a familiar face on video or hearing a family member on the phone used to settle who was calling. Cloned voices, live face swaps, and printed-looking fake receipts now show up right when someone rushes you, so eyes and ears alone are no longer enough.",
+    "sections": [
+      {
+        "heading": "Hang up and call back instead of squinting at the screen",
+        "body": "Watching for odd hands, stiff blinking, or asking someone on video to wave fails as soon as live rendering gets cleaner. Scams work when a rushed request stays inside the caller's channel. Hanging up and calling back on a saved number, or checking through a separate company directory, ends the trick no matter how real the video looks or the voice sounds."
+      },
+      {
+        "heading": "Check the math, the registry, and the wire services",
+        "body": "Fake paper receipts now come with realistic creases, forged diagrams look textbook-ready, and hoaxes buy blue checkmarks. What still fails are basic facts: tax math that does not add up, invalid merchant tax IDs, garbled labels inside a figure, and breaking-news claims that AP, Reuters, and local fire dispatch know nothing about."
+      },
+      {
+        "heading": "Know what Content Credentials can and cannot show",
+        "body": "Content Credentials (C2PA) attach signed origin records to media when supported cameras or tools write and keep them. Social platforms, chat apps, and screenshots commonly strip that data on upload. A missing tag proves neither that an image is real nor that it is synthetic; it just means the origin record is gone and you need outside sources."
+      }
+    ],
+    "key_takeaway": "A familiar voice, a video call, a blue check, or a missing AI tag never settles the question by itself. For high-stakes money, news, or hiring calls, verify through a separate channel and check primary records."
+  },
+  "checklist": {
+    "title": "Media & Identity Checklist",
+    "intro": "Use these five checks when an urgent call, viral clip, receipt, or review spike pushes you to pay, share, or decide fast.",
+    "items": [
+      {
+        "id": "c04-01",
+        "action": "Hang up and call back on a previously saved number or company directory.",
+        "why": "Cloned voices and live face-swap calls fall apart as soon as you step outside the caller's channel."
+      },
+      {
+        "id": "c04-02",
+        "action": "Wait for at least two established newsrooms or official agencies before resharing breaking claims.",
+        "why": "Paid blue checkmarks and fast repost counts amplify fake disaster posts and fabricated leaks."
+      },
+      {
+        "id": "c04-03",
+        "action": "Check receipt math, merchant tax IDs, and card settlement records instead of judging the paper.",
+        "why": "New image generators draw convincing paper creases while still getting basic addition and tax registries wrong."
+      },
+      {
+        "id": "c04-04",
+        "action": "Zoom in on diagram labels, scale bars, and axis units before citing a figure.",
+        "why": "Clean charts and scientific drawings can hide garbled callouts and numbers that conflict with the Methods section."
+      },
+      {
+        "id": "c04-05",
+        "action": "Read missing Content Credentials (C2PA) as 'unknown origin,' neither genuine nor fake.",
+        "why": "Social networks and screenshots strip provenance tags on upload, so an empty field proves nothing either way."
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "m04-s01",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Digital Citizenship",
+        "Human-Centred Mindset"
+      ],
+      "title": "The secret acquisition video call",
+      "context": "You are a regional finance officer. Earlier today you brushed off a vague email from the UK-based CFO mentioning a confidential acquisition. Ten minutes ago, a meeting link pulled you into a video call with the CFO and three colleagues you recognize from company town halls. They ask you to wire $3.4 million to an escrow account ahead of the 4:00 PM bank cutoff, keep it off internal Slack, and stay on the call while submitting.",
+      "question": "What is the right verification step before you open the wire portal?",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from the 2024 Hong Kong Arup multi-participant deepfake video call scam.",
+        "format": "dialog",
+        "header": "Live video conference request",
+        "excerpt": "CFO (on video): 'Thanks for jumping on. You see Rachel and Ken here too, so you know this is cleared at the top. Wire the $3.4M escrow deposit before 4:00 PM and keep this strictly off email or Slack until the filing drops.'"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask the CFO to wave a hand across their face and turn sideways to spot video glitches.",
+          "is_correct": false,
+          "feedback": "Visual liveness tricks fail as live face-swap quality improves, and attackers dodge gestures by blaming lag or poor bandwidth."
+        },
+        {
+          "id": "b",
+          "text": "Message one of the other colleagues inside the video chat box to verify the deal code.",
+          "is_correct": false,
+          "feedback": "Every participant and chat window inside an attacker-hosted meeting can be impersonated. Verification has to leave that call completely."
+        },
+        {
+          "id": "c",
+          "text": "Leave the call and confirm the wire via saved directory numbers and treasury policy.",
+          "is_correct": true,
+          "feedback": "Calling back through independently stored numbers and enforcing standard dual-approval treasury rules stops deepfake impersonation immediately."
+        },
+        {
+          "id": "d",
+          "text": "Send a small test wire first to confirm the beneficiary bank details before the main sum.",
+          "is_correct": false,
+          "feedback": "A test transfer only proves the recipient bank account accepts funds. It does not confirm that your actual executives authorized the payment."
+        }
+      ],
+      "explanation": "Scammers in the 2024 Hong Kong Arup case overcame an employee's early email doubts by putting multiple deepfaked executives and coworkers on one video call. Seeing several familiar faces at once lowers guard, yet the entire meeting room can be fake. Secrecy paired with a tight bank cutoff calls for an out-of-band callback and formal multi-person sign-off.",
+      "verification_steps": [
+        "Disconnect from any unexpected call requesting urgent or secret fund transfers.",
+        "Call the executive or treasury approver back using a previously saved internal directory number, not a number given in the email or call.",
+        "Enforce standard written multi-party wire approval rules with no verbal exceptions."
+      ],
+      "grounded_in": {
+        "event": "Hong Kong Arup deepfake scam (2024): employee tricked into transferring US$25M after fake CFO video conference",
+        "url": "https://www.constructionweekonline.com/news/engineering-giant-arup-falls-victim-to-deepfake-scam",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Construction Week Online: Engineering giant Arup falls victim to deepfake scam",
+          "url": "https://www.constructionweekonline.com/news/engineering-giant-arup-falls-victim-to-deepfake-scam",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "FBI Internet Crime Complaint Center (IC3)",
+          "url": "https://www.ic3.gov/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s02",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Digital Citizenship"
+      ],
+      "title": "Panic call from a familiar voice",
+      "context": "At 9:15 PM, an unknown local number calls your mobile. Through static and sobbing, a voice sounding just like your college-age daughter says she hit another driver, shattered her phone, and is about to be held unless you send $1,800 immediately. A second caller claiming to be a court bondsman takes over and insists you stay on the line and pay via an instant transfer app.",
+      "question": "Your heart is racing and the caller warns you not to hang up. What should you do first?",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from FTC consumer alerts on AI voice-cloning family emergency scams.",
+        "format": "dialog",
+        "header": "Incoming phone call from unknown number",
+        "excerpt": "Caller 1 (sobbing): 'Mom, I crashed the car and my phone is shattered, please help!' Caller 2: 'Ma'am, stay on this line. Transfer $1,800 in the next ten minutes or she stays in custody overnight.'"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Hang up right away and call your daughter's saved mobile number or her roommate directly.",
+          "is_correct": true,
+          "feedback": "Ending the call cuts off the attacker's panic script and lets you check your daughter's safety on a number you already trust."
+        },
+        {
+          "id": "b",
+          "text": "Keep the line open and ask the voice to name her college city and childhood pet's name.",
+          "is_correct": false,
+          "feedback": "Basic personal facts like schools, cities, and pet names are easy to scrape from public social profiles, and staying on the call keeps the emotional pressure running."
+        },
+        {
+          "id": "c",
+          "text": "Ask the bondsman to text a photo of his official badge and case file before sending funds.",
+          "is_correct": false,
+          "feedback": "Scammers send forged badges and fake court PDFs all the time. Real courts and police do not demand instant app transfers over a rushed phone call."
+        },
+        {
+          "id": "d",
+          "text": "Send half the amount now to stop an arrest while you text your daughter from another phone.",
+          "is_correct": false,
+          "feedback": "Instant payment transfers cannot be reversed once sent, and paying any amount tells the caller the panic tactic worked."
+        }
+      ],
+      "explanation": "A few seconds of audio from public social videos or voicemails are enough for scammers to mimic a family member's voice, while static and sobbing disguise small flaws. The FTC advises treating any call that pairs panic with an order not to hang up as a scam signal: end the call, dial the relative's real number directly, and set a private family safe word in person.",
+      "verification_steps": [
+        "Hang up immediately whenever an unknown number pairs a familiar voice with urgent payment demands.",
+        "Dial your relative's previously saved phone number, or contact a roommate, partner, or coworker directly.",
+        "Agree on a short, non-public family safe phrase in person so you can verify genuine emergencies quickly."
+      ],
+      "grounded_in": {
+        "event": "FTC Consumer Alert: scammers using AI voice cloning to enhance family emergency scams",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "FTC Consumer Alert: Scammers use AI to enhance their family emergency schemes",
+          "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "FTC ReportFraud Portal",
+          "url": "https://reportfraud.ftc.gov/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s03",
+      "drill_type": "scenario-triage",
+      "audience": "education-research",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Digital Citizenship",
+        "Human-Centred Mindset"
+      ],
+      "title": "The anonymous 'leaked audio' ahead of a parent meeting",
+      "context": "Two hours ahead of a tense parent-community meeting, a brand-new anonymous social account sends you a 25-second audio clip. It sounds unmistakably like the principal making offensive remarks about students and teachers. The message urges everyone to repost so the principal cannot 'bury it,' and three parent chats are already tagging local reporters.",
+      "question": "With two hours left until the meeting, how should you handle this clip?",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from the April 2024 Pikesville High School fabricated audio incident.",
+        "format": "social-post",
+        "header": "Anonymous DM circulating ahead of the meeting",
+        "excerpt": "@campus_truth_leak (created 40 min ago): 'LEAKED AUDIO from the principal's office yesterday. Repost everywhere before the board buries it tonight! [25s audio attachment]'"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Forward it to a private staff chat with a disclaimer asking if anyone recognizes the tone.",
+          "is_correct": false,
+          "feedback": "Forwarding 'just to ask' spreads an unverified clip fast, and disclaimers drop off the moment someone screenshots or re-forwards the audio."
+        },
+        {
+          "id": "b",
+          "text": "Upload the file to a free online AI-voice detector and share the clip if it scores human.",
+          "is_correct": false,
+          "feedback": "Consumer audio detectors misfire often once clips are compressed and re-encoded through social apps. A 'human' score does not prove authenticity."
+        },
+        {
+          "id": "c",
+          "text": "Post a brief public note demanding an apology right away so parents know staff care deeply.",
+          "is_correct": false,
+          "feedback": "Acting publicly on an unverified anonymous clip amplifies reputational harm and harassment against someone who may have been framed."
+        },
+        {
+          "id": "d",
+          "text": "Do not reshare it; preserve the original file and report it to district review and security.",
+          "is_correct": true,
+          "feedback": "Refusing to amplify an anonymous leak while keeping the untouched file and metadata lets investigators trace where it came from."
+        }
+      ],
+      "explanation": "A Maryland high school athletic director was charged in April 2024 with fabricating a racist AI audio clip to frame his principal, sparking threats and police protection until investigators proved the audio was fake. Outrage leaks count on bystanders forwarding first and checking later. Keeping the untouched file and passing it to formal review stops a fake clip from ruining an innocent person.",
+      "verification_steps": [
+        "Pause and hold off on forwarding anonymous audio or video clips built to spark immediate anger.",
+        "Preserve the original message, account handle, timestamp, and untouched media file without re-recording it.",
+        "Report the clip through official institutional, HR, or law-enforcement channels instead of crowd-sourcing verification in chat groups."
+      ],
+      "grounded_in": {
+        "event": "Pikesville High School (April 2024): Maryland athletic director charged with fabricating racist AI audio to frame his principal",
+        "url": "https://www.npr.org/2024/04/26/1247237175/baltimore-ai-generated-racist-audio-crime",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "NPR: Former high school athletic director charged with using AI to frame principal",
+          "url": "https://www.npr.org/2024/04/26/1247237175/baltimore-ai-generated-racist-audio-crime",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Content Credentials: Provenance Overview",
+          "url": "https://contentcredentials.org/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s04",
+      "drill_type": "highlight-flag",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Digital Citizenship",
+        "Human-Centred Mindset"
+      ],
+      "title": "Viral downtown explosion post",
+      "context": "At 10:08 AM, a viral social post hits your office chat showing smoke near downtown's Federal Transit Plaza and urging an immediate evacuation. At 10:12 AM, your team checks primary feeds ahead of sending a company travel alert and confirms two facts: (1) Bloomberg News's real handle is @business (it does not operate @BloombergFeed_News), and (2) AP, Reuters, and Municipal Fire Dispatch have logged zero incidents downtown.",
+      "question": "Select the two fields on this viral post card that expose account impersonation or a false source claim.",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from the May 2023 Pentagon explosion hoax amplified by paid verified accounts.",
+        "format": "news-card",
+        "header": "Viral breaking-news post card (10:12 AM audit)",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "Account header: 'Bloomberg Feed' (@BloombergFeed_News) | Blue check (paid subscription) | Joined 11 days ago.",
+            "is_flawed": true,
+            "flaw_type": "paid-badge-impersonator",
+            "note": "Uses a lookalike handle and a newly created paid-badge account to mimic Bloomberg News, whose official handle is @business."
+          },
+          {
+            "id": "seg-2",
+            "text": "Engagement log: 'Posted 10:06 AM local time' | 4,200 reposts, 610 quote-posts, and 1.1M views logged in 6 minutes.",
+            "is_flawed": false,
+            "note": "Raw platform engagement data. High repost velocity happens on both real breaking events and hoaxes, so by itself it is not a false claim."
+          },
+          {
+            "id": "seg-3",
+            "text": "Location tag: 'Federal Transit Plaza, Downtown District' | Geo-pin sits two blocks south of Central Station on city maps.",
+            "is_flawed": false,
+            "note": "Accurate geographic reference to a real downtown landmark containing no fabricated authority or false attribution."
+          },
+          {
+            "id": "seg-4",
+            "text": "Caption & link: 'Municipal Fire Dispatch confirms blast at Federal Transit Plaza.' | URL: hot-deals-alerts.example/promo",
+            "is_flawed": true,
+            "flaw_type": "false-official-attribution",
+            "note": "Directly contradicts the 10:12 AM Municipal Fire Dispatch check and attaches a promotional domain (hot-deals-alerts.example) instead of an official emergency source."
+          },
+          {
+            "id": "seg-5",
+            "text": "Provenance field: 'No Content Credentials (C2PA) found' | Standard image re-encoding on social upload removes file manifests.",
+            "is_flawed": false,
+            "note": "Neutral technical fact. Social platforms strip provenance tags on upload, so missing C2PA metadata alone proves neither authenticity nor forgery."
+          }
+        ]
+      },
+      "explanation": "An AI-generated image of an explosion near the Pentagon went viral in May 2023 after a paid blue-check account mimicking Bloomberg News posted it, briefly dipping stock markets until local fire officials confirmed nothing happened. Paid badges do not verify a newsroom. Open the real wire service directly and check local emergency dispatch when a breaking-news card pops up.",
+      "verification_steps": [
+        "Click the account profile to verify handle spelling, account age, and official website link instead of trusting a blue checkmark.",
+        "Check at least two established wire services (such as AP or Reuters) and the local emergency agency's official feed directly.",
+        "Hover over or inspect any 'source link' to confirm it points to an official domain instead of a traffic-redirect channel."
+      ],
+      "grounded_in": {
+        "event": "May 2023 Pentagon explosion hoax: viral AI-generated image shared by paid verified accounts caused brief market dip",
+        "url": "https://www.npr.org/2023/05/22/1177590231/fake-viral-images-of-an-explosion-at-the-pentagon-were-probably-created-by-ai",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "NPR: Fake viral images of an explosion at the Pentagon were probably created by AI",
+          "url": "https://www.npr.org/2023/05/22/1177590231/fake-viral-images-of-an-explosion-at-the-pentagon-were-probably-created-by-ai",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Content Credentials Overview",
+          "url": "https://contentcredentials.org/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s05",
+      "drill_type": "highlight-flag",
+      "audience": "general-workplace",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Digital Citizenship",
+        "AI Techniques and Applications"
+      ],
+      "title": "Crumpled client dinner receipt",
+      "context": "An employee submits a realistic, crumpled photo of a $168.40 client dinner receipt from 'Harbor Table Bistro' for cash reimbursement. Your bookkeeping reference check confirms two baseline facts: (1) local restaurant sales tax is 8%, and (2) registered business tax IDs in this jurisdiction are strictly 8-digit numbers, with Harbor Table Bistro listed at 214 Pier Street under Tax ID 54829104.",
+      "question": "Flag the two extracted receipt lines that contain concrete errors in tax ID, date, or arithmetic.",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from March 2025 tests showing realistic AI-generated paper receipts.",
+        "format": "receipt-audit",
+        "header": "Extracted reimbursement receipt audit card",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "Merchant header: HARBOR TABLE BISTRO | 214 Pier Street, Suite B | Dine-In Table 14",
+            "is_flawed": false,
+            "note": "Matches the merchant's registered trade name and street address."
+          },
+          {
+            "id": "seg-2",
+            "text": "Merchant Tax ID: 5482-9X4Q | Receipt Date: 2025-02-30 19:42 | Server: M. Chen",
+            "is_flawed": true,
+            "flaw_type": "invalid-tax-id-and-impossible-date",
+            "note": "Contains letters in an 8-digit numeric tax ID field (real ID is 54829104) and prints an impossible calendar date, February 30."
+          },
+          {
+            "id": "seg-3",
+            "text": "Itemized dishes: 2x Grilled Sea Bass ($34.00 ea) = $68.00 | 2x Roast Chicken ($26.00 ea) = $52.00 | 1x Sparkling Water = $6.00",
+            "is_flawed": false,
+            "note": "Every individual line multiplication is mathematically accurate ($68.00 + $52.00 + $6.00 = $126.00)."
+          },
+          {
+            "id": "seg-4",
+            "text": "Payment line: CASH TENDERED | Guest count: 4 | Copy: Customer Original",
+            "is_flawed": false,
+            "note": "Normal receipt metadata consistent with the submitted cash reimbursement claim."
+          },
+          {
+            "id": "seg-5",
+            "text": "Totals summary: Subtotal $142.00 | Sales Tax (8%) $26.40 | Grand Total $168.40",
+            "is_flawed": true,
+            "flaw_type": "broken-arithmetic",
+            "note": "Fails arithmetic on two counts: itemized dishes sum to $126.00 (not $142.00), and 8% tax on $126.00 is $10.08 (even 8% on the wrong $142.00 subtotal would be $11.36), not $26.40."
+          }
+        ]
+      },
+      "explanation": "Expense auditors showed in March 2025 that newer image generators can render thermal paper grain, stains, and folds well enough to pass a quick glance. Synthetic receipts still fail basic checks: line-item addition, local tax rates, real calendar dates, merchant tax registries, and matching card or POS settlement records.",
+      "verification_steps": [
+        "Re-add every itemized line yourself and recalculate the stated tax rate instead of trusting the printed total.",
+        "Verify the merchant's tax ID format, address, and calendar date against public business registries.",
+        "Require matching corporate card statements, e-invoice portals, or itemized digital folios for higher-value cash claims."
+      ],
+      "grounded_in": {
+        "event": "TechCrunch (March 2025): image-generation models producing highly realistic forged paper receipts",
+        "url": "https://techcrunch.com/2025/03/31/chatgpts-new-image-generator-is-really-good-at-faking-receipts/",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "TechCrunch: Image generators are getting remarkably realistic at faking paper receipts",
+          "url": "https://techcrunch.com/2025/03/31/chatgpts-new-image-generator-is-really-good-at-faking-receipts/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "IRS Business Recordkeeping Guidance",
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s06",
+      "drill_type": "highlight-flag",
+      "audience": "education-research",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Human-Centred Mindset",
+        "Ethics of AI"
+      ],
+      "title": "A crisp biology preprint figure",
+      "context": "You are preparing a biology seminar talk using a newly posted open-access paper on mammalian stem-cell signaling. Figure 2 looks crisp and textbook-ready from a distance, so you zoom in and pull five audit lines from the diagram and its caption. Standard pathway terms are 'JAK-STAT pathway,' 'cytoplasm,' and 'nucleus,' and the paper's Methods section specifies microscopic imaging in micrometers (μm) over a 72-hour culture window.",
+      "question": "Select the two extracted figure lines that reveal garbled synthetic labels or a contradiction with the paper's methods.",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from the 2024 Frontiers in Cell and Developmental Biology retraction of an AI-generated scientific diagram.",
+        "format": "report-excerpt",
+        "header": "Extracted Figure 2 text & caption audit",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "Diagram callout labels (top to bottom): 'JAK-STAP pathwya' -> 'cytoblasmic ribo-ring' -> 'nulceus celldrom'.",
+            "is_flawed": true,
+            "flaw_type": "garbled-synthetic-labels",
+            "note": "Clean illustration styling hides nonsense synthetic spelling ('JAK-STAP pathwya', 'nulceus celldrom') instead of standard biological terms."
+          },
+          {
+            "id": "seg-2",
+            "text": "Figure title: 'Figure 2. Overview of JAK-STAT signaling pathway stages in cultured mammalian stem cells.'",
+            "is_flawed": false,
+            "note": "Properly spelled title matching the paper's stated topic."
+          },
+          {
+            "id": "seg-3",
+            "text": "Inset scale bar & x-axis: Scale bar reads '450 millimeters (mm)'; time axis runs 'Day 0, Day 18, Day 42, Day 95'.",
+            "is_flawed": true,
+            "flaw_type": "unit-and-timeline-contradiction",
+            "note": "Contradicts the Methods section directly: cell microscopy uses micrometers (μm, not 450 mm), and a 95-day axis conflicts with a 72-hour culture window."
+          },
+          {
+            "id": "seg-4",
+            "text": "Methods cross-reference: Cultured stem cells were imaged at 0, 24, 48, and 72 hours via standard fluorescence microscopy.",
+            "is_flawed": false,
+            "note": "Consistent with the 72-hour experimental protocol described in the Methods section."
+          },
+          {
+            "id": "seg-5",
+            "text": "Caption license note: 'Schematic adapted for open-access peer review under a CC BY 4.0 Creative Commons license.'",
+            "is_flawed": false,
+            "note": "Standard open-access attribution note containing no factual or anatomical flaw."
+          }
+        ]
+      },
+      "explanation": "Days after publishing a peer-reviewed paper in early 2024, Frontiers in Cell and Developmental Biology retracted it when readers zoomed into its sleek rat diagram and found garbled synthetic words and impossible anatomy. A real journal logo or preprint server does not mean anyone checked every figure label. Zoom to 100% and match callouts, scale bars, and units against the Methods section when citing a figure.",
+      "verification_steps": [
+        "Zoom into every diagram label at full resolution to catch misspelled or nonsensical anatomical and technical callouts.",
+        "Match figure scale bars, axis units, and sample timelines directly against the Methods section.",
+        "Check PubPeer or Retraction Watch for post-publication flags when citing newly posted preprints or open-access figures."
+      ],
+      "grounded_in": {
+        "event": "Frontiers in Cell and Developmental Biology (2024): retraction of paper containing nonsensical AI-generated rat diagram",
+        "url": "https://www.frontiersin.org/journals/cell-and-developmental-biology/articles/10.3389/fcell.2023.1339390/full",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Frontiers Retraction Notice (10.3389/fcell.2024.1386861)",
+          "url": "https://www.frontiersin.org/journals/cell-and-developmental-biology/articles/10.3389/fcell.2024.1386861/full",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Retraction Watch Database & News",
+          "url": "https://retractionwatch.com/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s07",
+      "drill_type": "scenario-triage",
+      "audience": "independent-agent",
+      "difficulty": "applied",
+      "unesco_dimensions": [
+        "Digital Citizenship",
+        "AI System Design"
+      ],
+      "title": "Remote contractor onboarding red flags",
+      "context": "You lead a small remote software team. A newly hired backend contractor aced every technical interview, though his camera feed stayed slightly soft. On day one, while production tokens are still pending, IT flags three anomalies: his profile headshot appears synthetically edited from a stock image, his company laptop courier was rerouted to a residential mail-forwarding drop in another state, and his first SSO attempt came from a proxy node far from his declared city.",
+      "question": "What is the right immediate step while code repository and cloud access are still pending?",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from the July 2024 KnowBe4 fraudulent remote IT worker disclosure.",
+        "format": "summary",
+        "header": "IT onboarding alert (Contractor #C-418)",
+        "excerpt": "1) Profile headshot matches an altered stock-photo template.\n2) Shipped work laptop rerouted mid-transit to an unverified residential drop address.\n3) Initial SSO login originated from a consumer proxy node inconsistent with declared residence."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Run a quick 10-minute code walkthrough on video to confirm the same person wrote the sample.",
+          "is_correct": false,
+          "feedback": "Fraudulent remote-worker rings often employ skilled engineers or fluent stand-ins who can pass live coding reviews while concealing their true identity."
+        },
+        {
+          "id": "b",
+          "text": "Hold all credentials, lock the laptop, and require verified physical ID and payroll checks.",
+          "is_correct": true,
+          "feedback": "Freezing access and locking the hardware right away protects code and secrets while HR and security verify identity through independent physical and financial channels."
+        },
+        {
+          "id": "c",
+          "text": "Issue read-only staging access for one week while security watches his login IP and commits.",
+          "is_correct": false,
+          "feedback": "Staging systems still expose internal architecture, source code, and reusable configuration details. Granting any access while identity is unverified creates needless risk."
+        },
+        {
+          "id": "d",
+          "text": "Email the contractor asking for a clearer selfie next to his driver's license by end of day.",
+          "is_correct": false,
+          "feedback": "Static ID selfies are easy to composite with modern image tools, and tipping off the account early gives an impostor time to tamper with the shipped laptop."
+        }
+      ],
+      "explanation": "Security firm KnowBe4 reported in July 2024 that a fraudulent remote hire passed four video interviews using an AI-altered stock photo until endpoint monitoring flagged suspicious activity on the shipped laptop minutes after boot. Strong interview answers do not prove legal identity. Pair hiring with physical address checks, carrier hold-for-pickup rules, and hold back credentials until identity checks clear.",
+      "verification_steps": [
+        "Freeze SSO, repository, and cloud provisioning the moment shipping, identity, or endpoint alerts conflict.",
+        "Lock or remotely wipe dispatched hardware and confirm delivery addresses ahead of shipping equipment.",
+        "Verify legal identity, tax, and payroll records through accredited HR services instead of emailed selfies."
+      ],
+      "grounded_in": {
+        "event": "KnowBe4 (July 2024): disclosure of fake remote IT worker who used AI-enhanced photos to infiltrate hiring",
+        "url": "https://blog.knowbe4.com/how-a-north-korean-fake-it-worker-tried-to-infiltrate-us",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "KnowBe4 Blog: How a fake IT worker tried to infiltrate our hiring process",
+          "url": "https://blog.knowbe4.com/how-a-north-korean-fake-it-worker-tried-to-infiltrate-us",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "FBI Internet Crime Complaint Center (IC3)",
+          "url": "https://www.ic3.gov/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s08",
+      "drill_type": "scenario-triage",
+      "audience": "education-research",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "AI Techniques and Applications",
+        "Digital Citizenship"
+      ],
+      "title": "The wildfire photo with no Content Credentials",
+      "context": "During a media-literacy seminar, a student includes a dramatic wildfire photo downloaded from a messaging group. When a classmate questions whether it is synthetic, the student opens a Content Credentials (C2PA) inspector, sees 'No Content Credentials found,' and declares that the photo is therefore proven to be a genuine camera shot.",
+      "question": "How should you explain what 'No Content Credentials found' actually tells the class?",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from the C2PA Content Credentials specification and platform metadata-stripping behavior.",
+        "format": "summary",
+        "header": "Content Credentials (C2PA) inspector output",
+        "excerpt": "File: wildfire_repost.jpg (720 x 540 px)\nContent Credentials: None found.\nNote: This file does not contain a C2PA provenance manifest."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Confirm it is likely real, since major AI image tools embed mandatory C2PA watermarks now.",
+          "is_correct": false,
+          "feedback": "Many generators do not attach C2PA tags, and even when they do, social networks, messaging apps, and screenshots strip those manifests automatically."
+        },
+        {
+          "id": "b",
+          "text": "Treat the missing C2PA tag as strong evidence someone scrubbed metadata to hide an AI fake.",
+          "is_correct": false,
+          "feedback": "Most ordinary smartphone photos and nearly all social-media re-uploads also lack C2PA metadata, so absence alone cannot prove forgery either."
+        },
+        {
+          "id": "c",
+          "text": "Explain that missing metadata proves neither real nor fake, so verify via original sources.",
+          "is_correct": true,
+          "feedback": "A missing C2PA manifest simply means provenance is unverified. Confirming origin requires reverse image search, original reporting, or official feeds."
+        },
+        {
+          "id": "d",
+          "text": "Check the JPEG resolution and EXIF camera field instead, since real photos keep EXIF intact.",
+          "is_correct": false,
+          "feedback": "Messaging apps strip EXIF data from real photos too, and anyone can edit or inject fake camera fields into a synthetic image."
+        }
+      ],
+      "explanation": "Content Credentials (C2PA) work like a tamper-evident shipping seal: when present and valid, they show which camera or tool signed the file and how it was edited. Once a chat app recompresses the JPEG or someone takes a screenshot, that seal disappears. A missing tag means 'unknown,' so check reverse image search and local reporting.",
+      "verification_steps": [
+        "Use a Content Credentials inspector (https://contentcredentials.org/verify) to read provenance when a manifest is present.",
+        "Read 'No Content Credentials found' strictly as 'unverified origin,' neither real nor synthetic.",
+        "Run reverse image search and check local emergency agencies or established newsrooms to trace where the photo first appeared."
+      ],
+      "grounded_in": {
+        "event": "Coalition for Content Provenance and Authenticity (C2PA): Content Credentials specification and metadata-stripping limits",
+        "url": "https://contentcredentials.org/",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "Content Credentials Official Site",
+          "url": "https://contentcredentials.org/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Coalition for Content Provenance and Authenticity (C2PA)",
+          "url": "https://c2pa.org/",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "Content Credentials Verify Tool",
+          "url": "https://contentcredentials.org/verify",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s09",
+      "drill_type": "highlight-flag",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Digital Citizenship"
+      ],
+      "title": "380 five-star reviews in 35 minutes",
+      "context": "You are comparing an unfamiliar $79 tabletop air purifier (Model AP-12). Its official spec sheet lists a dry mechanical HEPA and carbon filter with physical push-buttons only: no water tank, no mist humidifier, and no Wi-Fi or mobile app. Reviewing the timeline shows a sudden spike of 380 five-star reviews posted during a 35-minute overnight window between 02:10 and 02:45 UTC on Oct 14.",
+      "question": "Select the three review snippets that show copy-pasted templates, burst posting, or nonexistent product features.",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from FTC enforcement findings against fake and AI-generated consumer reviews (Aug 2024).",
+        "format": "review-batch",
+        "header": "Sample customer reviews (Model AP-12 Air Purifier)",
+        "segments": [
+          {
+            "id": "seg-1",
+            "text": "2025-09-28 19:14 UTC | 5/5 stars | 'Runs quietly on low in my 12-square-meter bedroom. The physical push-buttons are easy to find in the dark, and the dry HEPA filter cut morning dust right away.'",
+            "is_flawed": false,
+            "note": "Genuine five-star review posted outside the overnight burst with concrete room details matching Model AP-12's dry HEPA and push-button specs."
+          },
+          {
+            "id": "seg-2",
+            "text": "2025-10-14 02:14 UTC | 5/5 stars | 'This remarkable upgrade truly elevated my daily home wellness experience. Outstanding build quality and instant crisp air in every room, five stars without hesitation.'",
+            "is_flawed": true,
+            "flaw_type": "burst-template-echo",
+            "note": "Posted inside the 35-minute overnight burst using generic praise that repeats seg-5 almost word for word."
+          },
+          {
+            "id": "seg-3",
+            "text": "2025-10-06 11:42 UTC | 3/5 stars | 'Clears pan-frying odor in about twenty minutes on medium speed. Replacement filters run $24 each, and the blue power LED stays a little bright at night.'",
+            "is_flawed": false,
+            "note": "Normal date and concrete day-to-day trade-offs matching a basic dry HEPA and carbon filter unit."
+          },
+          {
+            "id": "seg-4",
+            "text": "2025-10-02 16:28 UTC | 4/5 stars | 'Easy to refill the water tank before bed, and the companion mobile app tracks room humidity cleanly, though the mist nozzle needs weekly wiping.'",
+            "is_flawed": true,
+            "flaw_type": "wrong-product-feature",
+            "note": "Despite a normal timestamp and 4-star rating, it describes a water tank, mist nozzle, and mobile app that Model AP-12 does not have, signaling a mismatched or repurposed review."
+          },
+          {
+            "id": "seg-5",
+            "text": "2025-10-14 02:15 UTC | 5/5 stars | 'This remarkable upgrade truly elevated my daily family wellness experience. Outstanding build quality and instant crisp air in every room, five stars without hesitation.'",
+            "is_flawed": true,
+            "flaw_type": "burst-template-echo",
+            "note": "Posted one minute after seg-2 inside the same burst, repeating the identical synthetic template with a single word swapped."
+          }
+        ]
+      },
+      "explanation": "Smooth grammar no longer proves a review came from a real buyer. The FTC issued a final rule in August 2024 banning the sale and spread of fake and AI-generated reviews because bulk five-star batches distort product ratings so easily. Sort reviews by 'Most Recent' to spot overnight clusters, compare phrasing across five-star posts, and check praised features against the spec sheet.",
+      "verification_steps": [
+        "Sort product reviews by 'Most Recent' to spot abnormal timestamp bursts or sudden rating jumps.",
+        "Read 3-star and 4-star reviews first, where real buyers usually mention specific measurements, trade-offs, and replacement costs.",
+        "Cross-check praised features against the product's actual specification sheet to catch repurposed or mismatched listings."
+      ],
+      "grounded_in": {
+        "event": "FTC Final Rule (Aug 2024): federal ban on fake and AI-generated consumer reviews and testimonials",
+        "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "FTC Press Release: Final Rule Banning Fake Reviews and Testimonials (Aug 2024)",
+          "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "FTC Business Guidance: Consumer Reviews and Testimonials Rule Q&A",
+          "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "m04-s10",
+      "drill_type": "scenario-triage",
+      "audience": "general-workplace",
+      "difficulty": "core",
+      "unesco_dimensions": [
+        "Digital Citizenship"
+      ],
+      "title": "Sponsored video ad for an 'AI wealth group'",
+      "context": "Your retired uncle forwards a sponsored video ad from his social feed. It shows a well-known tech founder speaking in his familiar voice, inviting viewers to join a free private AI stock-trading group on WhatsApp tonight while spots remain open. Your uncle assumes the platform's ad review would block a celebrity impersonator, and the lip movements look natural on his phone.",
+      "question": "What is the clearest way to verify this ad and advise your uncle?",
+      "material": {
+        "source_origin": "illustrated-composite",
+        "source_note": "Adapted from SEC Investor.gov and FBI IC3 alerts on AI-impersonated celebrity investment scams.",
+        "format": "social-post",
+        "header": "Sponsored social feed video ad",
+        "excerpt": "Sponsored by 'Global Wealth Insights 24' | Video caption: 'I am sharing my private AI stock algorithm free for the next 200 retirees. Tap below to join our WhatsApp mentorship room now!'"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Tap the ad link to check the group's chat history first, just without sending any money.",
+          "is_correct": false,
+          "feedback": "Off-platform scam groups are filled with scripted shill accounts posting fabricated profit screenshots designed to build false trust over days."
+        },
+        {
+          "id": "b",
+          "text": "Check the founder's official site independently; sponsored ads do not verify endorsements.",
+          "is_correct": true,
+          "feedback": "Paid ad placement does not mean the public figure approved the pitch. Checking their real website or verified official account exposes impostor ads right away."
+        },
+        {
+          "id": "c",
+          "text": "Replay the video on a larger laptop screen and check whether the lip movements stay in sync.",
+          "is_correct": false,
+          "feedback": "Modern lip-sync tools align mouth movement cleanly on real interview clips, so smooth video playback is no longer proof that the speaker said those words."
+        },
+        {
+          "id": "d",
+          "text": "Scroll the comment thread under the ad to see whether other retirees confirm real payouts.",
+          "is_correct": false,
+          "feedback": "Scam operators flood their own ad comments with fake testimonials praising payouts while deleting warnings from real people."
+        }
+      ],
+      "explanation": "Scammers clip real TV interviews of public figures, clone the voice, sync the mouth, and pay to run the video from throwaway ad accounts. Platform ad review often misses synthetic impersonation, and moving targets into private chat apps cuts them off from outside warnings. Check any investment pitch directly on the person's official site and regulated financial registries.",
+      "verification_steps": [
+        "Inspect the sponsoring page name and ad transparency history instead of assuming a paid ad passed identity checks.",
+        "Search the public figure's official website or verified news statements directly to see if they actually endorse the program.",
+        "Treat any ad pulling retirees into private WhatsApp, Telegram, or LINE trading groups with urgency as high-risk fraud and report it."
+      ],
+      "grounded_in": {
+        "event": "SEC Investor.gov Investor Alert (Jan 2024): Artificial Intelligence (AI) and Investment Fraud",
+        "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/artificial-intelligence-ai-and-investment-fraud-investor-alert",
+        "verified_at": "2026-12-20"
+      },
+      "references": [
+        {
+          "title": "SEC Investor.gov Investor Alert (Jan 2024): Artificial Intelligence (AI) and Investment Fraud",
+          "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/artificial-intelligence-ai-and-investment-fraud-investor-alert",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "FBI IC3 Public Service Announcement (Dec 2024): Criminals Use Generative AI to Facilitate Financial Fraud",
+          "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+          "verified_at": "2026-12-20"
+        },
+        {
+          "title": "FTC ReportFraud Portal",
+          "url": "https://reportfraud.ftc.gov/",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    }
+  ]
+}

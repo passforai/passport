@@ -1,0 +1,182 @@
+---
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/passport.css';
+import { loadUi, localePrefix, type AccentToken, type Locale } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+  pageTitle: string;
+  description: string;
+  activeNav: 'modules' | 'my_passport' | 'checklists' | 'offline_kit';
+  canonicalPath: string;
+  altPath: string;
+  accent?: AccentToken;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  locale,
+  pageTitle,
+  description,
+  activeNav,
+  canonicalPath,
+  altPath,
+  accent = 'ocean',
+  jsonLd,
+} = Astro.props;
+
+const ui = loadUi(locale);
+const prefix = localePrefix(locale);
+const isZh = locale === 'zh-Hant';
+const fullTitle = `${pageTitle} | ${ui.brand.name}`;
+const canonicalUrl = `https://passforai.org${canonicalPath}`;
+const altUrl = `https://passforai.org${altPath}`;
+const altLocale = isZh ? 'en' : 'zh-Hant';
+const altLabel = isZh ? 'EN' : '繁中';
+
+const defaultLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: pageTitle,
+  description,
+  url: canonicalUrl,
+  inLanguage: locale,
+  isAccessibleForFree: true,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  educationalUse: 'Self-assessment and public AI literacy practice',
+  provider: {
+    '@type': 'Organization',
+    name: 'PassForAI Foundation',
+    url: 'https://passforai.org/',
+  },
+};
+---
+
+<!doctype html>
+<html lang={locale} data-accent={accent}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        var s = localStorage.getItem('color-scheme');
+        if (s === 'light' || s === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').setAttribute('content', s);
+        }
+      } catch (e) {}
+    </script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang={locale} href={canonicalUrl} />
+    <link rel="alternate" hreflang={altLocale} href={altUrl} />
+    <link rel="alternate" hreflang="x-default" href="https://passforai.org/passport/" />
+    <link rel="icon" type="image/svg+xml" href="/passport/brand/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/passport/brand/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/passport/brand/apple-touch-icon.png" />
+    {isZh && (
+      <>
+        <link rel="stylesheet" href="/passport/fonts/taipei-400/result.css" />
+        <link rel="stylesheet" href="/passport/fonts/taipei-700/result.css" />
+      </>
+    )}
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd ?? defaultLd)} />
+  </head>
+  <body>
+    <a class="skip-link visually-hidden" href="#main-heading">
+      {isZh ? '跳至主要內容' : 'Skip to main content'}
+    </a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand-link" href={`${prefix}/`}>
+          <img class="brand-mark" src="/passport/brand/logo-mark.svg" alt="" width="28" height="28" />
+          <span>PassForAI</span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-sub">{isZh ? '通行護照' : 'Passport'}</span>
+        </a>
+
+        <nav class="header-nav" aria-label={isZh ? '主要導覽' : 'Primary'}>
+          <a class="nav-link" href={`${prefix}/`} aria-current={activeNav === 'modules' ? 'page' : undefined}>
+            {ui.nav.modules}
+          </a>
+          <a class="nav-link" href={`${prefix}/my-passport/`} aria-current={activeNav === 'my_passport' ? 'page' : undefined}>
+            {ui.nav.my_passport}
+          </a>
+          <a class="nav-link" href={`${prefix}/checklists/`} aria-current={activeNav === 'checklists' ? 'page' : undefined}>
+            {ui.nav.checklists}
+          </a>
+          <a class="nav-link" href={`${prefix}/offline/`} aria-current={activeNav === 'offline_kit' ? 'page' : undefined}>
+            {ui.nav.offline_kit}
+          </a>
+          <a class="nav-link" href={isZh ? 'https://passforai.org/zh/' : 'https://passforai.org/'}>
+            {ui.nav.main_site}
+          </a>
+        </nav>
+
+        <div class="header-controls">
+          <a class="ctrl-btn" href={altPath} hreflang={altLocale} aria-label={isZh ? 'Switch to English' : '切換為繁體中文'}>
+            {altLabel}
+          </a>
+          <button type="button" class="ctrl-btn theme-toggle" id="pfa-theme-toggle">
+            <span class="label-to-dark">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+              </svg>
+              <span>{isZh ? '深色' : 'Dark'}</span>
+              <span class="visually-hidden">{isZh ? '切換至深色模式' : 'Switch to dark theme'}</span>
+            </span>
+            <span class="label-to-light">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+              <span>{isZh ? '淺色' : 'Light'}</span>
+              <span class="visually-hidden">{isZh ? '切換至淺色模式' : 'Switch to light theme'}</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <div id="pfa-live-polite" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <div>
+          <p>{ui.footer.license_note}</p>
+          <p>{ui.footer.privacy_note}</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/passforai/passport" target="_blank" rel="noopener noreferrer">
+            {ui.footer.github_label}
+          </a>
+          <a href="https://doi.org/10.5281/zenodo.25443281" target="_blank" rel="noopener noreferrer">
+            {ui.footer.zenodo_label}
+          </a>
+          <a href="https://huggingface.co/datasets/PassForAI/passport" target="_blank" rel="noopener noreferrer">
+            Hugging Face
+          </a>
+          <a href={isZh ? 'https://passforai.org/zh/about/' : 'https://passforai.org/about/'}>
+            PassForAI Foundation
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import { initThemeToggle } from '../lib/passport-client';
+      initThemeToggle();
+    </script>
+  </body>
+</html>

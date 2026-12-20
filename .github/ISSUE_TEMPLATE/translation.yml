@@ -1,0 +1,26 @@
+name: Add or Improve a Language Translation
+description: Coordinate a new community locale or refine phrasing in an existing language edition.
+title: "[Translation] <locale>: "
+labels: ["translation"]
+body:
+  - type: input
+    id: locale_code
+    attributes:
+      label: Target BCP-47 language tag
+      placeholder: "e.g., ja, ko, es, fr, de, zh-Hant"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope of translation or edits
+      placeholder: List the modules or UI files you plan to translate or refine.
+    validations:
+      required: true
+  - type: checkboxes
+    id: license_confirm
+    attributes:
+      label: Open license confirmation
+      options:
+        - label: I agree to contribute this translation under CC BY 4.0 and sign commits with DCO (git commit -s).
+          required: true
