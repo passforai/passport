@@ -1,5 +1,6 @@
 # PassForAI 通行護照（PassForAI Passport）
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18473/badge)](https://www.bestpractices.dev/projects/18473)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25443281.svg)](https://doi.org/10.5281/zenodo.25443281)
 
 **從公開案例練 AI 查核。**
